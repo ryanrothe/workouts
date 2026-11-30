@@ -66,6 +66,8 @@
     "weightedbackextentions": ["legs"],   // Weighted Back Extentions, sic (POWERJACKED; posterior chain)
     "machinereardelts": ["pull"],   // Machine Rear Delts (Full Body 3-day; rear delts are pull)
     "chestsupportreardelts": ["pull"],   // Chest Support Rear Delts (FBA 2026-08 block; rear delts are pull)
+    "cablecrossreardelts": ["pull"],   // Cable-cross Rear Delts (Women's Program 2026-12-03; rear delts are pull; awaiting Ryan's ratification)
+    "frogpump": ["hinge"],   // Frog Pump (Women's Program 2026-12-04; glute bridge variant, matches the bridge rule; awaiting Ryan's ratification)
     "araises": ["pull"],   // A Raises (FBA; rear-delt / scap raise, pull)
     "banded30swithpalmup": ["arms"],   // Banded 30's with palm up
     "dbwristrotations": ["arms"],   // DB Wrist Rotations

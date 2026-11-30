@@ -3716,7 +3716,7 @@
          "sets": 3,
          "reps": "5",
          "perSide": false,
-         "instruction": "Standing, glutes squeezed, bar travels straight up past your chin. Pull your head back out of the way, then push it through at the top. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5",
+         "instruction": "Standing, glutes squeezed, bar travels straight up past your chin. Pull your head back out of the way, then push it through at the top.\nIntensity: 7.5",
          "intensity": "7.5",
          "restSec": 180,
          "fields": [
@@ -3746,7 +3746,7 @@
          "sets": 3,
          "reps": "6",
          "perSide": false,
-         "instruction": "Shoulder blades pinched together, feet driving into the floor. Lower to mid-chest with control, press straight up. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5",
+         "instruction": "Shoulder blades pinched together, feet driving into the floor. Lower to mid-chest with control, press straight up.\nIntensity: 7.5",
          "intensity": "7.5",
          "restSec": 150,
          "fields": [
@@ -3775,7 +3775,7 @@
          "sets": 3,
          "reps": "10",
          "perSide": false,
-         "instruction": "Start palms facing you, rotate as you press. Hits the front and side of the shoulder in one movement. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5",
+         "instruction": "Start palms facing you, rotate as you press. Hits the front and side of the shoulder in one movement.\nIntensity: 7.5",
          "intensity": "7.5",
          "restSec": 120,
          "fields": [
@@ -3808,7 +3808,7 @@
          "sets": 3,
          "reps": "15",
          "perSide": false,
-         "instruction": "Go straight into the front raise with no rest. Lead with your elbows and keep it strict. Superset with DB Front Raise, no rest between. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Lead with your elbows and keep it strict.\nIntensity: 8",
          "intensity": "8",
          "fields": [
           "reps",
@@ -3831,7 +3831,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": false,
-         "instruction": "Second half of the pair. Raise to eye level, lower slowly, then take your rest. Superset with DB Lateral Raise. Rest 1:00 after this movement. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Raise the bells to eye level and lower slowly with control.\nIntensity: 8",
          "intensity": "8",
          "restSec": 60,
          "fields": [
@@ -3855,28 +3855,27 @@
        "restSec": 90,
        "exercises": [
         {
-         "name": "Close Grip Bench Press",
+         "name": "Dumbbell Skull Crushers",
          "sets": 3,
          "reps": "8",
-         "perSide": false,
-         "instruction": "Hands just inside shoulder width, elbows tucked to your sides. This is a triceps lift, not a chest lift. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5",
+         "perSide": true,
+         "instruction": "Elbows pointed up, lower the bells toward your forehead, then extend.\nIntensity: 7.5\nPerform Each Side",
          "intensity": "7.5",
          "restSec": 90,
          "fields": [
           "reps",
+          "time",
           "weight"
          ],
          "kind": "sets",
          "distanceUnit": "miles",
-         "summary": "3 sets | 8 reps",
+         "summary": "3 sets (per side) | 8 reps",
          "slot": "triceps",
          "alternates": [
-          "Dumbbell Skull Crushers",
-          "Diamond Push-Ups ",
-          "Ez Bar Skull Crusher"
+          "Diamond Push-Ups "
          ],
-         "exerciseId": 553920,
-         "videoUrl": "https://stream.mux.com/BOz3V600POL16Fzji4r4xgTi4rg6b01NqRdbmmAHGExPg.m3u8"
+         "exerciseId": 553882,
+         "videoUrl": "https://stream.mux.com/UiaZUB9sZPIXuW3wW5H9ostoQ7MEBZsttLPVqwM4iOk.m3u8"
         }
        ]
       },
@@ -3889,7 +3888,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": false,
-         "instruction": "Cable rope pushdown (library name: Cable Rope Tricep Extension). Elbows pinned, spread the rope apart at the bottom and hold it for a beat. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Elbows pinned, spread the rope apart at the bottom and hold it for a beat.\nIntensity: 8",
          "intensity": "8",
          "restSec": 60,
          "fields": [
@@ -3919,7 +3918,7 @@
          "sets": 3,
          "reps": "10",
          "perSide": false,
-         "instruction": "Legs as straight as you can manage. Curl your pelvis up rather than just swinging your legs. Effort 8/10: about 2 reps left in the tank. Log your reps.\nIntensity: 8",
+         "instruction": "Legs as straight as you can manage. Curl your pelvis up rather than just swinging your legs.\nIntensity: 8",
          "intensity": "8",
          "restSec": 60,
          "fields": [
@@ -3960,7 +3959,7 @@
          "sets": 3,
          "reps": "5",
          "perSide": false,
-         "instruction": "Bar across the front of your shoulders, elbows high. Stay upright and sit straight down. Your quads will know immediately. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5",
+         "instruction": "Bar across the front of your shoulders, elbows high. Stay upright and sit straight down. Your quads will know immediately.\nIntensity: 7.5",
          "intensity": "7.5",
          "restSec": 180,
          "fields": [
@@ -3988,7 +3987,7 @@
          "sets": 3,
          "reps": "6",
          "perSide": false,
-         "instruction": "Legs almost straight, hips back, bar close to your shins. A different hamstring stretch to the Romanian.\nIntensity: 7.5",
+         "instruction": "Legs almost straight, hips back, bar close to your shins.\nIntensity: 7.5",
          "intensity": "7.5",
          "restSec": 150,
          "fields": [
@@ -4017,7 +4016,7 @@
          "sets": 3,
          "reps": "10",
          "perSide": true,
-         "instruction": "DB reverse lunge (library name: Dumbbell Lunges (Reverse Step)). 10 reps per leg. Step back rather than forward, which keeps the load on the front leg and off your knee. Effort 7.5/10: 2-3 reps left in the tank. Log your weight.\nIntensity: 7.5\nPerform Each Side",
+         "instruction": "Step back rather than forward, which keeps the load on the front leg and off your knee.\nIntensity: 7.5\nPerform Each Side",
          "intensity": "7.5",
          "restSec": 90,
          "fields": [
@@ -4046,7 +4045,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": false,
-         "instruction": "Pause and squeeze hard at the top of every single rep. Three seconds down. Effort 8/10: about 2 reps left in the tank. Log your weight.\nTempo: 1-1-3-0\nIntensity: 8",
+         "instruction": "Pause and squeeze hard at the top of every rep. Take three seconds to lower.\nTempo: 1-1-3-0\nIntensity: 8",
          "intensity": "8",
          "tempo": "1-1-3-0",
          "restSec": 60,
@@ -4078,7 +4077,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": false,
-         "instruction": "Seated leg curl (library name: Seated Hamstring Curl). Straight into the calf raise with no rest. Curl through a full range and squeeze at the back of the thigh. Superset with Standing Calf Raise, no rest between. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Curl through a full range and squeeze at the back of the thigh.\nIntensity: 8",
          "intensity": "8",
          "fields": [
           "reps",
@@ -4099,7 +4098,7 @@
          "sets": 3,
          "reps": "15",
          "perSide": false,
-         "instruction": "Standing calf raise (machine or DBs; library name: Standing Calf Raises). Second half of the pair. Full stretch at the bottom, hard squeeze at the top, then rest. Superset with Seated Leg Curl. Rest 1:00 after this movement. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Full stretch at the bottom, hard squeeze at the top.\nIntensity: 8",
          "intensity": "8",
          "restSec": 60,
          "fields": [
@@ -4127,7 +4126,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": true,
-         "instruction": "Rotational core, the replacement for the Pallof Press. Sit tall, lean back slightly, feet down (lift them only if it's easy), and rotate from your ribs, not just your arms. Hold a plate or dumbbell. 12 per side. Effort 8/10: about 2 reps left in the tank. Log the weight.\nIntensity: 8\nPerform Each Side",
+         "instruction": "Sit tall, lean back slightly, feet down, and rotate from your ribs, not just your arms. Hold a plate or dumbbell.\nIntensity: 8\nPerform Each Side",
          "intensity": "8",
          "restSec": 45,
          "fields": [
@@ -4156,7 +4155,7 @@
          "sets": 3,
          "reps": "12",
          "perSide": false,
-         "instruction": "Weighted decline sit-up (library name: Weighted Sit-Up). Plate on your chest, curl up one vertebra at a time. Slow on the way back down. Effort 8/10: about 2 reps left in the tank. Log your weight.\nIntensity: 8",
+         "instruction": "Plate on your chest, curl up one vertebra at a time. Go slow on the way back down.\nIntensity: 8",
          "intensity": "8",
          "restSec": 60,
          "fields": [
@@ -4185,13 +4184,474 @@
      "type": "rest",
      "title": "Rest Day",
      "note": "🛌 REST DAY\n\nNo lifting today. Use it to work on the other 23 hours outside the gym. That’s where your results actually get built.\n\n🥗 Meal prep. Get your food set up for the week ahead. Check out the nutrition guides in the Resources tab of the app for easy meals and ideas.\n\n👟 Hit 10,000 steps. Walk the dog, take a call on foot, park farther away. It all counts.\n\n😴 Sleep 7 to 8 hours. Good-quality sleep is when your body recovers and your muscles grow.\n\n🚴‍♀️ Want to move? Today is a great day for low- to moderate-intensity cardio of your choice: a fitness class without weights, a bike ride or a run. Just don’t get so sore that it takes away from your next workout.\n\nRest well. We’re back at it next session. 🤝"
+    },
+    {
+     "date": "2026-12-03",
+     "dow": "Thu",
+     "week": 1,
+     "type": "strength",
+     "title": "Pull Day",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "WARM-UP (about 8 minutes, before every workout)\n\n1. Cardio 3-5 min: incline treadmill, StairMaster, rower or bike, easy pace.\n2. One-round DB flow, no rest: Goblet Squat x10, DB Romanian Deadlift x10, DB Reverse Lunge x5 each leg, DB Bent-Over Row x10, DB Shoulder Press x10.\n3. Build to working weight: Set 1 at ~50% effort x8, Set 2 at ~70% x5, then working weight.\n\nOnly log your working sets!"
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Barbell Pendlay Row",
+         "sets": 3,
+         "reps": "5",
+         "perSide": false,
+         "instruction": "Bar starts on the floor every rep. Flat back, explode it to your lower ribs, set it back down. Dead stop each time.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 5 reps",
+         "slot": "back",
+         "alternates": [
+          "Single Arm DB Row",
+          "Chest Supported Prone Dumbbell Row",
+          "Barbell Row (Pronated)"
+         ],
+         "exerciseId": 769576,
+         "videoUrl": "https://stream.mux.com/ONyco9j1LHUWcg2CwO5RILkBmM35kTPAmrlA5HT8Wjs.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 150,
+       "exercises": [
+        {
+         "name": "Pull-Up",
+         "sets": 3,
+         "reps": "6",
+         "perSide": false,
+         "instruction": "Start from a full hang, pull your chest toward the bar, and lower with control.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 150,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 6 reps",
+         "slot": "back",
+         "alternates": [
+          "Lat Pull-down",
+          "Inverted Pull-Up"
+         ],
+         "exerciseId": 523089,
+         "videoUrl": "https://stream.mux.com/S01ilh7cAtId5WtpDVxk02eCwJ6SodTYe702yoHW8letlE.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Single Arm DB Row",
+         "sets": 3,
+         "reps": "10",
+         "perSide": true,
+         "instruction": "Hand and knee on the bench, pull the dumbbell to your hip, not your shoulder. Squeeze for a second.\nIntensity: 7.5\nPerform Each Side",
+         "intensity": "7.5",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 10 reps",
+         "slot": "back",
+         "alternates": [
+          "Neutral-Grip Seated Low Cable Row",
+          "Chest Supported Prone Dumbbell Row"
+         ],
+         "exerciseId": 1034555
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Lat Pull-down",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Wide grip, chest up, pull the bar to your upper chest by driving your elbows down to your back pockets. Control it up for 2 seconds and get a full stretch at the top.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "back",
+         "alternates": [
+          "Lat Pull-Down (Banded)",
+          "Neutral-Grip Lat Pulldown"
+         ],
+         "exerciseId": 553912,
+         "videoUrl": "https://stream.mux.com/LgyOJ1TknE01w52RwnWSh6NihEFV67WqMbfYPen1Za02U.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Superset these 2 movements:",
+       "rounds": 3,
+       "restSec": 60,
+       "note": "Complete both movements back to back and rest 60 seconds between sets.",
+       "exercises": [
+        {
+         "name": "Cable-cross Rear Delts",
+         "sets": 3,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Lead with your pinkies and open wide.\nIntensity: 8",
+         "intensity": "8",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 15 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Seated DB Reverse Fly",
+          "Chest Support Rear Delts"
+         ],
+         "exerciseId": 553917,
+         "videoUrl": "https://stream.mux.com/ChoxX2VjY5Js015ukMkGiuf3CUwDDe4msJIfvkahqK01E.m3u8"
+        },
+        {
+         "name": "Face-Pulls",
+         "sets": 3,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Rope to your forehead, elbows high.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 15 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Pull-Aparts",
+          "Face Pull (Banded)"
+         ],
+         "exerciseId": 557033,
+         "videoUrl": "https://stream.mux.com/r02EQkF00pQXoEgA00gC02hLtWi58ydl01n004NfU5aNP7n8I.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Supinated-Grip Barbell Bicep Curl",
+         "sets": 3,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "Elbows pinned to your ribs. If your shoulders are swinging the bar up, drop the weight.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8 reps",
+         "slot": "biceps",
+         "alternates": [
+          "Dumbbell Supinated Curl"
+         ],
+         "exerciseId": 525625,
+         "videoUrl": "https://stream.mux.com/rmHJhVXzQYGDKD1FdlV8bpMzkD3Qs9Iifi5BEPm8WUQ.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "DB Incline Curl",
+         "sets": 3,
+         "reps": "10",
+         "perSide": false,
+         "instruction": "Bench at forty-five degrees, arms hanging straight down behind you. Feel the stretch at the bottom.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10 reps",
+         "slot": "biceps",
+         "alternates": [
+          "Dumbbell Hammer Curl",
+          "Incline Hammer Dumbbell Curl",
+          "Supinated Dumbbell Curls (Seated)"
+         ],
+         "exerciseId": 1038293
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "dow": "Fri",
+     "week": 1,
+     "type": "strength",
+     "title": "Glutes · Dedicated day",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "WARM-UP (about 8 minutes, before every workout)\n\n1. Cardio 3-5 min: incline treadmill, StairMaster, rower or bike, easy pace.\n2. One-round DB flow, no rest: Goblet Squat x10, DB Romanian Deadlift x10, DB Reverse Lunge x5 each leg, DB Bent-Over Row x10, DB Shoulder Press x10.\n3. Build to working weight: Set 1 at ~50% effort x8, Set 2 at ~70% x5, then working weight.\n\nOnly log your working sets!"
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Barbell Hip Thrust",
+         "sets": 3,
+         "reps": "6",
+         "perSide": false,
+         "instruction": "Shoulders low, bar across your hips, short range of motion. Squeeze for two seconds at the top.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 6 reps",
+         "slot": "legs",
+         "exerciseId": 557039,
+         "videoUrl": "https://stream.mux.com/YT4krFtjjAOZslukMkCopi76kZpvnboF1iySssXCrX4.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 150,
+       "exercises": [
+        {
+         "name": "Sumo Deadlift",
+         "sets": 3,
+         "reps": "6",
+         "perSide": false,
+         "instruction": "Wide stance, toes out, hands inside your knees. Drive your knees out and your hips through.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 150,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 6 reps",
+         "slot": "legs",
+         "exerciseId": 523023,
+         "videoUrl": "https://stream.mux.com/qLoyDY017eP0001EzTWL47khos01F01AQmeKmG7demNKfP00A.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Pull-Through",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Face away from the cable, rope between your legs. Hinge back, then snap your hips forward and squeeze.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Pull-Through (Banded)",
+          "45 Degree Back Extensions"
+         ],
+         "exerciseId": 596021,
+         "videoUrl": "https://stream.mux.com/ZXyZNVRI1FWuB4Ypr7KmNfHrRH1oo02iu02GyI1802FOHM.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Single Leg Glute Bridges",
+         "sets": 3,
+         "reps": "10",
+         "perSide": true,
+         "instruction": "Elevate your shoulders on a bench if you can. One foot planted, the other knee pulled in.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 10 reps",
+         "slot": "legs",
+         "exerciseId": 1078427
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Superset these 2 movements:",
+       "rounds": 3,
+       "restSec": 60,
+       "note": "Complete both movements back to back and rest 60 seconds between sets.",
+       "exercises": [
+        {
+         "name": "Cable Abduction",
+         "sets": 3,
+         "reps": "18",
+         "perSide": true,
+         "instruction": "Stand tall, cuff at the ankle, lift the working leg out without leaning.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 0,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 18 reps",
+         "slot": "legs",
+         "alternates": [
+          "Plate Abduction"
+         ],
+         "exerciseId": 1212431,
+         "videoUrl": "https://stream.mux.com/P02rnmXW53lKavq4Kc7tdvBQIQoFbI00hHcVXQVt9kFXI.m3u8"
+        },
+        {
+         "name": "Frog Pump",
+         "sets": 3,
+         "reps": "20",
+         "perSide": false,
+         "instruction": "Heels together, knees wide, drive through the outside of your feet.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 20 reps",
+         "slot": "legs",
+         "exerciseId": 634794,
+         "videoUrl": "https://stream.mux.com/6XSjdyKqSUh9ytPRcX4bTXHoqp54tAhfiRBFVe8T7Ko.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 45,
+       "exercises": [
+        {
+         "name": "Standing Calf Raises",
+         "sets": 3,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Intensity: 8",
+         "intensity": "8",
+         "restSec": 45,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 15 reps",
+         "slot": "legs",
+         "alternates": [
+          "Single Leg Deficit DB Calf Raises",
+          "Seated Dumbbell Calf Raises"
+         ],
+         "exerciseId": 1081294
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 45,
+       "exercises": [
+        {
+         "name": "Weighted Plank",
+         "sets": 3,
+         "perSide": false,
+         "instruction": "Elbows under shoulders, squeeze glutes, ribs down, and hold a straight line from head to heels.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 45,
+         "fields": [
+          "time"
+         ],
+         "kind": "time",
+         "distanceUnit": "miles",
+         "time": "40",
+         "summary": "3 sets | 40 secs",
+         "slot": "abs",
+         "exerciseId": 557013,
+         "videoUrl": "https://stream.mux.com/02TbVmvmOPgli01L4lQmH7ZkdY301HVsixRP01QRtPL3cII.m3u8"
+        }
+       ]
+      }
+     ]
     }
    ],
    "schedule": {
     "Mon": "Push Day",
-    "Tue": "Lower · Quad emphasis"
+    "Tue": "Lower · Quad emphasis",
+    "Thu": "Pull Day",
+    "Fri": "Glutes · Dedicated day"
    },
-   "daysPresent": 4,
+   "daysPresent": 6,
    "weeks": 1
   }
  ]

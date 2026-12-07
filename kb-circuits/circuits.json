@@ -3,8 +3,804 @@
  "coach": "Adam Gooch",
  "source": "https://x.com/Asgooch",
  "unit": "lb",
- "updated": "2026-11-22",
+ "updated": "2026-12-06",
  "circuits": [
+  {
+   "id": "2129714227229196797",
+   "date": "2026-12-06",
+   "title": "Kettlebell strength building at its finest",
+   "url": "https://x.com/Asgooch/status/2129714227229196797",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 30,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "shoulders",
+    "core",
+    "hips",
+    "back"
+   ],
+   "tags": [
+    "full",
+    "core"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "RFE Split Squats",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Dead Clean",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Seated Waiters Press",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "High Plank Pull Thru",
+     "reps": 16,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; last frames checked: no end card, no rest stated",
+    "Caption does not say each side for RFE Split Squats, Dead Clean or Seated Waiters Press"
+   ]
+  },
+  {
+   "id": "2129247821429961184",
+   "date": "2026-12-05",
+   "title": "The Most Basic Kettlebell Complex",
+   "url": "https://x.com/Asgooch/status/2129247821429961184",
+   "format": "complex",
+   "rounds": 4,
+   "rest": "2 min",
+   "restSec": 120,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 18,
+   "focus": "full",
+   "regions": [
+    "hips",
+    "back",
+    "legs",
+    "shoulders"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Swing Cleans",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Goblet Squats",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Goblet Press",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Bent Over Row",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Title card adds 'for complete beginners'",
+    "Swing Cleans and Bent Over Row labels do not say each side or total"
+   ]
+  },
+  {
+   "id": "2128952900663550441",
+   "date": "2026-12-04",
+   "title": "At Home Kettlebell Mobility Complex",
+   "url": "https://x.com/Asgooch/status/2128952900663550441",
+   "format": "complex",
+   "rounds": 5,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 22,
+   "focus": "lower",
+   "regions": [
+    "legs",
+    "shoulders",
+    "arms",
+    "core"
+   ],
+   "tags": [
+    "lower",
+    "core"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Squat",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Squat Curl",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Swing Clean/Flip",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Alt Halo",
+     "reps": 6,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Alt Lunge",
+     "reps": 6,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "End card: '5 Rounds x 6 Reps / full vid is one rep': one rep is the whole five-move flow, done 6 times per round (so 6 of each move, in sequence)",
+    "No rest stated"
+   ]
+  },
+  {
+   "id": "2128610682056675374",
+   "date": "2026-12-03",
+   "title": "Single Kettlebell Beginner Workout",
+   "url": "https://x.com/Asgooch/status/2128610682056675374",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 49,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "hips",
+    "back",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Clean to Squat",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Goblet Alt Lunge",
+     "reps": 20,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Bent Over Row",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Floor Press",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; no rest stated; ends with an app call to action"
+   ]
+  },
+  {
+   "id": "2128220371522318730",
+   "date": "2026-12-02",
+   "title": "The Best Beginner Kettlebell Workout",
+   "url": "https://x.com/Asgooch/status/2128220371522318730",
+   "format": "other",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": null,
+   "focus": "full",
+   "regions": [
+    "hips",
+    "back",
+    "chest",
+    "legs",
+    "shoulders",
+    "core"
+   ],
+   "tags": [
+    "full",
+    "core"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Clean to Squat",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Bent Over Row",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Floor Press",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Halo",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "partial",
+   "gaps": [
+    "13 s preview video: labels name the moves only, no reps",
+    "No rounds, sets or rest anywhere (caption points to the full program); checked the last frames twice, no end card"
+   ]
+  },
+  {
+   "id": "2127903647530901795",
+   "date": "2026-12-01",
+   "title": "Be more athletic with kettlebells",
+   "url": "https://x.com/Asgooch/status/2127903647530901795",
+   "format": "rounds",
+   "rounds": 5,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 24,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "shoulders",
+    "hips",
+    "back"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swing Clean/Squat",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Alt Lunge",
+     "reps": 12,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "B-Stance RDL/Row",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Close Grip OHP",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "Rest not stated; end card not checked (multi-media post)",
+    "B-Stance RDL/Row does not say each side"
+   ]
+  },
+  {
+   "id": "2127483015420838101",
+   "date": "2026-11-30",
+   "title": "The best way to build strength that works",
+   "url": "https://x.com/Asgooch/status/2127483015420838101",
+   "format": "rounds",
+   "rounds": 4,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 18,
+   "focus": "full",
+   "regions": [
+    "hips",
+    "back",
+    "shoulders",
+    "legs"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "FR/Suitcase Lunge",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Incline KB Press",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Dead Stop Row",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "Rest not stated; end card not checked (multi-media post)",
+    "Caption says 'a couple kettlebells'; FR/Suitcase Lunge may use two bells (not confirmed), logged as one"
+   ]
+  },
+  {
+   "id": "2126778803016057332",
+   "date": "2026-11-28",
+   "title": "How I build strength and muscle with kettlebell workouts",
+   "url": "https://x.com/Asgooch/status/2126778803016057332",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 34,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "back",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Assisted Clean/Squat",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Goblet Lunge",
+     "reps": 16,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Gorilla Row",
+     "reps": 20,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Close Grip Floor Press",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; no rest stated; end card not checked (multi-media post)"
+   ]
+  },
+  {
+   "id": "2125950506875175350",
+   "date": "2026-11-26",
+   "title": "Build a strong core with kettlebell workouts",
+   "url": "https://x.com/Asgooch/status/2125950506875175350",
+   "format": "other",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": null,
+   "focus": "core",
+   "regions": [
+    "core",
+    "shoulders",
+    "legs"
+   ],
+   "tags": [
+    "core"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Seated Close Grip Press",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Russian Twist",
+     "reps": 16,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Bear Pose Drag",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Front Rack/Suitcase March",
+     "reps": 30,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Overhead Crunches",
+     "reps": 15,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "partial",
+   "gaps": [
+    "Opening text: 'Building a strong core can fix a lot of your problems...here's the workout'",
+    "No rounds or rest stated; no end card",
+    "Russian Twist x16 and Front Rack/Suitcase March x30 do not say each side or total"
+   ]
+  },
+  {
+   "id": "2125661866492129554",
+   "date": "2026-11-25",
+   "title": "Two complexes, one brutal workout",
+   "url": "https://x.com/Asgooch/status/2125661866492129554",
+   "format": "complex",
+   "rounds": 5,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 14,
+   "focus": "full",
+   "regions": [
+    "back",
+    "hips",
+    "legs",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swing/Clean/Squat",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Alt Row/Two Hand Row/Pushup",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "Last frames checked: no end card; rest not stated"
+   ]
+  },
+  {
+   "id": "2124935082003587133",
+   "date": "2026-11-23",
+   "title": "The Hardest Most Simple Kettlebell Complex",
+   "url": "https://x.com/Asgooch/status/2124935082003587133",
+   "format": "complex",
+   "rounds": 5,
+   "rest": "2-3 min",
+   "restSec": 150,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": 56.0,
+   "minutes": 25,
+   "focus": "lower",
+   "regions": [
+    "hips",
+    "back",
+    "legs"
+   ],
+   "tags": [
+    "lower"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Deadlift",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Row",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Swing",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Swing Clean",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Squat",
+     "reps": 5,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Labels name the moves only; reps from the end card '5 Rounds x 5 Reps / 2-3 minutes rest'",
+    "Caption: 'I used 56kg and it crushed me!'"
+   ]
+  },
   {
    "id": "2124485574564454711",
    "date": "2026-11-22",

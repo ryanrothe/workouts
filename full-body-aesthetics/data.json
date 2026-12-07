@@ -15536,9 +15536,655 @@
      "score": {
       "type": "unknown"
      }
+    },
+    {
+     "date": "2026-12-06",
+     "dow": "Sun",
+     "week": 2,
+     "type": "rest",
+     "note": "Since this current cycle is 5 days per week, I do not recommend doing any additional work on your rest days. We really need these days to recover so we can keep progressing in those strength numbers each week. Extra activity is only going to hurt your progress, trust me!\n\nThings you can do if you like:\n- Go on a walk\n- Do a fun activity like biking, surfing, a light jog, etc... Just nothing at maximal efforts!\n- Yoga or some kind of mobility/stretching routine\n\nSince nutrition is a big part of our fitness goals, today can also be a great day food shop, meal prep, and remind yourself to dial in this section of your training!\n\nRemember, If you ever have any questions, you can always shoot them in the Facebook Group! The link is on the sidebar!"
+    },
+    {
+     "date": "2026-12-07",
+     "dow": "Mon",
+     "week": 3,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Back Squat",
+       "sets": 1,
+       "reps": "70",
+       "perSide": false,
+       "instruction": "70 reps for time. Same weight as Week 1, 10 more reps than last week. Full depth, sets of 8–10, never to failure. Log your time.",
+       "restSec": 0,
+       "fields": [
+        "reps",
+        "weight",
+        "time"
+       ],
+       "summary": "1 sets | 70 reps",
+       "exerciseId": 523104,
+       "videoUrl": "https://stream.mux.com/Wd5ZY6eNKMpTlCvXNmvgLjLucD00fumPTlqja9AfkgmU.m3u8",
+       "closer": false,
+       "score": {
+        "type": "time-load"
+       }
+      },
+      {
+       "slot": "chest",
+       "name": "Dips",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Chest forward, full stretch at the bottom. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 120,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Push-Up"
+       ],
+       "exerciseId": 553919,
+       "videoUrl": "https://stream.mux.com/QeHmck901CWYHkUVZMYjOK7hSt7foRGBTU5004UQPuJK8.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Meadows Row",
+       "sets": 4,
+       "reps": "8",
+       "perSide": true,
+       "instruction": "Elbow high, pull to your hip, squeeze at the top. Now 4 x 8 per arm, heavier than last week. Leave 1 rep in the tank.\nPerform Each Side",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets (per side) | 8 reps",
+       "alternates": [
+        "Single Arm DB Row"
+       ],
+       "exerciseId": 1195861,
+       "closer": false
+      },
+      {
+       "slot": "shoulders",
+       "name": "Seated Dumbbell Lateral Raises",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Lead with your elbows, stop at shoulder height, no swing. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "exerciseId": 553896,
+       "videoUrl": "https://stream.mux.com/ntRSCIV6AK2qpw6DNMFlv01sfPWD3PXxl68bgbQ7VJ8o.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Double Dumbbell Overhead Extension (Seated)",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Elbows close to your head, lower slowly. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Single Dumbbell Overhead Extension"
+       ],
+       "exerciseId": 553877,
+       "videoUrl": "https://stream.mux.com/ktTCBn5U5GXMeCCcNt005PtF2Sjqlh8JJ7SUCDkoh4Fk.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Dumbbell Hammer Curl",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Palms in, elbows pinned to your sides. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Zottman Curl"
+       ],
+       "exerciseId": 523068,
+       "videoUrl": "https://stream.mux.com/POdah01q3AHfdgJqPqmxBfqbiCl2UtrKSYTetvmP02bRc.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "abs",
+       "name": "Incline Reverse Crunch",
+       "sets": 4,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Curl your hips up, take 3 seconds to lower. Add a plate on your chest if it feels easy. Add a set: 4 x 15. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 15 reps",
+       "alternates": [
+        "Cable Crunches",
+        "Weighted Sit-Up"
+       ],
+       "exerciseId": 1038226,
+       "closer": false
+      }
+     ],
+     "note": "🚨 WEEK 3 OF AMERICAN VOLUME: THE SEVENTY! 🇺🇸\n\n👉 JUST JOINING? Start right here with today's workout. Everyone trains on the same day, worldwide. Look at last week's log and beat those numbers.\n\n1️⃣ THE MAIN LIFT: Same weight as Week 1. Start a clock and do 70 total reps as fast as you can (Friday deadlifts are 60, no more than 5 reps per set). Split the reps any way you want and log your time.\n\n2️⃣ AFTER THE MAIN LIFT: 6 movements at your heaviest weights of the month. Every movement is 4 sets. Leave 1 rep in the tank on the last set.\n\n3️⃣ HOW TO LOG: Log the weight and reps on every working set. If a movement is one side at a time, do the full reps on each side. Sets, reps and rest are listed on each movement.\n\n4️⃣ WED + SAT (OPTIONAL): Conditioning for your heart and lungs. Wednesday is The Long Talk, a steady 27-minute build. Saturday is The Redline, 6 hard 2-minute rounds.\n\n🔁 No machine or training at home? Every exercise has a swap.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Sunday. Next week is THE REMATCH.\n\nTag us in your training: @ryanfisch & @chalk.performancetraining"
+    },
+    {
+     "date": "2026-12-08",
+     "dow": "Tue",
+     "week": 3,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Barbell Bench Press",
+       "sets": 1,
+       "reps": "70",
+       "perSide": false,
+       "instruction": "70 reps for time. Same weight as Week 1, 10 more reps than last week. Touch your chest, lock out, never fail under the bar. Log your time.",
+       "fields": [
+        "reps",
+        "weight",
+        "time"
+       ],
+       "summary": "1 sets | 70 reps",
+       "alternates": [
+        "Dumbbell Bench Press",
+        "Push-Up"
+       ],
+       "exerciseId": 523081,
+       "videoUrl": "https://stream.mux.com/iZW8pIuhF003RWATFKkUXyVmAr86TaEMbYHFOqtF02wjo.m3u8",
+       "closer": false,
+       "score": {
+        "type": "time-load"
+       }
+      },
+      {
+       "slot": "legs",
+       "name": "Dumbbell RDL",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Soft knees, hips back, feel the hamstring stretch. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 120,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Single-leg Dumbbell RDL",
+        "RDL"
+       ],
+       "exerciseId": 553883,
+       "videoUrl": "https://stream.mux.com/kO9lb9JdJNctxuvXIdSN02E6XdDQhRwekOWbedsalMDU.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Pull-Up",
+       "sets": 4,
+       "reps": "-1",
+       "perSide": false,
+       "instruction": "Full hang at the bottom, chest toward the bar. Add a set and beat last week's total. Stop 1 rep short. Log your reps.",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | max reps",
+       "alternates": [
+        "Wide-Grip Lat Pulldown",
+        "Inverted Pull-Up"
+       ],
+       "exerciseId": 523089,
+       "videoUrl": "https://stream.mux.com/S01ilh7cAtId5WtpDVxk02eCwJ6SodTYe702yoHW8letlE.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "shoulders",
+       "name": "Face-Pulls",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Pull the rope to your eyes, elbows high. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Bent Over Dumbbell Lateral Raises",
+        "Pull-Aparts"
+       ],
+       "exerciseId": 557033,
+       "videoUrl": "https://stream.mux.com/r02EQkF00pQXoEgA00gC02hLtWi58ydl01n004NfU5aNP7n8I.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Incline Tate Press",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Elbows out wide, lower the bells to your chest, then straighten. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.\nIntensity: 9/10",
+       "intensity": "9/10",
+       "restSec": 60,
+       "fields": [
+        "reps"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Push-Up"
+       ],
+       "exerciseId": 633931,
+       "videoUrl": "https://stream.mux.com/2w52tuYvum00e8P6Pm4fGnhLyVyZO1A43ssLJES5UtWc.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Dumbbell Spider Curl",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Chest down on the bench, arms hang straight, curl slowly. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "EZ Bar Preacher Curl"
+       ],
+       "exerciseId": 638059,
+       "videoUrl": "https://stream.mux.com/seZH2rwKntelc0201dILAVqUW9gHt3tOua7MkmrATFAFM.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "legs",
+       "name": "Leg Press Calf Raise",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Full stretch at the bottom, pause at the top. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Seated Dumbbell Calf Raises",
+        "Single Leg Deficit DB Calf Raises"
+       ],
+       "exerciseId": 624189,
+       "videoUrl": "https://stream.mux.com/SZZ4a1TQ02oMr8u01Rfq7wjBvBi00PQeTFnusa1EUYEdfQ.m3u8",
+       "closer": false
+      }
+     ],
+     "note": "🚨 WEEK 3 OF AMERICAN VOLUME: THE SEVENTY! 🇺🇸\n\n👉 JUST JOINING? Start right here with today's workout. Everyone trains on the same day, worldwide. Look at last week's log and beat those numbers.\n\n1️⃣ THE MAIN LIFT: Same weight as Week 1. Start a clock and do 70 total reps as fast as you can (Friday deadlifts are 60, no more than 5 reps per set). Split the reps any way you want and log your time.\n\n2️⃣ AFTER THE MAIN LIFT: 6 movements at your heaviest weights of the month. Every movement is 4 sets. Leave 1 rep in the tank on the last set.\n\n3️⃣ HOW TO LOG: Log the weight and reps on every working set. If a movement is one side at a time, do the full reps on each side. Sets, reps and rest are listed on each movement.\n\n4️⃣ WED + SAT (OPTIONAL): Conditioning for your heart and lungs. Wednesday is The Long Talk, a steady 27-minute build. Saturday is The Redline, 6 hard 2-minute rounds.\n\n🔁 No machine or training at home? Every exercise has a swap.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Sunday. Next week is THE REMATCH.\n\nTag us in your training: @ryanfisch & @chalk.performancetraining"
+    },
+    {
+     "date": "2026-12-09",
+     "dow": "Wed",
+     "week": 3,
+     "type": "conditioning",
+     "title": "Warm-Up",
+     "optional": true,
+     "modalities": [],
+     "text": "\"THE PRIMER\"\n\n(0:00–5:00) — Same machine you're using today. Start very easy and build a little each minute.\n\nThen 2 x 20 seconds a little faster than today's hard pace, with 40 seconds easy after each.\n\nShake it out, then start the clock.",
+     "work": {
+      "durationSec": null
+     },
+     "score": {
+      "type": "unknown"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "dow": "Thu",
+     "week": 3,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Barbell Strict Press",
+       "sets": 1,
+       "reps": "70",
+       "perSide": false,
+       "instruction": "70 reps for time. Same weight as Week 1, 10 more reps than last week. Squeeze your glutes, no leg drive. Log your time.",
+       "fields": [
+        "reps",
+        "weight",
+        "time"
+       ],
+       "summary": "1 sets | 70 reps",
+       "alternates": [
+        "Dumbbell Shoulder Press"
+       ],
+       "exerciseId": 523024,
+       "videoUrl": "https://stream.mux.com/X3QbFomXOevQSXTflWLiCwNs2HqJgNDh02YyKwLVNvyM.m3u8",
+       "closer": false,
+       "score": {
+        "type": "time-load"
+       }
+      },
+      {
+       "slot": "legs",
+       "name": "Barbell Hip Thrust",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Chin tucked, ribs down, squeeze hard at the top. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Hip Thrust Machine"
+       ],
+       "exerciseId": 557039,
+       "videoUrl": "https://stream.mux.com/YT4krFtjjAOZslukMkCopi76kZpvnboF1iySssXCrX4.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Straight Arm Lat Pull-Down",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Arms straight, pull to your thighs, ribs down. Now 4 x 10, heavier than last week. Leave 1 rep in the tank on the last set.\nIntensity: 9/10",
+       "intensity": "9/10",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Dumbbell Pullover",
+        "Straight Arm Lat Pull-Down (Banded)"
+       ],
+       "exerciseId": 553902,
+       "videoUrl": "https://stream.mux.com/00sLF02RFMiFbD015fzM02eschlrb1T300y2q1cAqEO4Svt00.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Pec Dec",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Squeeze your hands together, return slowly, shoulders down. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.\nIntensity: 9/10",
+       "intensity": "9/10",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Flat Dumbbell Fly",
+        "Cable Fly"
+       ],
+       "exerciseId": 1078437,
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Incline Hammer Dumbbell Curl",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Elbows behind your body, palms in, curl slowly. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "Dumbbell Supinated Curl"
+       ],
+       "exerciseId": 624243,
+       "videoUrl": "https://stream.mux.com/m1EexO74pG8Xj3mqQ7Dyc53y89669uwOeR019TX8zfjk.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Diamond Push-Ups ",
+       "sets": 4,
+       "reps": "-1",
+       "perSide": false,
+       "instruction": "Hands under your chest, elbows tight, body straight. Add a set and beat last week's total. Stop 1 rep short. Log your reps.",
+       "restSec": 60,
+       "fields": [
+        "reps"
+       ],
+       "summary": "4 sets | max reps",
+       "alternates": [
+        "Push-Up"
+       ],
+       "exerciseId": 1228871,
+       "videoUrl": "https://stream.mux.com/qsEFcZSvIl029zkNkDH5rhEp7028CFzCQYr63CeAW5xIQ.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "abs",
+       "name": "Russian Twist",
+       "sets": 4,
+       "reps": "14",
+       "perSide": false,
+       "instruction": "Lean back a little, turn from your ribs, move slowly. Left + right = 1 rep. Add a set: 4 x 14, heavier than last week. Leave 1 rep in the tank.\nIntensity: 9/10",
+       "intensity": "9/10",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 14 reps",
+       "alternates": [
+        "Banded Wood Chops"
+       ],
+       "exerciseId": 557011,
+       "videoUrl": "https://stream.mux.com/bjfhd00IuyRR009r1Uu3kh3oNABbZCwD026klUbROiFBvI.m3u8",
+       "closer": false
+      }
+     ],
+     "note": "🚨 WEEK 3 OF AMERICAN VOLUME: THE SEVENTY! 🇺🇸\n\n👉 JUST JOINING? Start right here with today's workout. Everyone trains on the same day, worldwide. Look at last week's log and beat those numbers.\n\n1️⃣ THE MAIN LIFT: Same weight as Week 1. Start a clock and do 70 total reps as fast as you can (Friday deadlifts are 60, no more than 5 reps per set). Split the reps any way you want and log your time.\n\n2️⃣ AFTER THE MAIN LIFT: 6 movements at your heaviest weights of the month. Every movement is 4 sets. Leave 1 rep in the tank on the last set.\n\n3️⃣ HOW TO LOG: Log the weight and reps on every working set. If a movement is one side at a time, do the full reps on each side. Sets, reps and rest are listed on each movement.\n\n4️⃣ WED + SAT (OPTIONAL): Conditioning for your heart and lungs. Wednesday is The Long Talk, a steady 27-minute build. Saturday is The Redline, 6 hard 2-minute rounds.\n\n🔁 No machine or training at home? Every exercise has a swap.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Sunday. Next week is THE REMATCH.\n\nTag us in your training: @ryanfisch & @chalk.performancetraining"
+    },
+    {
+     "date": "2026-12-11",
+     "dow": "Fri",
+     "week": 3,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Barbell Deadlift",
+       "sets": 1,
+       "reps": "60",
+       "perSide": false,
+       "instruction": "60 reps for time. Same weight as Week 1, 10 more reps than last week. Max 5 reps a set, dead stop, flat back. Log your time.",
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "1 sets | 60 reps",
+       "exerciseId": 523103,
+       "videoUrl": "https://stream.mux.com/PL0200SsqNPAsKr00GIuHREEKKYiQO02NM02oqMCdCEHksxg.m3u8",
+       "closer": false,
+       "score": {
+        "type": "time-load"
+       }
+      },
+      {
+       "slot": "chest",
+       "name": "Dumbbell Bench Press",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Elbows at 45 degrees, lower slowly, press to lockout. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 120,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Weighted Push-Ups"
+       ],
+       "exerciseId": 523079,
+       "videoUrl": "https://stream.mux.com/E7VDLBnPm8IOlIRjHKbiMRpfQacVxNYzVKSBwHBYixs.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Chest Supported Prone Dumbbell Row",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Chest on the pad, pull your elbows back, squeeze. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 120,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Single Arm DB Row"
+       ],
+       "exerciseId": 638046,
+       "videoUrl": "https://stream.mux.com/NYhasCOpLBepD02CRAKx4aYiB6Pf2E5Z2lJumiT71kXU.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "shoulders",
+       "name": "Dumbbell Lateral Raise",
+       "sets": 4,
+       "reps": "20",
+       "perSide": false,
+       "instruction": "Lead with your elbows, no swinging. Add a set: 8 heavy top-half reps, then 12 full. Heavier than last week.",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "4 sets | 20 reps",
+       "exerciseId": 523059,
+       "videoUrl": "https://stream.mux.com/AdEiZIM02Q1A56On99PSpdiBPy2q9Wjb8iM01OfKnGQNQ.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Supinated Dumbbell Curls",
+       "sets": 4,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Palms up, elbows pinned, lower slowly. Now 4 x 10, heavier than last week. Leave 1 rep in the tank.",
+       "intensity": "",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "4 sets | 10 reps",
+       "alternates": [
+        "EZ Bar Preacher Curl"
+       ],
+       "exerciseId": 553909,
+       "videoUrl": "https://stream.mux.com/Gw3tZgXd8XcelhOWnbd5VAk02WkzdUJN026aW008Pbdl24.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Close Grip Bench Press ",
+       "sets": 4,
+       "reps": "8",
+       "perSide": false,
+       "instruction": "Elbows in, lower the bar toward your chin, press up. Now 4 x 8, heavier than last week. Leave 1 rep in the tank on the last set.",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "4 sets | 8 reps",
+       "alternates": [
+        "Dumbbell Bench Press (Neutral Grip)"
+       ],
+       "exerciseId": 553920,
+       "videoUrl": "https://stream.mux.com/BOz3V600POL16Fzji4r4xgTi4rg6b01NqRdbmmAHGExPg.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "legs",
+       "name": "Standing Calf Raises",
+       "sets": 4,
+       "reps": "-1",
+       "perSide": false,
+       "instruction": "Use a deficit if you can. Full stretch at the bottom, no bouncing. Add a set and beat last week's total. Pause 1 second at the top. Log your reps.",
+       "restSec": 60,
+       "fields": [
+        "reps"
+       ],
+       "summary": "4 sets | max reps",
+       "alternates": [
+        "Seated Dumbbell Calf Raises"
+       ],
+       "exerciseId": 633949,
+       "videoUrl": "https://stream.mux.com/S8Wp7gCna9XVLIcOsLRL97vqlGr02xH2yKz01Eg85qUzI.m3u8",
+       "closer": false
+      }
+     ],
+     "note": "🚨 WEEK 3 OF AMERICAN VOLUME: THE SEVENTY! 🇺🇸\n\n👉 JUST JOINING? Start right here with today's workout. Everyone trains on the same day, worldwide. Look at last week's log and beat those numbers.\n\n1️⃣ THE MAIN LIFT: Same weight as Week 1. Start a clock and do 70 total reps as fast as you can (Friday deadlifts are 60, no more than 5 reps per set). Split the reps any way you want and log your time.\n\n2️⃣ AFTER THE MAIN LIFT: 6 movements at your heaviest weights of the month. Every movement is 4 sets. Leave 1 rep in the tank on the last set.\n\n3️⃣ HOW TO LOG: Log the weight and reps on every working set. If a movement is one side at a time, do the full reps on each side. Sets, reps and rest are listed on each movement.\n\n4️⃣ WED + SAT (OPTIONAL): Conditioning for your heart and lungs. Wednesday is The Long Talk, a steady 27-minute build. Saturday is The Redline, 6 hard 2-minute rounds.\n\n🔁 No machine or training at home? Every exercise has a swap.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Sunday. Next week is THE REMATCH.\n\nTag us in your training: @ryanfisch & @chalk.performancetraining"
+    },
+    {
+     "date": "2026-12-12",
+     "dow": "Sat",
+     "week": 3,
+     "type": "conditioning",
+     "title": "Warm-Up",
+     "optional": true,
+     "modalities": [],
+     "text": "\"THE PRIMER\"\n\n(0:00–5:00) — Same machine you're using today. Start very easy and build a little each minute.\n\nThen 2 x 20 seconds a little faster than today's hard pace, with 40 seconds easy after each.\n\nShake it out, then start the clock.",
+     "work": {
+      "durationSec": null
+     },
+     "score": {
+      "type": "unknown"
+     }
     }
    ],
-   "daysPresent": 13,
+   "daysPresent": 20,
    "structure": {
     "mainLiftRepMaxByWeek": null,
     "accessoryRepsByWeek": null

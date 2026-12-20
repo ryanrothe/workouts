@@ -3,8 +3,530 @@
  "coach": "Adam Gooch",
  "source": "https://x.com/Asgooch",
  "unit": "lb",
- "updated": "2026-12-06",
+ "updated": "2026-12-18",
  "circuits": [
+  {
+   "id": "2134027547558252992",
+   "date": "2026-12-18",
+   "title": "15 Minute Full Body Beginner Complex",
+   "url": "https://x.com/Asgooch/status/2134027547558252992",
+   "format": "complex",
+   "rounds": 4,
+   "rest": "2-3 min",
+   "restSec": 150,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 26,
+   "focus": "full",
+   "regions": [
+    "hips",
+    "back",
+    "legs",
+    "shoulders"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swing",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": "8-10 reps"
+    },
+    {
+     "name": "Swing Clean",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": "8-10 reps"
+    },
+    {
+     "name": "Goblet Squat",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": "8-10 reps"
+    },
+    {
+     "name": "Goblet Press",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": "8-10 reps"
+    },
+    {
+     "name": "Bent Over Row",
+     "reps": null,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": "8-10 reps"
+    }
+   ],
+   "source": "video",
+   "confidence": "partial",
+   "gaps": [
+    "Reps are an 8-10 range from the end card '4 Rounds x 8-10 Reps / 2-3 minutes rest', not a single count",
+    "Labels name the moves only"
+   ]
+  },
+  {
+   "id": "2133615213454758244",
+   "date": "2026-12-17",
+   "title": "Just over here getting jacked with just kettlebells",
+   "url": "https://x.com/Asgooch/status/2133615213454758244",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 2,
+   "refBellKg": null,
+   "minutes": 38,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "back",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": false,
+   "exercises": [
+    {
+     "name": "DBL Clean/Squat",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 5,
+     "note": null
+    },
+    {
+     "name": "Alt Suitcase Lunge",
+     "reps": 20,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": 3,
+     "note": null
+    },
+    {
+     "name": "See-Saw Floor Press",
+     "reps": 20,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "See-Saw Row",
+     "reps": 24,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "text",
+   "confidence": "high",
+   "gaps": [
+    "No title card: title taken from caption",
+    "Straight sets in 'sets x reps' form, not a circuit; no rest stated; end card not checked (multi-media post)",
+    "DBL and See-Saw moves use two bells"
+   ]
+  },
+  {
+   "id": "2132983366366453911",
+   "date": "2026-12-15",
+   "title": "The Most Brutal Kettlebell Complex (but way more brutal)",
+   "url": "https://x.com/Asgooch/status/2132983366366453911",
+   "format": "complex",
+   "rounds": 5,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 34,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "hips",
+    "back",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Swing Clean",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Goblet Squat",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Goblet Alt Lunge",
+     "reps": 10,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Two Hand Row",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Close Grip Pushup",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "End card: 'Complete for 5 Total Rounds'; no rest stated",
+    "Caption: 'the hardest one you'll ever do'"
+   ]
+  },
+  {
+   "id": "2132548330295079225",
+   "date": "2026-12-14",
+   "title": "\"Gym Bro\" Kettlebell Muscle Building Workout",
+   "url": "https://x.com/Asgooch/status/2132548330295079225",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 2,
+   "refBellKg": null,
+   "minutes": 31,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "back",
+    "chest",
+    "hips"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": false,
+   "exercises": [
+    {
+     "name": "RFE Split Squats",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 5,
+     "note": null
+    },
+    {
+     "name": "Offset Lunge/B-Stance RDL",
+     "reps": 8,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Bent Over Row",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Waiters Floor Press",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; no end card, no rest stated",
+    "RFE Split Squats shown holding two bells; the other moves use one",
+    "Labels do not say each side"
+   ]
+  },
+  {
+   "id": "2132185322146632117",
+   "date": "2026-12-13",
+   "title": "Beginner Full Body Kettlebell Workout",
+   "url": "https://x.com/Asgooch/status/2132185322146632117",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 34,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "hips",
+    "back",
+    "chest"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Swings",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Squat to Alt Lunge",
+     "reps": 10,
+     "seconds": null,
+     "alt": true,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "SA to Two Hand Row",
+     "reps": 20,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Close Grip Pushup",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; no end card, no rest stated",
+    "SA to Two Hand Row x20 does not say each side or total"
+   ]
+  },
+  {
+   "id": "2130753812562579751",
+   "date": "2026-12-09",
+   "title": "Kettlebell Upper Body Muscle Building",
+   "url": "https://x.com/Asgooch/status/2130753812562579751",
+   "format": "sets",
+   "rounds": null,
+   "rest": null,
+   "restSec": null,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 35,
+   "focus": "upper",
+   "regions": [
+    "arms",
+    "shoulders",
+    "back",
+    "core"
+   ],
+   "tags": [
+    "upper",
+    "core"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Row/Clean",
+     "reps": 10,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Close Grip Press",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 4,
+     "note": null
+    },
+    {
+     "name": "Half Kneeling Windmill",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 3,
+     "note": null
+    },
+    {
+     "name": "Kneeling Goblet Curl",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 3,
+     "note": null
+    },
+    {
+     "name": "Triceps Ext",
+     "reps": 12,
+     "seconds": null,
+     "alt": false,
+     "perSide": false,
+     "sets": 3,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Straight sets in 'sets x reps' form, not a circuit; no end card, no rest stated",
+    "Row/Clean and Half Kneeling Windmill labels do not say each side or total",
+    "Caption: 'All it takes is 30 minutes and you only need one kettlebell'"
+   ]
+  },
+  {
+   "id": "2130031692111028561",
+   "date": "2026-12-07",
+   "title": "Single Kettlebell Athletic Complex",
+   "url": "https://x.com/Asgooch/status/2130031692111028561",
+   "format": "complex",
+   "rounds": 6,
+   "rest": "2-3 min",
+   "restSec": 150,
+   "capMin": null,
+   "bells": 1,
+   "refBellKg": null,
+   "minutes": 38,
+   "focus": "full",
+   "regions": [
+    "legs",
+    "back",
+    "hips",
+    "shoulders"
+   ],
+   "tags": [
+    "full"
+   ],
+   "travel": true,
+   "exercises": [
+    {
+     "name": "Row",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Clean",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Thruster",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": null,
+     "note": null
+    },
+    {
+     "name": "Rev Lunge",
+     "reps": 6,
+     "seconds": null,
+     "alt": false,
+     "perSide": true,
+     "sets": null,
+     "note": null
+    }
+   ],
+   "source": "video",
+   "confidence": "high",
+   "gaps": [
+    "Labels name the moves only; reps and each side from the end card '6 Rounds x 6 Reps (each side) / 2-3 minutes rest'",
+    "First half of the video shows the sequence unlabeled on one side, labels appear on the second side"
+   ]
+  },
   {
    "id": "2129714227229196797",
    "date": "2026-12-06",

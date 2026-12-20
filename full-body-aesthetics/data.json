@@ -16831,9 +16831,743 @@
      "score": {
       "type": "unknown"
      }
+    },
+    {
+     "date": "2026-12-20",
+     "dow": "Sun",
+     "week": 4,
+     "type": "rest",
+     "note": "🛌 REST DAY\n\n😌 RECOVER\nNo lifting today. Walk, get outside, stretch, or do easy mobility if you want.\n\n👋 JUST JOINING?\nDon't worry if you're just starting today. Just hop in with everybody else from around the world and it'll eventually equal out. No need to go back.\n\n📅 Lift Mon · Tue · Thu · Fri. Optional longevity Wed + Sat. Rest Sunday.\n\n🤝 Tag us: @ryanfisch & @chalk.performancetraining"
     }
    ],
-   "daysPresent": 27,
+   "daysPresent": 28,
+   "structure": {
+    "mainLiftRepMaxByWeek": null,
+    "accessoryRepsByWeek": null
+   }
+  },
+  {
+   "id": "2026-12-21",
+   "label": "Block starting Dec 21, 2026",
+   "startDate": "2026-12-21",
+   "weeks": 4,
+   "schedule": {
+    "lift": [
+     "Mon",
+     "Tue",
+     "Thu",
+     "Fri"
+    ],
+    "optionalConditioning": [
+     "Wed",
+     "Sat"
+    ]
+   },
+   "intro": "🇺🇸 AMERICAN VOLUME | NEW 4-WEEK BLOCK\n\n👉 New here? Start today. Every 4 weeks we kick off a brand-new training cycle, so you won't miss out by joining now. Complete today's workout, track your progress, and before you know it you'll be right in sync with the CHALK community.\n\nNew block. New lifts. Same race against the clock.\n\n⏱️ THE MAIN LIFTS\n\nEach lifting session begins with a main lift performed for time. Choose a weight you could perform for approximately 15-20 unbroken reps when fresh. Complete 50 total reps, breaking them up however you'd like. Rest as needed, but the clock never stops.\n\nAim to finish in 6-8 minutes. If it takes longer than 8 minutes, reduce your weight by 10% for the remainder of the block.\n\n📈 THE 4-WEEK PROGRESSION\n\nWeek 1: 50 Reps (Establish your baseline)\nWeek 2: 60 Reps\nWeek 3: 70 Reps\nWeek 4: 50 Reps (THE REMATCH)\n\nKeep the same weight for each main lift throughout all four weeks. We're progressively increasing your workload before retesting your original 50-rep effort in Week 4. The goal? Same weight, same reps, faster time.\n\n💪 ACCESSORY WORK\n\nSix additional movements each session, with progressive increases in weight, volume, and effort. This week, establish your working weights and leave 3 reps in reserve on your final sets.\n\n📅 WEEKLY SCHEDULE\n\nMonday: Full Body\nTuesday: Full Body\nWednesday: Optional Conditioning (20-30 min)\nThursday: Full Body\nFriday: Full Body\nSaturday: Optional Conditioning (Intervals)\nSunday: Rest\n\nFor conditioning, choose between running, rowing, biking, or skiing. Stick with the same option throughout the block to accurately measure your progress.\n\nTraining at home or missing equipment? Every exercise has an alternative.\n\nNo max testing this month. Just you, the weights, and the clock. Let's see how much progress we can make in 4 weeks!\n\n📲 Tag us: @ryanfisch & @chalk.performancetraining",
+   "warmup": [
+    "(0:00–3:00)\nChoose ONE:\n- Stair Climber\n- Incline Treadmill Walk\n- Bike\n- Row\n- Ski",
+    "(3:00–6:00)\n2 Rounds:\n10 Air Squats\n8 Push-Ups\n10 Band Pull-Aparts\n8 Alternating Reverse Lunges\n10 Glute Bridges",
+    "(6:00–8:00)\nMovement-Specific Warm-Up:\nUsing your first exercise of the day:\n8 Reps at 40% of your working weight\n5 Reps at 70% of your working weight",
+    "*Perform additional warm-up sets as needed before heavy lifts.*"
+   ],
+   "days": [
+    {
+     "date": "2026-12-21",
+     "dow": "Mon",
+     "week": 1,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Front Squat",
+       "sets": 1,
+       "reps": "50",
+       "perSide": false,
+       "instruction": "Complete 50 reps as quickly as possible, aiming to finish in 6–8 minutes. Use a weight you could normally lift for about 15 fresh reps. As you work through the 50 reps, perform sets of 8–10 with only 20–30 seconds of rest, maintaining good form and pushing hard.\n\n*Elbows high, chest tall, brace hard. Sit straight down and drive up through the middle of your foot. \nIntensity: 7.5",
+       "intensity": "7.5",
+       "fields": [
+        "reps",
+        "weight",
+        "time"
+       ],
+       "summary": "1 sets | 50 reps",
+       "alternates": [
+        "Dumbbell Goblet Squat "
+       ],
+       "exerciseId": 523028,
+       "videoUrl": "https://stream.mux.com/ejtIlNqZfgQb3VbIytVCpNa1qRa02WUndy1FphzPBZUw.m3u8",
+       "closer": false,
+       "score": {
+        "type": "load"
+       }
+      },
+      {
+       "slot": "chest",
+       "name": "Flat Dumbbell Fly",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Intensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Cable Fly",
+        "Push-Up"
+       ],
+       "exerciseId": 553891,
+       "videoUrl": "https://stream.mux.com/loH3LeouQLkQTneENriv8SH4JOmfdq3xl5HAfyachto.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Barbell Pendlay Row",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Flat back, torso almost parallel to the floor. Pull the bar to your lower chest and set it back on the floor every rep.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Chest Supported Prone Dumbbell Row",
+        "Inverted Pull-Up"
+       ],
+       "exerciseId": 769576,
+       "videoUrl": "https://stream.mux.com/ONyco9j1LHUWcg2CwO5RILkBmM35kTPAmrlA5HT8Wjs.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Dumbbell Bent Over Row",
+       "sets": 3,
+       "reps": "15",
+       "perSide": true,
+       "instruction": "Lead with your elbow, pull the bell up to about chest height, and keep it close to your body.\nIntensity: 7.5\nPerform Each Side",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets (per side) | 15 reps",
+       "alternates": [
+        "Barbell Upright Row",
+        "Cable Lateral Raise"
+       ],
+       "exerciseId": 566884,
+       "videoUrl": "https://stream.mux.com/CavkGcBGD401do9Aoj4RyGImC93bExU7KBZt8fSqQ8Ko.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Dumbbell Tricep Kickback",
+       "sets": 3,
+       "reps": "15",
+       "perSide": true,
+       "instruction": "Upper arm pinned to your side and parallel to the floor. Straighten your arm fully and squeeze at the back.\nIntensity: 7.5\nPerform Each Side",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets (per side) | 15 reps",
+       "alternates": [
+        "Dumbbell Skull Crushers",
+        "Straight Bar Tricep Pushdown"
+       ],
+       "exerciseId": 553892,
+       "videoUrl": "https://stream.mux.com/GF2WDkwEuJ6pOT00BmF8rD601Cp6YTrwfdo1bf3FYAS1A.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Wide Grip Barbell Curl",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Grip wider than your shoulders, elbows pinned, curl without swinging and lower slowly.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Close Grip Barbell Curl",
+        "Zottman Curl"
+       ],
+       "exerciseId": 553907,
+       "videoUrl": "https://stream.mux.com/tvpsQA68VjRaKsOr7O4PHxHtZkOncMvrIGNflhcM700U.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "abs",
+       "name": "Decline Sit-Up",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Feet anchored, curl up one vertebra at a time, and lower with control.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Weighted Sit-Up",
+        "Hanging Leg Raises"
+       ],
+       "exerciseId": 557022,
+       "videoUrl": "https://stream.mux.com/r02CYHhtdZM00y1AFVhckkERzkajAAfUKjABxIiwhNdvI.m3u8",
+       "closer": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "dow": "Tue",
+     "week": 1,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Barbell Incline Bench Press",
+       "sets": 1,
+       "reps": "50",
+       "perSide": false,
+       "instruction": "Complete 50 reps as quickly as possible, aiming to finish in 6–8 minutes. Use a weight you could normally lift for about 15 fresh reps. As you work through the 50 reps, perform sets of 8–10 with only 20–30 seconds of rest, maintaining good form and pushing hard.\n\n*Shoulder blades pinched, feet planted. Lower the bar to your upper chest and press up and slightly back.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "fields": [
+        "reps",
+        "weight",
+        "time"
+       ],
+       "summary": "1 sets | 50 reps",
+       "alternates": [
+        "Dumbbell Incline Bench Press",
+        "Push-Up"
+       ],
+       "exerciseId": 523082,
+       "videoUrl": "https://stream.mux.com/TraB02jsRz008Jm2KXzCXuDPfTKOAfa02zdtv6X1POgs5I.m3u8",
+       "closer": false,
+       "score": {
+        "type": "load"
+       }
+      },
+      {
+       "slot": "legs",
+       "name": "Good Morning",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Bar on your upper back, soft knees, push your hips back with a flat back until your hamstrings stretch, then stand tall.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Full Stop Barbell RDL",
+        "Single-leg Dumbbell RDL"
+       ],
+       "exerciseId": 523027,
+       "videoUrl": "https://stream.mux.com/3mmAcC1b1m6GYU4ZdXe5Ac5Lj01B7WdDgijtCXQs02KFI.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "Neutral-Grip Lat Pulldown",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Chest up, pull the handles to your upper chest, drive your elbows down, and control the way back up.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Lat Pull-down",
+        "Neutral-Grip Seated Low Cable Row",
+        "Pull-Up"
+       ],
+       "exerciseId": 525613,
+       "videoUrl": "https://stream.mux.com/mBvKr5uiNBnn4UrHHv5zIBlRSzlnyGX00mKzQah00l00hE.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Seated DB Reverse Fly",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Sit and hinge forward, slight bend in your elbows, raise the bells out to the sides and squeeze your rear delts.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Chest Supported Dumbbell Reverse Flies",
+        "Machine Rear Delts"
+       ],
+       "exerciseId": 1038289,
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Ez Bar Skull Crusher",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Upper arms point up and stay still. Lower the bar toward your forehead, then extend to lockout.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Dumbbell Skull Crushers"
+       ],
+       "exerciseId": 1195860,
+       "videoUrl": "https://stream.mux.com/PnQ2p901p802fBJXRFMvaxuNFoW7oV02b6i00vCO7feDzrA.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Alternating Dumbbell Curls",
+       "sets": 3,
+       "reps": "15",
+       "perSide": true,
+       "instruction": "Intensity: 7.5\nPerform Each Side",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "3 sets (per side) | 15 reps",
+       "alternates": [
+        "Dumbbell Preacher Curl",
+        "Supinated Dumbbell Curls (Seated)"
+       ],
+       "exerciseId": 553876,
+       "videoUrl": "https://stream.mux.com/9691JFlHz2BJYZ5ZlnlqI5n3RgaUKY4lRaa8UpMCk01M.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "legs",
+       "name": "Seated Calf Raise",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Full stretch at the bottom with a 2-second pause, then drive up and squeeze at the top.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Seated Dumbbell Calf Raises"
+       ],
+       "exerciseId": 554483,
+       "videoUrl": "https://stream.mux.com/ETsUTx44sz1NMRB5pDWZcT6nSBH3XW0000UK87QZWCJgo.m3u8",
+       "closer": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "dow": "Wed",
+     "week": 1,
+     "type": "conditioning",
+     "title": "Warm-Up",
+     "optional": true,
+     "modalities": [
+      "Run",
+      "Row",
+      "Bike"
+     ],
+     "text": "\"THE PRIMER\" (5 min)\n\nSame machine you're using today: run, ski, row, or bike.\n\n3:00 very easy — build pace slightly each minute\n\n2 rounds:\n0:20 slightly faster than today's steady-hard pace\n0:40 very easy recovery\n\nShake it out for 1:00, then start the clock",
+     "work": {
+      "durationSec": null
+     },
+     "score": {
+      "type": "unknown"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "dow": "Thu",
+     "week": 1,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Dumbbell Shoulder Press (Seated)",
+       "sets": 1,
+       "reps": "50",
+       "perSide": false,
+       "instruction": "Complete 50 reps as quickly as possible, aiming to finish in 6–8 minutes. Use a weight you could normally lift for about 15 fresh reps. As you work through the 50 reps, perform sets of 8–10 with only 20–30 seconds of rest, maintaining good form and pushing hard.\n\n*Back against the pad, ribs down. Lower the bells to ear height and press straight up without leaning back.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 0,
+       "fields": [
+        "reps",
+        "time"
+       ],
+       "summary": "1 sets | 50 reps",
+       "alternates": [
+        "Dumbbell Shoulder Press (Neutral Grip)",
+        "Landmine Shoulder Press"
+       ],
+       "exerciseId": 523076,
+       "videoUrl": "https://stream.mux.com/VTvP3TtKnvJsHL8aZLUBAj7vup2GGZ35brzLg5fGFKw.m3u8",
+       "closer": false,
+       "score": {
+        "type": "load"
+       }
+      },
+      {
+       "slot": "legs",
+       "name": "Dumbbell Lunges (Reverse Step)",
+       "sets": 3,
+       "reps": "12",
+       "perSide": true,
+       "instruction": "Step back, lower your back knee toward the floor, keep your front shin vertical, and drive through your front heel.\nIntensity: 7.5\nPerform Each Side",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets (per side) | 12 reps",
+       "alternates": [
+        "Barbell Reverse Lunge",
+        "Walking DB Lunge"
+       ],
+       "exerciseId": 523060,
+       "videoUrl": "https://stream.mux.com/0213n02SgDGDQNDJhVEJukQpFKJuFBB01Li02UhadiUVqB8.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Dumbbell Pullover",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "As soon as you feel the stretch in your lats, that is when the movement is over, and I want you to return back to the starting position. You can definitely do this a little heavier than you think. \nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Straight Arm Lat Pull-Down"
+       ],
+       "exerciseId": 557043,
+       "videoUrl": "https://stream.mux.com/b9nn00VvxbQcCCmcWvc2liIgbIz1hKAj6YsqAp8EaRZI.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Incline Dumbbell Fly",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Slight bend in your elbows, lower in a wide arc until you feel an upper-chest stretch, then bring the bells back together.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Incline Cable Fly",
+        "Pec Dec"
+       ],
+       "exerciseId": 553889,
+       "videoUrl": "https://stream.mux.com/iDp702y01tdxTP3LHeiUO01ElsFD00UahP5XqLFkxAS9Elk.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Dumbbell Preacher Curl",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Upper arms flat on the pad, curl up without lifting your elbows, and lower slowly to a full stretch.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "EZ Bar Preacher Curl",
+        "Rope Cable Bicep Curl"
+       ],
+       "exerciseId": 557026,
+       "videoUrl": "https://stream.mux.com/180202BBLolk5Jv74b00jTRroY8UV91IcBfMrr6ysUACGo.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "chest",
+       "name": "Dips",
+       "sets": 3,
+       "reps": "-1",
+       "perSide": false,
+       "instruction": "Complete 3 sets to failure. If you can do more than 15 reps, then add weight. Your goal is to get somewhere between 8 and 12 reps. \nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "time",
+        "weight"
+       ],
+       "summary": "3 sets | max reps",
+       "alternates": [
+        "Push-Up",
+        "Diamond Push-Ups "
+       ],
+       "exerciseId": 553919,
+       "videoUrl": "https://stream.mux.com/QeHmck901CWYHkUVZMYjOK7hSt7foRGBTU5004UQPuJK8.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "abs",
+       "name": "Barbell Ab Rollout",
+       "sets": 3,
+       "reps": "10",
+       "perSide": false,
+       "instruction": "Kneel, brace your abs, roll out only as far as your lower back stays flat, then pull back with your abs.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps"
+       ],
+       "summary": "3 sets | 10 reps",
+       "alternates": [
+        "Cable Crunches",
+        "Hanging Leg Raises"
+       ],
+       "exerciseId": 633947,
+       "videoUrl": "https://stream.mux.com/a5jixANsW8brXiL6L4Vtzr5C233f7B5nDR02ry7dIQFM.m3u8",
+       "closer": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "dow": "Fri",
+     "week": 1,
+     "type": "strength",
+     "exercises": [
+      {
+       "slot": "main",
+       "name": "Sumo Deadlift",
+       "sets": 1,
+       "reps": "40",
+       "perSide": false,
+       "instruction": "Complete 40 reps as quickly as possible, aiming to finish in 6–8 minutes. Use a weight you could normally lift for about 10 fresh reps. As you work through the 40 reps, perform sets of 8–10 with only 20–30 seconds of rest, maintaining good form and pushing hard.\n\n*Wide stance, toes out, chest up, flat back. Push the floor away and lock out with your hips. Set the bar down fully every rep.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "fields": [
+        "reps",
+        "time"
+       ],
+       "summary": "1 sets | 40 reps",
+       "alternates": [
+        "RDL"
+       ],
+       "exerciseId": 523023,
+       "videoUrl": "https://stream.mux.com/qLoyDY017eP0001EzTWL47khos01F01AQmeKmG7demNKfP00A.m3u8",
+       "closer": false,
+       "score": {
+        "type": "load"
+       }
+      },
+      {
+       "slot": "chest",
+       "name": "Dumbbell Decline Bench Press",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Feet anchored, shoulder blades pinched. Lower the bells to the sides of your lower chest and press up.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Dumbbell Bench Press",
+        "Weighted Push-Ups"
+       ],
+       "exerciseId": 523077,
+       "videoUrl": "https://stream.mux.com/zM01ttotb1NlL8C0101Cg02jb00TEKrN7fz6Hyb6e5TgWfa8.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "back",
+       "name": "T-Bar Row",
+       "sets": 3,
+       "reps": "12",
+       "perSide": false,
+       "instruction": "Hinge with a flat back and chest up. Pull the handles to your belly, squeeze, and lower under control.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 90,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 12 reps",
+       "alternates": [
+        "Neutral-Grip Seated Low Cable Row",
+        "Incline Seal Row"
+       ],
+       "exerciseId": 557018,
+       "videoUrl": "https://stream.mux.com/F02asI5CTuUGRC91rfzReuluuRlrk02r7R017orZlaBCy8.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "shoulders",
+       "name": "Plate Front Raises",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Hold the plate with both hands, raise it to shoulder height with straight arms, no swinging, lower slowly.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Dumbbell Front Raise"
+       ],
+       "exerciseId": 633927,
+       "videoUrl": "https://stream.mux.com/ppFvOtIo02U1JTvOJNINSzPzINrZPNGvBSFs1Q00and4c.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "biceps",
+       "name": "Straight Bar Cable Curl",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Elbows pinned to your sides, curl the bar up, squeeze, and lower slowly to a full stretch.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Rope Cable Bicep Curl",
+        "Close Grip Barbell Curl",
+        "Supinated Dumbbell Curls"
+       ],
+       "exerciseId": 553901,
+       "videoUrl": "https://stream.mux.com/ThEuzwQyb55yFDXAy5k7sV1Io1kiwX4SN8JV01jTGWKQ.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "triceps",
+       "name": "Cable Rope Tricep Extension",
+       "sets": 3,
+       "reps": "15",
+       "perSide": false,
+       "instruction": "Elbows pinned to your sides, push down to full lockout and spread the rope ends apart, then let it rise under control.\nIntensity: 7.5",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets | 15 reps",
+       "alternates": [
+        "Straight Bar Tricep Pushdown",
+        "Tricep Push-Down (Banded)",
+        "Double Dumbbell Overhead Extension (Seated)"
+       ],
+       "exerciseId": 525617,
+       "videoUrl": "https://stream.mux.com/q004o012fnrIcL01zYVyDnlZ8NRd02YXKNvtk1d7ea5IfHM.m3u8",
+       "closer": false
+      },
+      {
+       "slot": "legs",
+       "name": "Single Leg Deficit DB Calf Raises",
+       "sets": 3,
+       "reps": "-1",
+       "perSide": true,
+       "instruction": "Heel hanging off the step, full stretch, rise all the way up, no bouncing. Try and use a weight that gets you between 15 and 20 reps per side. \nIntensity: 7.5\nPerform Each Side",
+       "intensity": "7.5",
+       "restSec": 60,
+       "fields": [
+        "reps",
+        "weight"
+       ],
+       "summary": "3 sets (per side) | max reps",
+       "alternates": [
+        "Deficit Standing Calf Raises"
+       ],
+       "exerciseId": 621880,
+       "videoUrl": "https://stream.mux.com/V6lBvA902P1yt02nuyWE3mMXVqAtIdVXwZ61ZXQeG6AbE.m3u8",
+       "closer": false
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "dow": "Sat",
+     "week": 1,
+     "type": "conditioning",
+     "title": "Warm-Up",
+     "optional": true,
+     "modalities": [
+      "Run",
+      "Row",
+      "Bike"
+     ],
+     "text": "\"THE PRIMER\" (5 min)\n\nSame machine you picked on Wednesday: run, ski, row, or bike.\n\n3:00 very easy — build pace slightly each minute\n\nThen;\n2 rounds:\n0:20 near today's hard interval pace\n0:40 very easy recovery\n\nShake it out for 1:00, then start the clock",
+     "work": {
+      "durationSec": null
+     },
+     "score": {
+      "type": "unknown"
+     }
+    }
+   ],
+   "daysPresent": 6,
    "structure": {
     "mainLiftRepMaxByWeek": null,
     "accessoryRepsByWeek": null

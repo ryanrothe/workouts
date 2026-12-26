@@ -22,6 +22,7 @@
        unit: "reps" | "s" | "none",   // "none" = weight per round only (complexes)
        loaded, bw, lower,              // loaded: weight column; bw: the weight is ADDED to bodyweight
        hitAt?,                         // reps that count as a hit; default repTop (top of the range)
+       openLast?,                      // the last set is open (AMRAP): never filled with the target, minSets excludes it
        goal?, next?, promote? }        // track rows (Father & Son)
    =========================================================================== */
 (function () {
@@ -340,9 +341,9 @@
     // what's missing and starts the rest bar below the grid.
     const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
     const rows = log.sets.map((x, i) => `
-      <div class="sl-row${i >= (spec.minSets || spec.sets || 0) && i < (spec.sets || 0) ? " sl-opt" : ""}${x.d ? " sl-done" : ""}">
+      <div class="sl-row${!spec.openLast && i >= (spec.minSets || spec.sets || 0) && i < (spec.sets || 0) ? " sl-opt" : ""}${x.d ? " sl-done" : ""}">
         <span class="sl-n">${i + 1}</span>
-        ${hasR ? `<input type="number" class="sl-r" inputmode="numeric" pattern="[0-9]*" min="0" step="1" data-i="${i}" placeholder="${spec.repTop != null ? spec.repTop : "–"}" value="${x.r == null ? "" : x.r}">` : ""}
+        ${hasR ? `<input type="number" class="sl-r" inputmode="numeric" pattern="[0-9]*" min="0" step="1" data-i="${i}" placeholder="${spec.openLast && i === spec.sets - 1 ? "max" : spec.repTop != null ? spec.repTop : "–"}" value="${x.r == null ? "" : x.r}">` : ""}
         ${hasW ? `<input type="number" class="sl-w" inputmode="decimal" min="0" step="0.5" data-i="${i}" placeholder="${spec.bw ? "+lb" : "lb"}" value="${x.w == null ? "" : x.w}">` : ""}
         <button type="button" class="sl-ok${x.d ? " on" : ""}" data-i="${i}" aria-pressed="${x.d ? "true" : "false"}" aria-label="Set ${i + 1} done">${ok}</button>
       </div>`).join("");
@@ -365,6 +366,7 @@
   };
   /* cfg: { spec, sugg, getLog() → the stored, normalized log (created on demand),
             save(), rerender(), onPromote(),
+            restSecs? → this grid's own rest, instead of the row timer's label,
             restKey?, restChannel? (one rest per channel; default one per page),
             noRest? → true when a set check should not start a rest (the first
             half of a superset: the rest comes after the pair) } */
@@ -395,13 +397,13 @@
       if (x.d) { delete x.d; delete x.t; cfg.save(); cfg.rerender(); SL.rest.paintAll(); return; }
       x.d = true;
       x.t = Date.now();   // 2026-10-24: a set carries the moment it was checked, so the iPad timeline can learn how long an exercise takes
-      if (spec.unit !== "none" && x.r == null && spec.repTop != null) x.r = spec.repTop;
+      if (spec.unit !== "none" && x.r == null && spec.repTop != null && !(spec.openLast && i === spec.sets - 1)) x.r = spec.repTop;
       if (hasW && x.w == null) {
         const prev = lg.sets.slice(0, i).reverse().find((y) => y.w != null);
         if (prev) x.w = prev.w; else if (sugg && sugg.weight != null) x.w = sugg.weight;
       }
       SL.rest.unlock();
-      const secs = SL.rest.secsFor(root, spec);
+      const secs = cfg.restSecs != null ? cfg.restSecs : SL.rest.secsFor(root, spec);
       cfg.save(); cfg.rerender();
       const skipRest = typeof cfg.noRest === "function" ? cfg.noRest() : !!cfg.noRest;
       if (secs > 0 && !skipRest) SL.rest.start(restKey, secs, cfg.restChannel);
@@ -434,10 +436,10 @@
       if (sugg.weight == null && sugg.reps == null) return;
       const lg = cfg.getLog();
       // Only sets not yet done (no reps logged) take the suggestion.
-      first(lg).forEach(x => {
+      first(lg).forEach((x, i) => {
         if (spec.unit !== "none" && x.r != null) return;
         if (hasW && sugg.weight != null) x.w = sugg.weight;
-        if (sugg.reps != null && spec.unit !== "none") x.r = parseInt(String(sugg.reps).split("-").pop(), 10);
+        if (sugg.reps != null && spec.unit !== "none" && !(spec.openLast && i === spec.sets - 1)) x.r = parseInt(String(sugg.reps).split("-").pop(), 10);
       });
       cfg.save(); cfg.rerender();
       if (cfg.openLog) cfg.openLog();

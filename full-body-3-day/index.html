@@ -14,13 +14,27 @@
 <link rel="stylesheet" href="../shared/styles.css" />
 <script>
 /* CONFIG: the one block that differs per program. Everything else reads ./data.json (schema 2,
-   mode "sessions"). This file is byte-identical in dumbbells-only/ and full-body-3-day/: the folder
-   name picks the entry, so a fix lands in both with one copy. */
+   mode "sessions"). This file is byte-identical in dumbbells-only/, full-body-3-day/, bodyweight/ and
+   dumbbells-4-day/: the folder name picks the entry, so a fix lands in all four with one copy.
+   Optional keys: noSwap (alternates that stay out of the travel swap), days (days a week → the plan
+   days it keeps), planReps (the plan prints the climb, so unloaded rows get no "add a rep" chip),
+   inc ("plan" = load jumps from the coach's own "+5 lb/DB" notes), aliases (names of one movement),
+   pdf (the plan PDF is in reader.html), dumbbell (weights are per dumbbell). */
 window.SESSION_PROGRAMS = {
   "dumbbells-only":  { storageKey: "dbo_v1", shortName: "DBO", appTitle: "Dumbbells", color: "#0f766e", swaps: true,
                        equipment: "a few pairs of dumbbells and a bench", exportTag: "dumbbells-only" },
   "full-body-3-day": { storageKey: "fb3_v1", shortName: "FB3", appTitle: "Full Body 3", color: "#475569", swaps: false,
-                       equipment: "barbell, cables, machines", exportTag: "full-body-3-day" }
+                       equipment: "barbell, cables, machines", exportTag: "full-body-3-day" },
+  "bodyweight":      { storageKey: "cbw_v1", shortName: "BW", appTitle: "Bodyweight", color: "#4338ca", swaps: true, planReps: true, pdf: true,
+                       equipment: "none: a wall, a chair, a doorway and a sturdy table", exportTag: "bodyweight",
+                       days: { 3: [2, 3, 4], 4: [1, 2, 3, 4], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6] }, defaultDays: 6,
+                       aliases: [["Plank Hold", "Plank Hold (Forearms)"], ["Single-Leg RDL (BW)", "Single-Leg Romanian Deadlift (BW)"],
+                                 ["Plank Shoulder Tap", "Shoulder Tap (Plank)", "Shoulder Tap Plank"], ["Wall Sit Hold", "Wall Sit Hold (Heavy)", "Wall Sit (Heavy Hold)"],
+                                 ["Hanging Knee Raise", "Hanging Knee Raise (Doorway)"], ["Mountain Climber Complex", "Mountain Climber Complex (10 climbers + 5 push-ups)"],
+                                 ["Donkey Kick", "Donkey Kick (Each Side)"], ["Standing Hip Abduction", "Standing Hip Abduction (Each Leg)"],
+                                 ["Superman Hold", "Superman Hold (Long)"], ["Doorway Front Raise", "Doorway Front Raise (Lean-In)"]] },
+  "dumbbells-4-day": { storageKey: "db4_v1", shortName: "DB4", appTitle: "Dumbbells 4", color: "#a21caf", swaps: true, planReps: true, pdf: true, inc: "plan", dumbbell: true,
+                       noSwap: /cable|pec deck/i, equipment: "dumbbells and an adjustable bench", exportTag: "dumbbells-4-day" }
 };
 window.PAGE_SLUG = (location.pathname.match(/\/([^\/]+)\/(?:index\.html)?$/) || [])[1];
 if (!window.SESSION_PROGRAMS[window.PAGE_SLUG]) window.PAGE_SLUG = "dumbbells-only";
@@ -34,6 +48,9 @@ if (!window.SESSION_PROGRAMS[window.PAGE_SLUG]) window.PAGE_SLUG = "dumbbells-on
   /* Accents for both programs live here (shared/styles.css is not edited for these two). */
   body[data-program="dumbbells-only"]  { --primary: #0f766e; --primary-soft: #e6f6f3; --primary-line: #9fdcd1; }   /* teal */
   body[data-program="full-body-3-day"] { --primary: #475569; --primary-soft: #eef1f6; --primary-line: #c8d0dc; }   /* slate */
+
+  body[data-program="bodyweight"]      { --primary: #4338ca; --primary-soft: #eef0fe; --primary-line: #c3c8f5; }   /* indigo */
+  body[data-program="dumbbells-4-day"] { --primary: #a21caf; --primary-soft: #fbeefc; --primary-line: #e7bdec; }   /* plum */
 
   /* Page styles. Shared tokens, the appbar, cards, tabs, the SetLog grid and the in-session .hs-*
      contract and the .ck-* board come from ../shared/styles.css. */
@@ -142,6 +159,38 @@ if (!window.SESSION_PROGRAMS[window.PAGE_SLUG]) window.PAGE_SLUG = "dumbbells-on
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--text); color: white; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Days a week (Bodyweight) */
+  .days { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .days-k { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .days-seg { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .days-seg button { min-width: 44px; min-height: 44px; border: 0; border-left: 1px solid var(--border); background: var(--card); color: var(--text-body); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .days-seg button:first-child { border-left: 0; }
+  .days-seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  .days-sub { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+  [data-race] .log-notes { display: block; width: 100%; box-sizing: border-box; min-height: 60px; margin-top: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-2); color: var(--text); font: inherit; font-size: 16px; }
+  .pdf-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 13px; font-weight: 600; color: var(--primary); }
+  .wu-list { margin: 0; padding: 0 0 4px 18px; font-size: 13.5px; line-height: 1.7; color: var(--text-body); }
+  .today-focus { border-left: 3px solid var(--primary); padding: 2px 0 2px 10px; margin: 10px 2px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+
+  /* Round Race */
+  .race-moves { list-style: none; margin: 10px 0 0; padding: 0; }
+  .race-moves li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--border-soft); font-size: 15px; font-weight: 600; color: var(--text); }
+  .race-moves b { min-width: 34px; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .race-clock { font-size: 54px; line-height: 1; font-weight: 800; text-align: center; margin: 16px 0 4px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .race-sub { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .race-sub b { color: var(--success); }
+  .race-go { width: 100%; min-height: 58px; font-size: 17px; font-weight: 800; justify-content: center; background: var(--primary); border-color: var(--primary); color: #fff; }
+  .race-splits { display: flex; gap: 6px; margin: 10px 0; }
+  .race-splits div { flex: 1; text-align: center; border: 1px solid var(--border-soft); border-radius: 8px; padding: 6px 2px; font-size: 11px; color: var(--muted); }
+  .race-splits b { display: block; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .race-in { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .race-in label { flex: 1 1 120px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .race-in input { display: block; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--card-2); font: inherit; font-size: 17px; font-weight: 700; text-align: center; color: var(--text); }
+  .bench { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .bench td { padding: 8px 4px; border-top: 1px solid var(--border-soft); vertical-align: top; }
+  .bench td:last-child { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bench small { display: block; color: var(--muted); }
+
   /* iPad board: shared/cockpit.js + the .ck-* block in ../shared/styles.css. */
   .ck-rail-clock:not(.running):not(.stopped) .hs-clock-t { color: var(--primary-line); }
 
@@ -225,7 +274,7 @@ const CK = window.Cockpit;
 const { normName, fmtWeight, fmtLoad } = SL;
 
 /* ===========================================================================
-   CHALK SESSION PROGRAMS (Dumbbells Only, Full Body 3 Day Split; coach Ryan
+   CHALK SESSION PROGRAMS (Dumbbells Only, Full Body 3 Day Split, Bodyweight, Dumbbells 4 Day; coach Ryan
    Fischer, Chalk Performance Training). Data-driven from ./data.json, schema 2
    in "sessions" mode: blocks → sessions → groups → exercises. The program
    moves by SESSION, not by calendar date: the next session is the first one
@@ -234,6 +283,8 @@ const { normName, fmtWeight, fmtLoad } = SL;
      straight   one exercise, its own SetLog grid and rest
      superset / triset   one card, members stacked A1 / A2 / A3, each with its
                 own grid and history, one rest bar for the group after the last
+     race       a Round Race: a circuit on a stopwatch (a time to beat), or in
+                week 12 a cap scored in rounds plus extra reps. No exercises.
    Storage key and sync slug come from the CONFIG block in <head>.
    Design briefs: KARL_DATA/outputs/personal/workout-trackers/<slug>/DESIGN-BRIEF-2026-10-24.md
    =========================================================================== */
@@ -242,10 +293,11 @@ const PROGRAM = { slug: window.PAGE_SLUG, storageKey: CFG.storageKey, shortName:
 const STORAGE_KEY = PROGRAM.storageKey;
 const VIDEO_BASE = "https://www.youtube.com/results?search_query=";
 const v = q => VIDEO_BASE + encodeURIComponent(q + " exercise form");
+const WARMUP_SECS = 8 * 60;   // planning model for a printed warm-up ("5 min light cardio" plus the drills)
 const SET_OVERHEAD = 45;   // seconds a set takes beyond its rest, in the planning model
 
-const SLOT = { chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shoulders", biceps: "Biceps", triceps: "Triceps", abs: "Abs", core: "Core", arms: "Arms" };
-const SLOT_SHORT = { chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shldr", biceps: "Bi", triceps: "Tri", abs: "Abs", core: "Core", arms: "Arms" };
+const SLOT = { power: "Power", accessory: "Accessory", chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shoulders", biceps: "Biceps", triceps: "Triceps", abs: "Abs", core: "Core", arms: "Arms" };
+const SLOT_SHORT = { power: "Power", accessory: "Acc", chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shldr", biceps: "Bi", triceps: "Tri", abs: "Abs", core: "Core", arms: "Arms" };
 const GROUP_WORD = { superset: "Superset", triset: "Tri-set" };
 const BW_LOADED_RE = /chin.?ups?|pull.?ups?|\bdips?\b/i;
 const BW_RE = /push.?ups?|hanging|leg raises?|knee raises?|plank|hollow|sit.?ups?|v.?ups?|burpee|dead hang|toes? to bar/i;
@@ -267,6 +319,7 @@ function emptyState() { return { v: 1, sessions: {} }; }
 function normState(p) {
   const s = emptyState();
   if (p && typeof p === "object" && p.sessions && typeof p.sessions === "object") s.sessions = p.sessions;
+  if (p && CFG.days && CFG.days[p.days]) s.days = p.days;
   return s;
 }
 function loadState() {
@@ -283,9 +336,9 @@ function saveState() {
    logs and subs are per exercise, keyed "<group>_<exercise>". */
 function sessState(n, create) {
   const k = String(n);
-  if (!state.sessions[k] && create) state.sessions[k] = { trained: null, finishedAt: null, clockStart: null, clockStop: null, completed: {}, logs: {}, subs: {} };
+  if (!state.sessions[k] && create) state.sessions[k] = { trained: null, finishedAt: null, clockStart: null, clockStop: null, completed: {}, logs: {}, subs: {}, races: {} };
   const ss = state.sessions[k] || null;
-  if (ss) { ss.completed = ss.completed || {}; ss.logs = ss.logs || {}; ss.subs = ss.subs || {}; }
+  if (ss) { ss.completed = ss.completed || {}; ss.logs = ss.logs || {}; ss.subs = ss.subs || {}; ss.races = ss.races || {}; }
   return ss;
 }
 function todayISO() {
@@ -313,19 +366,29 @@ function letter(gi) {
   for (let i = 0; i < gi; i++) if (isGrouped(s.groups[i])) k++;
   return String.fromCharCode(65 + k);
 }
+const isRace = g => g.type === "race";
 const isGrouped = g => g.exercises.length > 1;
 const groupWord = g => GROUP_WORD[g.type] || (isGrouped(g) ? "Superset" : "");
 function sessionByN(n) { return SESSIONS.find(s => s.n === n) || null; }
 function blockOf(s) { return BLOCKS.find(b => b.id === s.block) || { id: s.block, label: "", weeks: [] }; }
-function blockSessions(id) { return SESSIONS.filter(s => s.block === id); }
+/* Days a week: the plan days the current choice keeps. A dropped session that was already trained still shows and counts. */
+function daysNow() { return CFG.days ? (state.days || CFG.defaultDays) : null; }
+function inPlan(s) { return !CFG.days || CFG.days[daysNow()].includes(s.chalkDay); }
+function planSessions() { return CFG.days ? SESSIONS.filter(s => inPlan(s) || isSessionComplete(s)) : SESSIONS; }
+function blockSessions(id) { return SESSIONS.filter(s => s.block === id && (inPlan(s) || sessionHasActivity(s))); }
 function totalWeeks() { return BLOCKS.reduce((n, b) => n + ((b.weeks || []).length || 0), 0) || Math.max(...SESSIONS.map(s => s.week || 1)); }
 /* "Workout A" → "A", "Day 1" → "D1": the small line on a session pill. */
-function stripSub(s) { const t = String(s.title || s.workout || ""); return t.length <= 2 ? t : t.replace(/^Workout\s+/i, "").replace(/^Day\s+/i, "D"); }
+function stripSub(s) { if (s.chalkDay) return `W${s.week} D${s.chalkDay}`; const t = String(s.title || s.workout || ""); return t.length <= 2 ? t : t.replace(/^Workout\s+/i, "").replace(/^Day\s+/i, "D"); }
 /* A1 / A2 / A3 inside a group; nothing on a straight set. */
 function tagOf(g, gi, ei) { return isGrouped(g) ? `${letter(gi)}${ei + 1}` : ""; }
 /* The exercise actually performed: the session's sub if one is picked, else the program's. */
 function performedName(ss, gi, ei, ex) { return (ss && ss.subs && ss.subs[exKey(gi, ei)]) || ex.name; }
-function altOf(ex) { return CFG.swaps && Array.isArray(ex.alternates) && ex.alternates.length ? ex.alternates[0] : null; }
+function altOf(ex) { const a = CFG.swaps && Array.isArray(ex.alternates) && ex.alternates.length ? ex.alternates[0] : null; return a && CFG.noSwap && CFG.noSwap.test(a) ? null : a; }
+function videoOf(ex, name) { return (name === ex.name ? ex.videoUrl : ex.altVideoUrl) || null; }
+/* One movement printed under two names keeps one history. */
+const ALIAS = {};
+(CFG.aliases || []).forEach(set => set.forEach(n => { ALIAS[normName(n)] = normName(set[0]); }));
+const histKey = name => { const k = normName(name); return ALIAS[k] || k; };
 
 /* Chalk writes the low end into reps ("8") and the range into the summary ("3 sets | 8-10 reps"); the
    summary is the prescription Ryan reads in the app, so the page shows it. "-1" / "max reps" is max. */
@@ -340,9 +403,9 @@ function repText(ex) {
 function workSecs(ex) { const m = String(ex.summary || "").match(/\|\s*(\d+)\s*mins?/i); return m ? parseInt(m[1], 10) * 60 : null; }
 function restOf(ex) { return ex.restSec != null && ex.restSec > 0 ? ex.restSec : 90; }
 function restDefaulted(ex) { return !!ex.restDefaulted || !(ex.restSec > 0); }
-function groupRest(g) { const last = g.exercises[g.exercises.length - 1]; return g.restSec != null && g.restSec > 0 ? g.restSec : restOf(last); }
+function groupRest(g) { if (isRace(g)) return 0; const last = g.exercises[g.exercises.length - 1]; return g.restSec != null && g.restSec > 0 ? g.restSec : restOf(last); }
 /* The ingest copies a defaulted 90 s into the group too, so the flag lives on the last member. */
-function groupRestDefaulted(g) { const last = g.exercises[g.exercises.length - 1]; return restDefaulted(last) && (!(g.restSec > 0) || g.restSec === restOf(last)); }
+function groupRestDefaulted(g) { if (isRace(g)) return false; const last = g.exercises[g.exercises.length - 1]; return restDefaulted(last) && (!(g.restSec > 0) || g.restSec === restOf(last)); }
 function intensityText(ex) { const t = String(ex.intensity || "").trim(); if (!t) return ""; return /^\d+$/.test(t) ? `${t}/10` : t; }
 /* The coach's text without the Tempo / Intensity lines the ingest already lifted into fields. */
 function instructionText(ex) {
@@ -359,7 +422,7 @@ function specOf(ex, name) {
   const bwMove = BW_LOADED_RE.test(nm) || BW_RE.test(nm);
   const loaded = fields.includes("weight");
   const sets = ex.sets || 3;
-  return { name: nm, sets, minSets: sets, repTop: p.repTop, repRange: p.repRange, isMax: p.isMax, unit: p.unit,
+  return { name: nm, sets, minSets: ex.openLast ? sets - 1 : sets, openLast: !!ex.openLast, repTop: p.repTop, repRange: p.repRange, isMax: p.isMax, unit: p.unit,
            loaded, bw: loaded && bwMove, lower: ex.slot === "legs" || LOWER_RE.test(nm), rest: restOf(ex) };
 }
 function restText(secs) { return secs >= 120 || secs % 60 === 0 ? fmtClock(secs) : `${secs}s`; }
@@ -371,19 +434,22 @@ function rxText(ex, spec, withRest, restSecs, defaulted) {
   const tempo = ex.tempo ? ` · tempo ${escapeHtml(ex.tempo)}` : "";
   const rest = withRest ? ` · rest ${fmtClock(restSecs)}${defaulted ? " (default)" : ""}` : "";
   const inten = intensityText(ex) ? ` · intensity ${escapeHtml(intensityText(ex))}` : "";
-  return `${spec.sets} × ${reps}${ws ? ` in ${Math.round(ws / 60)} min` : ""}${side}${tempo}${rest}${inten}`;
+  const rpe = ex.rpe ? ` · RPE ${escapeHtml(ex.rpe)}` : "";
+  if (ex.openLast) return `${spec.minSets} × ${reps}${side}, then 1 set to max${rest}${rpe}`;
+  return `${spec.sets} × ${reps}${ws ? ` in ${Math.round(ws / 60)} min` : ""}${side}${tempo}${rest}${inten}${rpe}`;
 }
-function shortRx(ex, spec) { const ws = workSecs(ex); return `${spec.sets} × ${spec.isMax ? "max" : repText(ex)}${ws ? ` in ${Math.round(ws / 60)} min` : ""}${ex.perSide ? " (per side)" : ""}`; }
+function shortRx(ex, spec) { if (ex.openLast) return `${spec.minSets} × ${repText(ex)} + max${ex.perSide ? " (per side)" : ""}`; const ws = workSecs(ex); return `${spec.sets} × ${spec.isMax ? "max" : repText(ex)}${ws ? ` in ${Math.round(ws / 60)} min` : ""}${ex.perSide ? " (per side)" : ""}`; }
 
 /* Planning model: sets × (rest + 45 s) per exercise, summed within a group; a timed work set adds its minutes. */
 function exSecs(ex) { const ws = workSecs(ex) || 0; return (ex.sets || 3) * (restOf(ex) + SET_OVERHEAD) + ws; }
-function groupSecs(g) { return g.exercises.reduce((a, ex) => a + exSecs(ex), 0); }
-function sessionSecs(s) { return s.groups.reduce((a, g) => a + groupSecs(g), 0); }
+function groupSecs(g) { if (isRace(g)) return g.targetSec || g.capSec || 600; return g.exercises.reduce((a, ex) => a + exSecs(ex), 0); }
+const warmupSecsOf = s => (s.warmup ? WARMUP_SECS : 0);
+function sessionSecs(s) { return s.groups.reduce((a, g) => a + groupSecs(g), warmupSecsOf(s)); }
 function sessionMinutes(s) { return Math.round(sessionSecs(s) / 60); }
 /* Cockpit slot names: a straight row is its exercise; a group is its members joined. */
-function slotNameOf(ss, s, g, gi) { return g.exercises.map((ex, ei) => performedName(ss, gi, ei, ex)).join(" + "); }
-function groupLabel(g, gi) { return isGrouped(g) ? g.exercises.map((_, ei) => `${letter(gi)}${ei + 1}`).join("+") : (SLOT_SHORT[g.exercises[0].slot] || g.exercises[0].slot || ""); }
-function groupSlotWords(g) { return g.exercises.map(ex => SLOT[ex.slot] || ex.slot || "").filter(Boolean).join(" + "); }
+function slotNameOf(ss, s, g, gi) { if (isRace(g)) return `Round Race: ${g.title}`; return g.exercises.map((ex, ei) => performedName(ss, gi, ei, ex)).join(" + "); }
+function groupLabel(g, gi) { if (isRace(g)) return "Race"; return isGrouped(g) ? g.exercises.map((_, ei) => `${letter(gi)}${ei + 1}`).join("+") : (SLOT_SHORT[g.exercises[0].slot] || g.exercises[0].slot || ""); }
+function groupSlotWords(g) { if (isRace(g)) return "Round Race"; return g.exercises.map(ex => SLOT[ex.slot] || ex.slot || "").filter(Boolean).join(" + "); }
 
 /* ---------------------------------------------------------------------------
    COMPLETION. Next = the first session not finished, in program order.
@@ -395,10 +461,11 @@ function sessionHasActivity(s) {
   if (!ss) return false;
   if (ss.clockStart || ss.trained) return true;
   if (Object.keys(ss.completed).some(k => ss.completed[k])) return true;
+  if (Object.keys(ss.races).some(k => raceHasData(ss.races[k]))) return true;
   return Object.keys(ss.logs).some(k => SL.hasData(SL.normLog(ss.logs[k], 0)));
 }
-function nextSession() { return SESSIONS.find(s => !isSessionComplete(s)) || null; }
-function nextAfter(n) { return SESSIONS.find(s => s.n > n && !isSessionComplete(s)) || nextSession(); }
+function nextSession() { return SESSIONS.find(s => inPlan(s) && !isSessionComplete(s)) || null; }
+function nextAfter(n) { return SESSIONS.find(s => s.n > n && inPlan(s) && !isSessionComplete(s)) || nextSession(); }
 function blockDone(id) { return blockSessions(id).filter(isSessionComplete).length; }
 
 /* ---------------------------------------------------------------------------
@@ -406,7 +473,7 @@ function blockDone(id) { return blockSessions(id).filter(isSessionComplete).leng
    sessions; earlier sessions in program order are the history, newest first.
    --------------------------------------------------------------------------- */
 function priorEntries(name, beforeN) {
-  const key = normName(name);
+  const key = histKey(name);
   const out = [];
   SESSIONS.forEach(s => {
     if (s.n >= beforeN) return;
@@ -414,7 +481,7 @@ function priorEntries(name, beforeN) {
     if (!ss) return;
     s.groups.forEach((g, gi) => g.exercises.forEach((ex, ei) => {
       const pn = performedName(ss, gi, ei, ex);
-      if (normName(pn) !== key) return;
+      if (histKey(pn) !== key) return;
       const spec = specOf(ex, pn);
       const log = SL.normLog(ss.logs[exKey(gi, ei)], spec.sets);
       if (!SL.hasSets(log)) return;
@@ -423,7 +490,24 @@ function priorEntries(name, beforeN) {
   });
   return out.reverse();
 }
-function suggestNext(name, s, spec) { return SL.suggest(priorEntries(name, s.n), spec); }
+/* The coach. With inc "plan", the jump is the one the coach prints for that lift ("+5 lb/DB", "+2.5 lb/DB"). With
+   planReps the plan already prints the climb, so a row without a weight gets no "add a rep" on top of it. */
+const PLAN_INC = {};
+function buildPlanInc() {
+  SESSIONS.forEach(s => s.groups.forEach(g => g.exercises.forEach(ex => {
+    const m = String(ex.instruction || "").match(/\+(\d+(?:\.\d+)?)\s*lb\/DB/i);
+    if (m) PLAN_INC[histKey(ex.name)] = parseFloat(m[1]);
+  })));
+}
+function incOf(ex, name) {
+  if (CFG.inc !== "plan") return undefined;
+  const k = PLAN_INC[histKey(name)] || PLAN_INC[histKey(ex.name)];
+  return k || (/biceps|triceps|shoulders|abs/.test(ex.slot || "") ? 2.5 : 5);
+}
+function coach(hist, spec, ex, name) {
+  if (CFG.planReps && !spec.loaded) return null;
+  return SL.suggest(hist, spec, { inc: incOf(ex, name) });
+}
 function lastTimeOf(name, s, hist) {
   hist = hist || priorEntries(name, s.n);
   if (!hist.length) return null;
@@ -464,8 +548,17 @@ function syncEntries() {
         exercise: pn, slot: ex.slot, group: tagOf(g, gi, ei) || null, groupType: isGrouped(g) ? g.type : null, rx: shortRx(ex, spec), tempo: ex.tempo || null,
         unit: spec.unit, target: spec.repTop, loaded: spec.loaded, bw: spec.bw, sets: SL.hasSets(log) ? log.sets : [], hit: SL.hit(log, spec), notes: log.notes || "" };
       if (pn !== ex.name) row.programExercise = ex.name;
+      if (ex.openLast) row.openSet = log.sets[spec.sets - 1] || null;
       out.push(row);
     }));
+    s.groups.forEach((g, gi) => {
+      const r = isRace(g) ? ss.races[gi] : null;
+      if (!raceHasData(r)) return;
+      const done = raceScored(g, r);
+      out.push({ date: ss.trained || null, session: s.n, block: s.block, week: s.week, workout: s.workout, where: `S${s.n} · ${s.block} · ${s.title}`, exercise: `Round Race: ${g.title}`, kind: "conditioning",
+        rx: g.score === "rounds" ? `${fmtClock(g.capSec)} cap` : `${g.rounds} rounds under ${fmtClock(g.targetSec)}`, unit: "race", score: g.score, secs: r.secs || null, rounds: g.score === "rounds" ? (r.rounds || 0) : null, extraReps: r.extra || null,
+        splits: raceSplits(r), sets: done ? [{ done: true }] : [], hit: raceHit(g, r), notes: r.notes || "" });
+    });
   });
   return out;
 }
@@ -488,6 +581,7 @@ function wireTabs() {
       tab.classList.add("active");
       const pane = document.getElementById("pane-" + tab.dataset.pane);
       if (pane) pane.classList.add("active");
+      if (tab.dataset.pane === "notes") paintBench();
       if (tab.dataset.pane === "session" && boardMode() && uiSession != null) CK.scrollIntoView("container-s" + uiSession);
     };
   });
@@ -535,7 +629,25 @@ function renderRules() {
   const b = blockOf(s);
   rules.hidden = false;
   rules.innerHTML = `<div><span class="rules-k">Block ${escapeHtml(b.id)}</span><b>${escapeHtml(b.label || "")}</b></div>`;
+  if (CFG.days) {
+    const d = daysNow(), el = document.createElement("div");
+    const dropped = Array.from(new Map(SESSIONS.map(x => [x.chalkDay, x.title]))).filter(([k]) => !CFG.days[d].includes(k)).map(([, nm]) => nm);
+    el.className = "days";
+    el.innerHTML = `<span class="days-k">Days a week</span><div class="days-seg" role="group" aria-label="Days a week">${Object.keys(CFG.days).map(k => `<button type="button" data-d="${k}" aria-pressed="${+k === d}">${k}</button>`).join("")}</div>
+      <span class="days-sub">${dropped.length ? `Leaves out ${dropped.map(escapeHtml).join(", ")}, the coach's own order. Change it any week.` : "The full plan. Change it any week."}</span>`;
+    el.querySelectorAll("button").forEach(btn => btn.onclick = () => setDays(+btn.dataset.d));
+    rules.appendChild(el);
+  }
   if (b.intro) rules.appendChild(collapsible(`About block ${b.id}`, b.intro, `intro_${b.id}`));
+}
+function setDays(d) {
+  if (d === daysNow()) return;
+  state.days = d;
+  saveState();
+  const s = sessionByN(uiSession);
+  if (s && !inPlan(s) && !sessionHasActivity(s)) { const nx = nextAfter(s.n); if (nx) { uiSession = nx.n; uiBlock = nx.block; } }
+  render();
+  toast(`${d} days a week`);
 }
 /* Switch the session on screen (strip tap, Done → next, deep link). */
 function openSession(n, scrollTop) {
@@ -637,7 +749,23 @@ function renderSessionInto(s, container) {
   container.appendChild(head);
   container.appendChild(ctl);
   if (!boardMode()) wireClock(s, head.querySelector(".hs-sess-clock"), ctl.querySelector(".hs-sess-pace"));   // the board wires its rail clock instead
-  if (s.note) container.appendChild(collapsible("Coach's note for this session", s.note, `note_${s.n}`));
+  if (s.warmup) {
+    const wu = collapsible(`Warm-up · about ${WARMUP_SECS / 60} min`, "", `wu_${s.n}`, done === 0);
+    wu.querySelector(".prep-body").innerHTML = `<ul class="wu-list">${s.warmup.split(/\s+-\s+/).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
+    container.appendChild(wu);
+  }
+  if (s.focus && s.focus.focus) {
+    const f = document.createElement("div");
+    f.className = "today-focus"; f.textContent = s.focus.focus;
+    container.appendChild(f);
+  }
+  const noteText = [s.note, s.focus && s.focus.vsLastWeek ? `Against last week: ${s.focus.vsLastWeek}` : "", s.focus && s.focus.mindset ? `Mindset: ${s.focus.mindset}` : ""].filter(Boolean).join("\n\n");
+  if (noteText) container.appendChild(collapsible("Coach's note for this session", noteText, `note_${s.n}`));
+  if (CFG.pdf && s.page) {
+    const p = document.createElement("div");
+    p.innerHTML = `<a class="pdf-link" href="../reader.html?doc=${PROGRAM.slug}&p=${s.page}">Read this session in the PDF, page ${s.page}</a>`;
+    container.appendChild(p.firstElementChild);
+  }
 
   if (isSessionComplete(s)) container.appendChild(doneCard(s));
 
@@ -662,15 +790,15 @@ function doneCard(s) {
   el.innerHTML = `
     <div class="eyebrow">Session ${s.n} complete</div>
     <p>${escapeHtml(s.title)} logged${when}${took}. Tap any row below to reopen and re-log it.</p>
-    ${nx ? `<button type="button" class="btn btn-primary" data-next="${nx.n}">Next up: session ${nx.n} · ${escapeHtml(nx.title)} →</button>` : `<p><strong>Program complete.</strong> ${SESSIONS.length} of ${SESSIONS.length} sessions logged.</p>`}`;
+    ${nx ? `<button type="button" class="btn btn-primary" data-next="${nx.n}">Next up: session ${nx.n} · ${escapeHtml(nx.title)} →</button>` : `<p><strong>Program complete.</strong> ${planSessions().filter(isSessionComplete).length} of ${planSessions().length} sessions logged.</p>`}`;
   const b = el.querySelector("[data-next]");
   if (b) b.onclick = () => openSession(parseInt(b.dataset.next, 10), true);
   return el;
 }
 
 /* A folded block of coach text. Collapsed until tapped; the choice is kept per key. */
-function collapsible(title, text, key) {
-  const open = prepOpen[key] === true;
+function collapsible(title, text, key, openByDefault) {
+  const open = prepOpen[key] != null ? prepOpen[key] : !!openByDefault;
   const el = document.createElement("div");
   el.className = "prep" + (open ? "" : " collapsed");
   el.style.marginTop = "8px";
@@ -682,6 +810,7 @@ function collapsible(title, text, key) {
 /* One row = one group. A straight set is a group of one; a superset or tri-set stacks its members
    (A1 / A2 / A3), each with its own grid and history, with one rest bar for the group after the last. */
 function renderGroupRow(s, g, gi, st, total) {
+  if (isRace(g)) return renderRaceRow(s, g, gi, st, total);
   LETTER_SESSION = s;
   const ss = sessState(s.n, false);
   const grouped = isGrouped(g);
@@ -690,7 +819,7 @@ function renderGroupRow(s, g, gi, st, total) {
     const name = performedName(ss, gi, ei, ex);
     const spec = specOf(ex, name);
     const hist = st === "now" ? priorEntries(name, s.n) : [];
-    return { ex, ei, name, spec, log: SL.normLog(ss && ss.logs[exKey(gi, ei)], spec.sets), hist, sugg: st === "now" ? SL.suggest(hist, spec) : null };
+    return { ex, ei, name, spec, log: SL.normLog(ss && ss.logs[exKey(gi, ei)], spec.sets), hist, sugg: st === "now" ? coach(hist, spec, ex, name) : null };
   });
   const restSecs = groupRest(g);
   const restDef = groupRestDefaulted(g);
@@ -750,7 +879,7 @@ function renderGroupRow(s, g, gi, st, total) {
           <textarea class="log-notes" placeholder="Notes: form, tempo, RPE, how it felt..."${hasNotes ? "" : " hidden"}>${escapeHtml(log.notes)}</textarea>
         </div>
         <div class="grp-ex-tools">
-          <a class="btn" href="${ex.videoUrl ? escapeHtml(ex.videoUrl) : v(name)}" target="_blank" rel="noopener">${ICON.video}${ex.videoUrl ? "▶ Video" : "Video"}</a>
+          <a class="btn" href="${videoOf(ex, name) ? escapeHtml(videoOf(ex, name)) : v(name)}" target="_blank" rel="noopener">${ICON.video}${videoOf(ex, name) ? "▶ Video" : "Video"}</a>
           <button type="button" class="btn hs-note-btn">${ICON.note}Note</button>
           ${swapBtn}
           ${ws ? `<button type="button" class="btn work-timer" data-default="⏱ ${fmtClock(ws)} work">⏱ ${fmtClock(ws)} work</button>` : ""}
@@ -762,7 +891,7 @@ function renderGroupRow(s, g, gi, st, total) {
   el.innerHTML = `
     <div class="hs-row-full">
       <div class="hs-now-eyebrow">Now · ${gi + 1} of ${total} · ${grouped ? `${groupWord(g)} ${groupLabel(g, gi)}` : escapeHtml(slotWords)}</div>
-      ${grouped ? `<div class="grp-head"><span class="grp-type">${groupWord(g)}</span><span>${members.length} moves back to back · rest ${fmtClock(restSecs)}${restDef ? " (default)" : ""} after ${lastTag}</span></div>` : ""}
+      ${grouped ? `<div class="grp-head"><span class="grp-type">${groupWord(g)}</span><span>${members.length} moves ${pairRest(members[0].ex) ? `· rest ${fmtClock(pairRest(members[0].ex))} after ${tagOf(g, gi, 0)}` : "back to back"} · rest ${fmtClock(restSecs)}${restDef ? " (default)" : ""} after ${lastTag}</span></div>` : ""}
       ${g.note ? `<div class="grp-note">${escapeHtml(g.note)}</div>` : ""}
       ${members.map(memberHtml).join("")}
       <div class="hs-tools">
@@ -795,7 +924,7 @@ function renderGroupRow(s, g, gi, st, total) {
     };
     // The rest key names the member; the cockpit's restKey hands the ring the whole group's keys. A member
     // before the last starts no rest: the group rests once, after its last move.
-    SL.wireGrid(root, { spec, sugg, getLog: ensureLog, save: saveState, rerender: () => renderSession(s), restKey: restKeyOf(s, gi, ei, name), noRest: () => !isLast });
+    SL.wireGrid(root, { spec, sugg, getLog: ensureLog, save: saveState, rerender: () => renderSession(s), restKey: restKeyOf(s, gi, ei, name), noRest: () => !isLast && !pairRest(ex), restSecs: !isLast && pairRest(ex) ? pairRest(ex) : undefined });
     const notes = root.querySelector(".log-notes");
     notes.addEventListener("input", e => { ensureLog().notes = e.target.value; saveState(); });
     root.querySelector(".hs-note-btn").onclick = () => { notes.hidden = !notes.hidden; if (!notes.hidden) notes.focus(); };
@@ -819,6 +948,8 @@ function renderGroupRow(s, g, gi, st, total) {
   if (tBtn) { reattachTimer(tKey, tBtn); tBtn.onclick = () => tapTimer(tKey, tBtn, restSecs); }
   return el;
 }
+/* The two PDF plans print a short rest between A1 and A2; the app's own plans run a pair back to back. */
+function pairRest(ex) { return CFG.pdf && ex.restSec > 0 ? ex.restSec : 0; }
 function restKeyOf(s, gi, ei, name) { return `${name}|${s.n}_${gi}_${ei}`; }
 function tapTimer(key, btn, secs) { if (activeTimers[key]) tapActiveTimer(key); else startCountdown(key, btn, secs); }
 
@@ -840,6 +971,156 @@ function revealNow(s) {
 }
 
 /* ---------------------------------------------------------------------------
+   ROUND RACE. ss.races[gi] = { start, splits: [ms], secs, rounds, extra, notes }.
+   score "time":   rounds for time; each tap closes a round, the last one stops the clock.
+   score "rounds": a cap; each tap adds a round, the cap ends it, then type the extra reps.
+   The clock is start against now, so a locked phone or a reload loses nothing.
+   --------------------------------------------------------------------------- */
+function raceHasData(r) { return !!r && !!(r.start || r.secs || r.rounds || r.extra || (r.notes && r.notes.trim())); }
+function raceScored(g, r) { return !!r && (g.score === "rounds" ? !!(r.rounds || r.extra) && !raceRunning(g, r) : r.secs > 0); }
+function raceRunning(g, r) { return !!(r && r.start && !r.secs); }
+function raceHit(g, r) { return g.score === "time" && r && r.secs && g.targetSec ? r.secs < g.targetSec : null; }
+function raceSplits(r) { return r && r.start && Array.isArray(r.splits) ? r.splits.map((x, i) => Math.round((x - (i ? r.splits[i - 1] : r.start)) / 1000)) : []; }
+function raceText(g, r) {
+  if (!r) return "";
+  if (g.score === "rounds") return `${r.rounds || 0} rounds${r.extra ? ` + ${r.extra} reps` : ""}`;
+  return r.secs ? fmtClock(r.secs) : "";
+}
+function raceLast(g, beforeN) {
+  let best = null;
+  SESSIONS.forEach(x => { if (x.n < beforeN) x.groups.forEach((h, hi) => {
+    const ss = sessState(x.n, false), r = ss && ss.races[hi];
+    if (isRace(h) && h.title === g.title && h.score === g.score && raceScored(h, r)) best = { n: x.n, r };
+  }); });
+  return best;
+}
+const raceGoal = g => g.score === "rounds" ? `${fmtClock(g.capSec)} cap` : `under ${fmtClock(g.targetSec)}`;
+let raceIv = null;
+function raceEl(s, gi) { return document.querySelector(`#container-${sid(s)} [data-race="${gi}"]`); }
+function paintRace(s, g, gi) {
+  const el = raceEl(s, gi), r = (sessState(s.n, false) || { races: {} }).races[gi];
+  const cl = el && el.querySelector(".race-clock");
+  if (!cl) return;
+  const cap = g.score === "rounds";
+  if (raceRunning(g, r)) { const e = (Date.now() - r.start) / 1000; cl.textContent = fmtClock(cap ? Math.max(0, Math.ceil(g.capSec - e)) : Math.floor(e)); }
+  else cl.textContent = cap ? (r && r.secs ? raceText(g, r) : fmtClock(g.capSec)) : fmtClock(r && r.secs ? r.secs : 0);
+}
+function tickRaces() {
+  let any = false;
+  SESSIONS.forEach(s => { const ss = state.sessions[String(s.n)]; if (!ss || !ss.races) return;
+    s.groups.forEach((g, gi) => { const r = ss.races[gi];
+      if (!isRace(g) || !raceRunning(g, r)) return;
+      if (g.score === "rounds" && Date.now() - r.start >= g.capSec * 1000) { r.secs = g.capSec; beepDone(); saveState(); if (s.n === uiSession) renderSession(s); return; }
+      any = true; if (s.n === uiSession) paintRace(s, g, gi);
+    }); });
+  if (!any && raceIv) { clearInterval(raceIv); raceIv = null; keepAwake(false); }
+}
+function runRaces() { if (!raceIv) raceIv = setInterval(tickRaces, 250); keepAwake(true); tickRaces(); }
+let wakeLock = null, wantAwake = false;
+async function keepAwake(on) {
+  wantAwake = on;
+  try {
+    if (on && navigator.wakeLock && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); if (!wantAwake && wakeLock) wakeLock.release(); }
+    else if (!on && wakeLock) await wakeLock.release();
+  } catch (e) { wakeLock = null; }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && wantAwake) keepAwake(true); });
+
+function renderRaceRow(s, g, gi, st, total) {
+  const ss = sessState(s.n, false), r = ss && ss.races[gi];
+  const isDone = isGroupDone(ss, gi), cap = g.score === "rounds", running = raceRunning(g, r), scored = raceScored(g, r) || !!(r && r.secs);
+  const last = raceLast(g, s.n);
+  const el = document.createElement("div");
+  el.className = "hs-row hs-" + st;
+  el.dataset.idx = gi; el.dataset.key = `${s.n}_${gi}`; el.dataset.race = gi;
+  if (st !== "now") {
+    el.innerHTML = `
+      <div class="hs-row-sum" role="button" tabindex="0">
+        <span class="hs-mark">${st === "done" ? ICON.check : ""}</span>
+        <span class="hs-sum-t"><b>Round Race: ${escapeHtml(g.title)}</b><small><span class="ex-tag">Round Race</span>${g.moves.map(m => `${escapeHtml(m.reps)} ${escapeHtml(m.name)}`).join(" · ")} · ${cap ? raceGoal(g) : `${g.rounds} rounds ${raceGoal(g)}`}</small></span>
+        ${running ? `<span class="hs-sum-r">running</span>` : scored ? `<span class="hs-sum-r">${raceText(g, r)}</span>` : ""}
+      </div>`;
+    const sum = el.querySelector(".hs-row-sum");
+    const pick = () => { tappedNow[s.n] = gi; renderSession(s); revealNow(s); };
+    sum.onclick = pick;
+    sum.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    return el;
+  }
+  const splits = raceSplits(r), n = splits.length;
+  const hit = raceHit(g, r);
+  const sub = running ? (cap ? `${r.rounds || 0} round${r.rounds === 1 ? "" : "s"} done` : `Round ${n + 1} of ${g.rounds}`)
+    : cap ? (r && r.secs ? "Type the extra reps from the last, unfinished round" : "As many rounds as possible before the cap")
+    : r && r.secs ? (hit ? `<b>Under the ${fmtClock(g.targetSec)} target</b>` : `Target was ${raceGoal(g)}`) : `${g.rounds} rounds, target ${raceGoal(g)}`;
+  el.innerHTML = `
+    <div class="hs-row-full">
+      <div class="hs-now-eyebrow">Now · ${gi + 1} of ${total} · Round Race</div>
+      <div class="ex-name">${escapeHtml(g.title)}</div>
+      <div class="ex-prescription">${cap ? `${raceGoal(g)} · rounds plus extra reps` : `${g.rounds} rounds · ${raceGoal(g)}`}</div>
+      ${g.note ? `<div class="ex-instruction">${escapeHtml(g.note)}</div>` : ""}
+      ${last ? `<div class="hs-lastbox">${CK.lastBlock(`Session ${last.n}`, raceText(g, last.r), "")}</div>` : ""}
+      <ol class="race-moves">${g.moves.map(m => `<li><b>${escapeHtml(m.reps)}</b><span>${escapeHtml(m.name)}</span></li>`).join("")}</ol>
+      <div class="race-clock" role="timer" aria-live="off">0:00</div>
+      <div class="race-sub">${sub}</div>
+      ${running ? `<button type="button" class="btn race-go" data-a="round">${cap ? "Round done" : n + 1 >= g.rounds ? "Finish" : `Round ${n + 1} done`}</button>`
+        : r && r.secs ? "" : `<button type="button" class="btn race-go" data-a="start">Start the race</button>`}
+      ${!cap && (n || running) ? `<div class="race-splits">${Array.from({ length: g.rounds }, (_, i) => `<div>Round ${i + 1}<b>${splits[i] != null ? fmtClock(splits[i]) : "–"}</b></div>`).join("")}</div>` : ""}
+      ${running ? "" : `<div class="race-in">${cap
+        ? `<label>Full rounds<input type="number" inputmode="numeric" min="0" data-f="rounds" value="${r && r.rounds != null ? r.rounds : ""}"></label><label>Extra reps<input type="number" inputmode="numeric" min="0" data-f="extra" value="${r && r.extra != null ? r.extra : ""}"></label>`
+        : `<label>Total time, min:sec<input type="text" inputmode="numeric" placeholder="7:30" data-f="secs" value="${r && r.secs ? fmtClock(r.secs) : ""}"></label>`}</div>`}
+      <textarea class="log-notes" placeholder="Notes: ${CFG.dumbbell ? "dumbbells used, " : ""}swaps, how it felt...">${escapeHtml(r && r.notes || "")}</textarea>
+      <div class="hs-tools">
+        ${r && (r.start || r.secs) ? `<button type="button" class="btn" data-a="reset">Reset race</button>` : ""}
+        <button type="button" class="btn hs-done-btn${isDone ? " on" : ""}" aria-pressed="${isDone}">${ICON.check}Done</button>
+      </div>
+    </div>`;
+  const rec = () => { const cur = sessState(s.n, true); stampDate(cur); return cur.races[gi] || (cur.races[gi] = {}); };
+  const on = (a, fn) => { const b = el.querySelector(`[data-a="${a}"]`); if (b) b.onclick = fn; };
+  on("start", () => { ensureAudio(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); SL.rest.stop();
+    const x = rec(); x.start = Date.now(); x.splits = []; delete x.secs; if (cap) { x.rounds = 0; delete x.extra; } saveState(); renderSession(s); runRaces(); });
+  on("round", () => { const x = rec(), now = Date.now(); if (!raceRunning(g, x)) return;
+    x.splits = (x.splits || []).concat(now);
+    if (cap) x.rounds = (x.rounds || 0) + 1;
+    else if (x.splits.length >= g.rounds) { x.secs = Math.max(1, Math.round((now - x.start) / 1000)); beepDone(); }
+    saveState(); renderSession(s); });
+  on("reset", () => { if (!confirm("Clear this race's time and rounds?")) return; const x = rec(), notes = x.notes; const cur = sessState(s.n, true); cur.races[gi] = notes ? { notes } : {}; saveState(); renderSession(s); });
+  el.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("change", () => {
+    const x = rec(), t = inp.value.trim(), f = inp.dataset.f;
+    if (f === "secs") { const m = (/^\d{3,4}$/.test(t) ? t.slice(0, -2) + ":" + t.slice(-2) : t).match(/^(\d+)(?::(\d{1,2}))?$/); if (m) { x.secs = m[2] != null ? +m[1] * 60 + +m[2] : +m[1] * 60; delete x.start; delete x.splits; } else delete x.secs; }
+    else { if (t === "") delete x[f]; else x[f] = Math.max(0, parseInt(t, 10) || 0); }
+    saveState(); renderSession(s);
+  }));
+  el.querySelector(".log-notes").addEventListener("input", e => { rec().notes = e.target.value; saveState(); });
+  el.querySelector(".hs-done-btn").onclick = () => {
+    if (running) { toast("The race clock is still running"); return; }
+    const cur = sessState(s.n, true);
+    cur.completed[gi] = !isDone;
+    if (!isDone) { stampDate(cur); if (tappedNow[s.n] === gi) delete tappedNow[s.n]; if (isSessionComplete(s)) completeSession(s, cur); }
+    else cur.finishedAt = null;
+    saveState(); render();
+    if (!isDone) revealNow(s);
+  };
+  const cl = el.querySelector(".race-clock");
+  if (!running) cl.textContent = cap ? (r && r.secs ? raceText(g, r) : fmtClock(g.capSec)) : fmtClock(r && r.secs ? r.secs : 0);
+  else { const e = (Date.now() - r.start) / 1000; cl.textContent = fmtClock(cap ? Math.max(0, Math.ceil(g.capSec - e)) : Math.floor(e)); if (!raceIv) setTimeout(runRaces, 0); }
+  return el;
+}
+
+/* Benchmarks: every open set and every race with a result, newest first. */
+function benchHtml() {
+  const rows = [];
+  SESSIONS.forEach(s => { const ss = sessState(s.n, false); if (!ss) return;
+    s.groups.forEach((g, gi) => {
+      if (isRace(g)) { const r = ss.races[gi]; if (raceScored(g, r)) rows.push([`Round Race: ${g.title}`, s, ss, raceText(g, r)]); return; }
+      g.exercises.forEach((ex, ei) => { if (!ex.openLast) return;
+        const nm = performedName(ss, gi, ei, ex), spec = specOf(ex, nm), x = SL.normLog(ss.logs[exKey(gi, ei)], spec.sets).sets[spec.sets - 1];
+        if (x && x.r != null) rows.push([`${nm}, open set`, s, ss, `${x.r} reps${x.w != null ? ` @ ${fmtLoad(x.w, spec.bw)}` : ""}`]); });
+    }); });
+  if (!rows.length) return `<p>Nothing yet. The last set of the main lift is open in weeks 4, 8 and 12, and every block 3 session ends with a Round Race. Those results collect here.</p>`;
+  return `<table class="bench">${rows.reverse().map(([n, s, ss, v]) => `<tr><td>${escapeHtml(n)}<small>Session ${s.n} · week ${s.week}${ss.trained ? ` · ${shortDate(ss.trained)}` : ""}</small></td><td>${escapeHtml(v)}</td></tr>`).join("")}</table>`;
+}
+function paintBench() { const el = document.getElementById("bench"); if (el) el.innerHTML = benchHtml(); }
+
+/* ---------------------------------------------------------------------------
    iPad BOARD (shared/cockpit.js). A slot is one group: a superset is one
    timeline segment and one tracker row with every member's sets as dots, and
    its rest key is the array of the members' keys, so the ring finds it from
@@ -856,6 +1137,7 @@ function setStates(s, gi) {
   const ss = sessState(s.n, false), g = s.groups[gi];
   const done = isGroupDone(ss, gi);
   const out = [];
+  if (isRace(g)) { const r = ss && ss.races[gi], n = g.score === "rounds" ? 1 : g.rounds, k = g.score === "rounds" ? (raceScored(g, r) ? 1 : 0) : r && r.secs ? n : raceSplits(r).length; return Array.from({ length: n }, (_, i) => done || i < k ? "done" : ""); }
   g.exercises.forEach((ex, ei) => {
     const spec = specOf(ex, performedName(ss, gi, ei, ex));
     SL.normLog(ss && ss.logs[exKey(gi, ei)], spec.sets).sets.slice(0, spec.sets).forEach(x => out.push(done || x.d ? "done" : (x.r != null || x.w != null) ? "part" : ""));
@@ -867,20 +1149,20 @@ CK.init({
   kind: () => "strength",
   eyebrow: s => `Session ${s.n} of ${SESSIONS.length} · Block ${s.block} · Week ${s.week}`,
   title: s => s.title,
-  warmupSecs: () => 0,
+  warmupSecs: s => warmupSecsOf(s),
   condSecs: () => null,
   slots: s => {
     LETTER_SESSION = s;
     const ss = sessState(s.n, false);
     return s.groups.map((g, gi) => ({
       idx: gi, name: slotNameOf(ss, s, g, gi), label: groupLabel(g, gi),
-      slotName: isGrouped(g) ? `${groupWord(g)} · ${groupSlotWords(g)}` : (SLOT[g.exercises[0].slot] || g.exercises[0].slot || ""),
-      secs: groupSecs(g), rest: groupRest(g), closer: false, beat: ""
+      slotName: isRace(g) ? "Round Race" : isGrouped(g) ? `${groupWord(g)} · ${groupSlotWords(g)}` : (SLOT[g.exercises[0].slot] || g.exercises[0].slot || ""),
+      secs: groupSecs(g), rest: groupRest(g), closer: isRace(g), beat: isRace(g) ? raceGoal(g) : ""
     }));
   },
   nowIndex,
   setStates,
-  lastText: (s, gi) => { const ss = sessState(s.n, false), g = s.groups[gi], ex = g.exercises[0], nm = performedName(ss, gi, 0, ex); return lastTimeText(nm, s, specOf(ex, nm)); },
+  lastText: (s, gi) => { const ss = sessState(s.n, false), g = s.groups[gi]; if (isRace(g)) { const l = raceLast(g, s.n); return l ? `S${l.n} · ${raceText(g, l.r)}` : ""; } const ex = g.exercises[0], nm = performedName(ss, gi, 0, ex); return lastTimeText(nm, s, specOf(ex, nm)); },
   restKey: (s, gi) => { const ss = sessState(s.n, false); return s.groups[gi].exercises.map((ex, ei) => restKeyOf(s, gi, ei, performedName(ss, gi, ei, ex))); },
   clock: s => { const ss = sessState(s.n, false); return ss ? { start: ss.clockStart, stop: ss.clockStop } : null; },
   toggleClock: s => {
@@ -924,6 +1206,7 @@ CK.init({
    --------------------------------------------------------------------------- */
 function buildNotes() {
   const grouped = SESSIONS.some(s => s.groups.some(isGrouped));
+  const races = SESSIONS.some(s => s.groups.some(isRace));
   const swaps = CFG.swaps && SESSIONS.some(s => s.groups.some(g => g.exercises.some(altOf)));
   const titles = Array.from(new Set(SESSIONS.map(s => s.title)));
   const card = document.getElementById("notes-card");
@@ -931,21 +1214,29 @@ function buildNotes() {
     <h2>How this tracker works</h2>
     <p><strong>${escapeHtml(DATA.name)}</strong> is coach ${escapeHtml(DATA.coach || "")}'s plan in the ${escapeHtml(DATA.app || "Chalk")} app: ${SESSIONS.length} sessions over ${totalWeeks()} weeks in ${BLOCKS.length} block${BLOCKS.length === 1 ? "" : "s"}, cycling ${titles.map(escapeHtml).join(" / ")}. The tracker moves by <strong>session, not by date</strong>: the next session is the first one not finished, so a missed day just shifts everything along. Finish a session and the next one opens. Any earlier session can be reopened from the strip and re-logged.</p>
     <p><strong>Equipment:</strong> ${escapeHtml(CFG.equipment)}.</p>
+    ${CFG.pdf ? `<h3>The plan PDF</h3>
+    <p>Read the coach's full PDF here in the app. Add it once on each device; it stays on the device, works offline and never leaves it.</p>
+    <div class="notes-actions"><a class="btn" href="../reader.html?doc=${PROGRAM.slug}">Open the plan PDF</a></div>` : ""}
+    ${races ? `<h3>Your benchmarks</h3><div id="bench"></div>` : ""}
     <h3>Blocks</h3>
     <div class="notes-block" id="notes-blocks"></div>
     <h3>Logging sets and the coach</h3>
-    <p>Each set takes reps and weight; checking a set starts the rest shown on the row. The <strong>= 3 × 10</strong> button fills the targets; type over what differed. A hit is inferred: every set at or above the top of the range. The chip under a lift says what to do next: green adds weight after a hit (5 lb, 10 on lower-body lifts), grey holds the weight after a miss, amber cuts after three misses at one weight. Max-rep rows say "beat last".</p>
+    <p>Each set takes reps and weight; checking a set starts the rest shown on the row. The <strong>= 3 × 10</strong> button fills the targets; type over what differed. A hit is inferred: every set at or above the top of the range. The chip under a lift says what to do next: green adds weight after a hit (${CFG.inc === "plan" ? "the jump the coach prints for that lift, 5 or 2.5 lb a dumbbell" : "5 lb, 10 on lower-body lifts"}), grey holds the weight after a miss, amber cuts after three misses at one weight. Max-rep rows say "beat last".</p>
+    ${CFG.dumbbell ? `<p><strong>Log the weight of one dumbbell</strong>, not the pair: the coach's jumps are per dumbbell.</p>` : ""}
+    ${CFG.planReps ? `<p>The plan prints its own rep climb, so rows without a weight show last time but no "add a rep" chip.</p>` : ""}
+    ${races ? `<p><strong>Open sets:</strong> in weeks 4, 8 and 12 the last set of the main lift goes to max. Its box stays empty until you type the reps; the hit is judged on the sets before it. Week 12 prints only "AMRAP", so its first sets use week 11's reps.</p>
+    <p><strong>Round Race:</strong> start the clock on your first rep and tap at the end of each round. Weeks 9 to 11 are for time; week 12 is a 10 minute cap, scored in rounds plus extra reps.</p>` : ""}
     <p>The <strong>Last time</strong> block is the newest session where that exercise was logged, by session number, so a reopened session still points back at the right place.</p>
-    ${grouped ? `<p><strong>Supersets and tri-sets</strong> are one card: the moves are stacked A1 / A2 / A3, each with its own grid and history, and the rest comes once, after the last move. Done closes the whole group.</p>` : ""}
-    ${swaps ? `<p><strong>⇄ Sub</strong> appears where the plan names a movement a few dumbbells cannot do (the barbell hip thrust, the incline seal row). The sub applies to that session only and keeps its own history.</p>` : ""}
-    <p>Rest shown as <em>(default)</em> is 1:30 the page filled in where the plan left the rest blank.</p>
+    ${grouped ? `<p><strong>Supersets and tri-sets</strong> are one card: the moves are stacked A1 / A2 / A3, each with its own grid and history, and ${CFG.pdf ? "each move starts the rest the plan prints for it" : "the rest comes once, after the last move"}. Done closes the whole group.</p>` : ""}
+    ${swaps ? `<p><strong>⇄ Sub</strong> appears where the plan names ${CFG.pdf ? "an alternate you can do with the same kit" : "a movement a few dumbbells cannot do (the barbell hip thrust, the incline seal row)"}. The sub applies to that session only and keeps its own history.</p>` : ""}
+    ${CFG.pdf ? "" : `<p>Rest shown as <em>(default)</em> is 1:30 the page filled in where the plan left the rest blank.</p>`}
     ${SL.sync.notesHtml()}
     <h3>Backup</h3>
     <div class="notes-actions">
       <button class="btn" id="btn-export">Export backup</button>
       <button class="btn" id="btn-import">Import backup</button>
     </div>
-    <div class="note-box" style="margin-top:12px">Source: ${escapeHtml(DATA.app || "Chalk Performance Training")}, coach ${escapeHtml(DATA.coach || "")}, plan ${escapeHtml(String(DATA.planId || ""))}. Ingested by ${escapeHtml(DATA.generatedBy || "the ingest")}.</div>`;
+    <div class="note-box" style="margin-top:12px">Source: ${escapeHtml(DATA.app || "Chalk Performance Training")}, coach ${escapeHtml(DATA.coach || "")}, ${DATA.planId ? `plan ${escapeHtml(String(DATA.planId))}` : escapeHtml(DATA.source || "")}. Ingested by ${escapeHtml(DATA.generatedBy || "the ingest")}.</div>`;
   const nb = document.getElementById("notes-blocks");
   BLOCKS.forEach(b => {
     const h = document.createElement("h4");
@@ -954,6 +1245,7 @@ function buildNotes() {
     if (b.intro) nb.appendChild(collapsible("Coach's intro", b.intro, `notes_intro_${b.id}`));
     else { const p = document.createElement("p"); p.style.cssText = "margin:2px 0 0;font-size:12.5px;color:var(--muted)"; p.textContent = `${blockSessions(b.id).length} sessions.`; nb.appendChild(p); }
   });
+  paintBench();
   document.getElementById("btn-export").onclick = doExport;
   document.getElementById("btn-import").onclick = doImport;
 }
@@ -999,13 +1291,13 @@ function toast(msg) {
    --------------------------------------------------------------------------- */
 function updateStats() {
   if (!DATA) return;
-  const done = SESSIONS.filter(isSessionComplete).length;
+  const plan = planSessions(), done = plan.filter(isSessionComplete).length;
   document.getElementById("stat-done").textContent = done;
   const inBlock = blockSessions(uiBlock);
   document.getElementById("stat-block").textContent = `${inBlock.filter(isSessionComplete).length} / ${inBlock.length}`;
   const nx = nextSession();
   document.getElementById("stat-next").textContent = nx ? `S${nx.n}` : "Done";
-  document.getElementById("stat-overall").textContent = SESSIONS.length ? Math.round(100 * done / SESSIONS.length) + "%" : "0%";
+  document.getElementById("stat-overall").textContent = plan.length ? Math.round(100 * done / plan.length) + "%" : "0%";
   const dot = document.querySelector('.tab[data-pane="session"] .due-dot');
   if (dot) dot.hidden = !nx || nx.n !== uiSession;
   renderStrip();
@@ -1031,7 +1323,7 @@ function publishSummary() {
     SESSIONS.forEach(s => { const ss = sessState(s.n, false); if (ss && ss.trained && sessionHasActivity(s)) dates.push(ss.trained); });
     dates.sort();
     const refWeek = nx ? nx.week : (SESSIONS[SESSIONS.length - 1] || {}).week;
-    const wk = SESSIONS.filter(s => s.week === refWeek);
+    const wk = planSessions().filter(s => s.week === refWeek);
     HS.summary(PROGRAM.slug, {
       kind: "phased", week: refWeek, weeks: totalWeeks(), phase: nx ? blockOf(nx).label : "Complete",
       next: nx ? { id: String(nx.n), label: `Session ${nx.n} · ${nx.title}`, sub: `Block ${nx.block} · Week ${nx.week}`, date: null, minutes: sessionMinutes(nx), listed: null } : null,
@@ -1053,7 +1345,7 @@ function sessionFromHash() {
 window.HS_CATALOG = function () {
   const sessions = SESSIONS.map(s => ({
     id: String(s.n), week: s.week, day: s.workout || s.title, label: `Session ${s.n} · ${s.title}`, minutes: sessionMinutes(s), optional: false,
-    exercises: s.groups.flatMap((g, gi) => g.exercises.map((ex, ei) => {
+    exercises: s.groups.flatMap((g, gi) => isRace(g) ? [{ name: `Round Race: ${g.title}`, scheme: g.score === "rounds" ? `${fmtClock(g.capSec)} cap` : `${g.rounds} rounds for time`, sets: 1, reps: null, restSec: null, minutes: Math.round(groupSecs(g) / 6) / 10, kind: "conditioning", tag: "race" }] : g.exercises.map((ex, ei) => {
       const spec = specOf(ex);
       return { name: ex.name, scheme: shortRx(ex, spec), sets: spec.sets, reps: repText(ex) || null, restSec: isGrouped(g) && ei < g.exercises.length - 1 ? ex.restSec : groupRest(g),
                minutes: Math.round(exSecs(ex) / 6) / 10, kind: ex.slot === "abs" ? "core" : "strength", tag: ex.slot || null };
@@ -1169,7 +1461,7 @@ function reattachTimer(key, btn) {
    --------------------------------------------------------------------------- */
 document.getElementById("reset-btn").onclick = () => {
   if (confirm("Reset ALL tracking for this program? Every check, set, sub and clock across every session will be cleared.")) {
-    state = emptyState(); Object.keys(tappedNow).forEach(k => delete tappedNow[k]); saveState(); render();
+    const days = state.days; state = emptyState(); if (days) state.days = days; Object.keys(tappedNow).forEach(k => delete tappedNow[k]); saveState(); render();
   }
 };
 
@@ -1192,7 +1484,20 @@ async function boot() {
   }
   SESSIONS = DATA.sessions.slice().sort((a, b) => a.n - b.n);
   BLOCKS = Array.isArray(DATA.blocks) && DATA.blocks.length ? DATA.blocks : Array.from(new Set(SESSIONS.map(s => s.block))).map(id => ({ id, label: "", weeks: [], intro: "" }));
-  if (DATA.name) document.title = `${DATA.name} — Chalk`;
+  SESSIONS.forEach(s => s.groups.forEach(g => { if (!g.exercises) g.exercises = []; }));   // a Round Race has moves, not exercises
+  // Open last sets. "8 + AMRAP" prints its base; week 12 prints only "AMRAP", so its first sets take last week's reps.
+  SESSIONS.forEach(s => s.groups.forEach(g => g.exercises.forEach(ex => {
+    if (!ex.lastSetAmrap) return;
+    if (/^max/i.test(ex.reps)) {
+      const prev = SESSIONS.find(x => x.week === s.week - 1 && x.chalkDay === s.chalkDay);
+      const p = prev && prev.groups.flatMap(h => h.exercises).find(e => normName(e.name) === normName(ex.name));
+      if (!p) return;
+      ex.reps = p.reps;
+    }
+    ex.openLast = true;
+  })));
+  buildPlanInc();
+  if (DATA.name) document.title = DATA.name;
 
   // Open on the deep link, else the next session (the first not finished), else the last.
   const start = sessionFromHash() || nextSession() || SESSIONS[SESSIONS.length - 1];

@@ -69,6 +69,26 @@
     "cablecrossreardelts": ["pull"],   // Cable-cross Rear Delts (Women's Program 2026-12-03; rear delts are pull; ratified by Ryan 2026-11-30)
     "frogpump": ["hinge"],   // Frog Pump (Women's Program 2026-12-04; glute bridge variant, matches the bridge rule; ratified by Ryan 2026-11-30)
     "araises": ["pull"],   // A Raises (FBA; rear-delt / scap raise, pull)
+    // Bodyweight and Dumbbells 4 Day (Chalk PDFs, 2026-12-25). Karl's tags, not yet ratified by Ryan.
+    "reversesnowangel": ["pull"],   // Reverse Snow Angel
+    "crabreach": ["core"],   // Crab Reach
+    "highknees": ["engine"],   // High Knees
+    "starjump": ["power"],   // Star Jump
+    "heeltoucheslying": ["core"],   // Heel Touches (Lying)
+    "supermanhold": ["hinge"],   // Superman Hold
+    "supermanholdlong": ["hinge"],   // Superman Hold (Long)
+    "wallwalk": ["push"],   // Wall Walk
+    "wallwalkapproach": ["push"],   // Wall Walk (Approach)
+    "doorwaylatpull": ["pull"],   // Doorway Lat Pull
+    "donkeykick": ["hinge"],   // Donkey Kick
+    "donkeykickeachside": ["hinge"],   // Donkey Kick (Each Side)
+    "standinghiphinge": ["hinge"],   // Standing Hip Hinge
+    "sidelyinghipabduction": ["legs"],   // Side-Lying Hip Abduction
+    "standinghipabduction": ["legs"],   // Standing Hip Abduction
+    "standinghipabductioneachleg": ["legs"],   // Standing Hip Abduction (Each Leg)
+    "dbsidebend": ["core"],   // DB Side Bend
+    "hipthrustoncouch": ["hinge"],   // Hip Thrust on Couch
+    "squatjump": ["power"],   // Squat Jump
     "banded30swithpalmup": ["arms"],   // Banded 30's with palm up
     "dbwristrotations": ["arms"],   // DB Wrist Rotations
     "bulletproofshouldercomplexesrest90secaftereachsetrepeatfor3totalsets": ["pull"],   // Bulletproof Shoulder Complexes
@@ -81,6 +101,7 @@
 
   function tag(name, kind) {
     if (kind === "warmup" || kind === "cooldown" || kind === "note" || kind === "test") return [];
+    if (/^round race\b/i.test(name)) return ["engine"];   // a scored circuit, whatever its title says
     const k = key(name);
     if (OVERRIDES[k]) return OVERRIDES[k].slice();
     const n = norm(name);

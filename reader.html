@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#f3f1ec" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<title>Plan PDFs</title>
+<link rel="stylesheet" href="shared/styles.css" />
+<!-- Plan PDFs (2026-12-25). This site is public and the PDFs are paid coach material, so they are never
+     deployed. Each device imports a PDF once from Files; it is kept in IndexedDB (chalk_pdfs) on that device,
+     works offline and is never sent anywhere. pdf.js is vendored in pdfjs/ (Apache 2.0).
+     Links: reader.html?doc=<slug>&p=<page> -->
+<style>
+  .rd-list { max-width: 760px; margin: 0 auto; padding: 14px; }
+  .rd-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+  .rd-card h2 { margin: 0 0 4px; font-size: 19px; }
+  .rd-card p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-body); }
+  .rd-card code { font-size: 12.5px; overflow-wrap: anywhere; }
+  .rd-act { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rd-act .btn { min-height: 44px; }
+  .rd-act .go { background: var(--text); border-color: var(--text); color: #fff; }
+  .rd-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--border); }
+  .rd-bar .btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .rd-bar input { width: 62px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; background: var(--card-2); text-align: center; font: inherit; font-size: 16px; font-weight: 700; color: var(--text); }
+  .rd-bar .of { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .rd-bar .sp { flex: 1; }
+  .rd-pages { max-width: 900px; margin: 0 auto; padding: 10px 8px 60px; }
+  .rd-page { background: #fff; border: 1px solid var(--border-soft); margin: 0 auto 10px; overflow: hidden; }
+  .rd-page canvas { display: block; width: 100%; height: 100%; }
+  .rd-msg { font-size: 13.5px; color: var(--danger); margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="appbar-back" href="library.html" id="back" aria-label="Back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13"/></svg>
+      Back
+    </a>
+    <div class="appbar-title"><div class="eyebrow">Plan PDF</div><div class="name" id="title">Plan PDFs</div></div>
+  </div>
+  <div class="appbar-accent"></div>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+const DOCS = [
+  { slug: "bodyweight", name: "Bodyweight - Chalk", pages: 103, folder: "bodyweight" },
+  { slug: "dumbbells-4-day", name: "Dumbbells 4 Day - Chalk", pages: 78, folder: "dumbbells-4-day" },
+  { slug: "chalk-engine", name: "The Engine - Chalk", pages: 26, folder: "chalk-engine" }
+];
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const q = new URLSearchParams(location.search);
+const docOf = slug => DOCS.find(d => d.slug === slug);
+const mb = n => `${(n / 1048576).toFixed(1)} MB`;
+
+/* storage: one record per plan, { slug, name, size, added, buf } */
+function db() {
+  return new Promise((ok, no) => { const r = indexedDB.open("chalk_pdfs", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files", { keyPath: "slug" });
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+async function tx(mode, fn) {
+  const d = await db();
+  return new Promise((ok, no) => { const t = d.transaction("files", mode), r = fn(t.objectStore("files"));
+    t.oncomplete = () => { d.close(); ok(r.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; });
+}
+const getPdf = slug => tx("readonly", s => s.get(slug));
+const putPdf = rec => tx("readwrite", s => s.put(rec));
+const delPdf = slug => tx("readwrite", s => s.delete(slug));
+
+let lib = null;
+async function pdfjs() {
+  if (lib) return lib;
+  if (!Promise.try) Promise.try = (fn, ...a) => new Promise(r => r(fn(...a)));   // Safari before 18.2
+  const m = await import("./pdfjs/pdf.min.mjs");
+  m.GlobalWorkerOptions.workerSrc = "./pdfjs/pdf.worker.min.mjs";
+  return (lib = m);
+}
+const openDoc = async buf => (await pdfjs()).getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;   // pdf.js takes the bytes it is given, so hand it a copy
+
+function pick(doc) {
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "application/pdf,.pdf";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    const say = m => { const el = $(`[data-msg="${doc.slug}"]`); if (el) el.textContent = m; };
+    try {
+      say("Adding…");
+      const buf = await f.arrayBuffer();
+      const pdf = await openDoc(buf), n = pdf.numPages;
+      pdf.destroy();
+      if (n !== doc.pages && !confirm(`${f.name} has ${n} pages and ${doc.name} has ${doc.pages}. Use it anyway?`)) { say(""); return; }
+      await putPdf({ slug: doc.slug, name: f.name, size: buf.byteLength, added: new Date().toISOString(), buf });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      start();
+    } catch (e) { say(`Could not add that file: ${e.message}`); }
+  };
+  inp.click();
+}
+
+function addCard(d, rec) {
+  return `<div class="rd-card"><h2>${esc(d.name)}</h2>
+    ${rec ? `<p>${d.pages} pages, ${mb(rec.size)}, saved on this device.</p>
+      <div class="rd-act"><a class="btn go" href="?doc=${d.slug}">Read</a><button class="btn" data-pick="${d.slug}">Replace</button><button class="btn" data-del="${d.slug}">Remove from this device</button></div>`
+    : `<p>Not on this device yet. Add it once and it stays here, readable offline. In the file picker: iCloud Drive, then <code>karl/inputs/personal/workout-trackers/${d.folder}</code>.</p>
+      <div class="rd-act"><button class="btn go" data-pick="${d.slug}">Add the PDF</button></div>`}
+    <div class="rd-msg" data-msg="${d.slug}" role="status"></div></div>`;
+}
+function wireCards() {
+  document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => pick(docOf(b.dataset.pick)));
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (confirm("Remove this PDF from this device? The original in iCloud stays.")) { await delPdf(b.dataset.del); start(); } });
+}
+async function shelf(only) {
+  const recs = {};
+  for (const d of DOCS) recs[d.slug] = await getPdf(d.slug).catch(() => null);
+  $("#title").textContent = only ? only.name : "Plan PDFs";
+  $("#main").innerHTML = `<div class="rd-list">${(only ? [only] : DOCS).map(d => addCard(d, recs[d.slug])).join("")}${only ? `<div class="rd-act"><a class="btn" href="reader.html">All plan PDFs</a></div>` : ""}</div>`;
+  wireCards();
+}
+
+async function read(doc, rec) {
+  $("#title").textContent = doc.name;
+  $("#main").innerHTML = `<div class="rd-bar"><button class="btn" id="prev" aria-label="Previous page">‹</button><input id="pg" type="number" inputmode="numeric" min="1" aria-label="Page"><span class="of" id="of"></span><button class="btn" id="next" aria-label="Next page">›</button><span class="sp"></span><a class="btn" href="reader.html">All PDFs</a></div><div class="rd-pages" id="pages"><p style="text-align:center;color:var(--muted)">Opening…</p></div>`;
+  const pdf = await openDoc(rec.buf), N = pdf.numPages, box = $("#pages"), bar = $(".rd-bar"), appbar = $(".appbar");
+  const seat = () => { bar.style.top = getComputedStyle(appbar).position === "sticky" ? appbar.offsetHeight + "px" : "0px"; };
+  seat();
+  const v1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
+  box.innerHTML = Array.from({ length: N }, (_, i) => `<div class="rd-page" data-n="${i + 1}" style="aspect-ratio:${v1.width}/${v1.height}"></div>`).join("");
+  $("#of").textContent = `of ${N}`;
+  const els = [...box.children], live = new Map();   // page number → its render, a few at a time (iOS caps canvas memory)
+  let cur = 1;
+  async function draw(n) {
+    if (live.has(n)) return;
+    const job = { task: null, off: false }; live.set(n, job);
+    try {
+      const page = await pdf.getPage(n); if (job.off) return;
+      const el = els[n - 1], w = el.clientWidth, base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: w / base.width * Math.min(3, Math.max(2, devicePixelRatio || 1)) });
+      const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      c.setAttribute("role", "img"); c.setAttribute("aria-label", `Page ${n}`);
+      job.task = page.render({ canvas: c, viewport: vp }); await job.task.promise;
+      if (!job.off) el.replaceChildren(c);
+    } catch (e) { if (!job.off) live.delete(n); }
+  }
+  function drop(n) { const j = live.get(n); if (!j) return; j.off = true; if (j.task) j.task.cancel(); live.delete(n); els[n - 1].querySelectorAll("canvas").forEach(c => { c.width = c.height = 0; c.remove(); }); }
+  function look() {
+    const top = bar.getBoundingClientRect().bottom, mid = top + (innerHeight - top) * 0.35;
+    let n = els.findIndex(e => e.getBoundingClientRect().bottom > mid) + 1 || N;
+    cur = n;
+    if (document.activeElement !== $("#pg")) $("#pg").value = n;
+    [...live.keys()].forEach(k => { if (Math.abs(k - n) > 3) drop(k); });
+    [n, n + 1, n - 1, n + 2].forEach(k => { if (k >= 1 && k <= N) draw(k); });
+    try { localStorage.setItem("reader_page." + doc.slug, String(n)); } catch (e) {}
+  }
+  const go = n => { n = Math.max(1, Math.min(N, n || 1)); scrollTo({ top: scrollY + els[n - 1].getBoundingClientRect().top - bar.offsetHeight - parseFloat(bar.style.top) - 6, behavior: "instant" }); look(); };
+  $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
+  $("#pg").onchange = e => { const n = parseInt(e.target.value, 10); e.target.blur(); go(n); };
+  let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; look(); }); }, { passive: true });
+  let w = innerWidth; addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; const keep = cur; seat(); [...live.keys()].forEach(drop); go(keep); });
+  go(parseInt(q.get("p"), 10) || parseInt(localStorage.getItem("reader_page." + doc.slug), 10) || 1);
+}
+
+async function start() {
+  const doc = docOf(q.get("doc"));
+  if (!doc) return shelf();
+  $("#back").href = doc.slug + "/";
+  if (document.referrer.startsWith(location.origin) && !/reader\.html/.test(document.referrer)) $("#back").onclick = e => { e.preventDefault(); history.back(); };
+  let rec = null;
+  try { rec = await getPdf(doc.slug); } catch (e) {}
+  if (!rec) return shelf(doc);
+  try { await read(doc, rec); }
+  catch (e) { await shelf(doc); $(`[data-msg="${doc.slug}"]`).textContent = `The PDF did not open: ${e.message}`; }
+}
+start();
+</script>
+</body>
+</html>

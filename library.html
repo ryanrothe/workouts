@@ -111,7 +111,7 @@
         <h3>Cloudflare backup</h3>
         <p>Every program${HS.fuelOn ? ", Fuel" : ""} and these Library settings post to Cloudflare on every save, under one device token. A new phone gets everything back with Restore.</p>
         <p><strong>Device token:</strong> <code style="user-select:all;font-size:13px">${esc(SetLog.sync.token())}</code><br><span id="sync-status" style="font-size:12px;color:var(--muted)">Sync: not yet</span></p>
-        <div class="ex-actions"><button class="btn" data-sync>Sync Library now</button><button class="btn" data-restore>Restore everything</button></div>
+        <div class="ex-actions"><button class="btn" data-sync>Sync Library now</button><button class="btn" data-restore>Restore everything</button>${HS.owner ? `<a class="btn" href="reader.html">Plan PDFs</a>` : ""}</div>
       </section>`;
     $("#app").querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { filter = b.dataset.f; render(); }));
     $("#app").querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => openProgram(b.dataset.p)));

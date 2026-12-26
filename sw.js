@@ -6,11 +6,12 @@
    v39 (2026-10-24): shared/shell.js requests persistent storage so Android cannot evict the offline cache.
    v41 (2026-10-26): KB Circuits, Adam Gooch's one-bell circuits from X (open-ended, circuits.json from gooch_ingest.py).
    v46 (2026-11-09): Women's Program on Ryan's site too, view only (Alicia's plan, never her logs).
+   v58 (2026-12-25): Bodyweight, Dumbbells 4 Day and The Engine (Chalk PDFs), reader.html + pdfjs/ for plan PDFs kept on the device.
    Caches the launcher + all three sub-apps + shared styles + program data + icons.
    Network-first for HTML, scripts, styles and program data (so a deploy never pairs a
    new page with an old shared/setlog.js); cache-first for images and the manifest. */
 
-const CACHE = 'exercise-library-v57';
+const CACHE = 'exercise-library-v58';
 const PRECACHE = [
   './',
   './index.html',
@@ -64,6 +65,18 @@ const PRECACHE = [
   './full-body-3-day/',
   './full-body-3-day/index.html',
   './full-body-3-day/data.json',
+  './bodyweight/',
+  './bodyweight/index.html',
+  './bodyweight/data.json',
+  './dumbbells-4-day/',
+  './dumbbells-4-day/index.html',
+  './dumbbells-4-day/data.json',
+  './chalk-engine/',
+  './chalk-engine/index.html',
+  './chalk-engine/data.json',
+  './reader.html',
+  './pdfjs/pdf.min.mjs',
+  './pdfjs/pdf.worker.min.mjs',
   './powerjacked/',
   './powerjacked/index.html',
   './powerjacked/data.json',

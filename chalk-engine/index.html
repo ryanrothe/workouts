@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="The Engine" />
+<meta name="theme-color" content="#0e7490" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<link rel="apple-touch-icon" href="../icon-180.png" />
+<link rel="icon" type="image/png" href="../favicon.png" />
+<title>The Engine - Chalk</title>
+<link rel="stylesheet" href="../shared/styles.css" />
+<style>
+  body[data-program="chalk-engine"] { --primary: #0e7490; --primary-soft: #e6f5f8; --primary-line: #a5d8e3; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 14px 80px; }
+  button { font-family: inherit; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin: 0 0 12px; }
+  .card h3 { font-size: 15px; margin: 0 0 10px; color: var(--text); }
+  .hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 4px; text-align: center; }
+  .stat-num { font-size: 18px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .stat-label { font-size: 11px; color: var(--muted); }
+  .retest { border-left: 3px solid var(--primary); }
+  .retest p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+  .lab { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 2px 6px; }
+  .seg { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; background: var(--card); }
+  .seg button { flex: 1; min-height: 44px; border: 0; border-left: 1px solid var(--border); background: transparent; font-size: 14px; font-weight: 600; color: var(--text-body); cursor: pointer; padding: 0 6px; }
+  .seg button:first-child { border-left: 0; }
+  .seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  .tabs { margin-bottom: 12px; }
+  .count { font-size: 13px; color: var(--muted); margin: 0 2px 10px; }
+  .w-card { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; margin: 0 0 10px; color: var(--text); cursor: pointer; }
+  .w-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .w-top b { font-size: 16.5px; }
+  .w-top span { font-size: 14px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .w-head { font-size: 13.5px; color: var(--text-body); margin: 3px 0 9px; }
+  .w-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .w-foot .did { color: var(--success); font-weight: 600; text-align: right; }
+  .prof { display: flex; align-items: flex-end; gap: 1px; height: 26px; }
+  .prof i { display: block; min-width: 1px; background: var(--primary); }
+  .prof i.z-wu, .prof i.z-cd, .prof i.z-e { background: var(--border); }
+  .prof.big { height: 64px; gap: 2px; margin: 4px 0 12px; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0 2px; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer; }
+  .w-title { font-size: 28px; margin: 0 0 4px; }
+  .w-sub { font-size: 14px; color: var(--text-body); margin: 0 0 12px; line-height: 1.5; }
+  .card ul.steps, .card ul.hist { padding: 0; margin: 0; }
+  .steps { list-style: none; }
+  .steps li { margin: 0; display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-soft); font-size: 14.5px; }
+  .steps li:first-child { border-top: 0; }
+  .steps b { min-width: 58px; font-variant-numeric: tabular-nums; }
+  .steps span { color: var(--text-body); }
+  #start { margin-bottom: 12px; }
+  .go { width: 100%; min-height: 56px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .plain { width: 100%; min-height: 44px; border: 0; background: none; color: var(--primary); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+  .log-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .log-row label { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .log-row input, .log-row select, .notes { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-2); color: var(--text); font: inherit; font-size: 17px; font-weight: 600; padding: 0 10px; }
+  .notes { min-height: 72px; padding: 10px; font-size: 16px; font-weight: 400; margin: 0 0 12px; }
+  .cmp { font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; color: var(--text-body); }
+  .cmp b.up { color: var(--success); }
+  .hist { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .hist li { margin: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border-soft); }
+  .hist li:first-child { border-top: 0; }
+  .hist span { flex: 1; }
+  .hist b { font-variant-numeric: tabular-nums; }
+  .hist button { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links .btn { min-height: 44px; }
+
+  /* The guided timer: a full screen that changes colour with the effort. No transforms (iOS). */
+  .run { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); background: #f3f1ec; color: #16171b; }
+  .run[hidden] { display: none; }
+  .run.hard { background: #0b5568; color: #fff; }
+  .run-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; }
+  .run button { color: inherit; background: none; border: 1.5px solid currentColor; border-radius: 12px; min-height: 48px; padding: 0 16px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .run-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .run-phase { font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .run-time { font-family: Archivo, sans-serif; font-size: min(34vw, 32vh, 230px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0; }
+  .run-sub { font-size: 17px; font-weight: 600; min-height: 24px; }
+  .run-next { font-size: 16px; margin-top: 10px; }
+  .run-prof { display: flex; gap: 2px; height: 12px; margin: 12px 0 6px; }
+  .run-prof i { display: block; min-width: 1px; background: currentColor; opacity: 0.25; }
+  .run-prof i.past { opacity: 0.6; } .run-prof i.on { opacity: 1; }
+  .run-left { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .run-ctl { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; }
+  .run-ctl button { min-height: 60px; font-size: 17px; }
+
+  .toast { position: fixed; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); margin: 0 auto; width: max-content; max-width: 90vw; background: var(--text); color: #fff; border-radius: 999px; padding: 10px 18px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 220; }
+  .toast.show { opacity: 1; }
+  @media (min-width: 740px) {
+    main { max-width: 1040px; }
+    #cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } #cards .w-card { margin: 0; }
+    .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; }
+  }
+</style>
+</head>
+<body data-program="chalk-engine">
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="appbar-back" href="../" aria-label="Back to Exercise Library">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13"/></svg>
+      Library
+    </a>
+    <div class="appbar-title"><div class="eyebrow">Program</div><div class="name">The Engine - Chalk</div></div>
+  </div>
+  <div class="appbar-accent"></div>
+</header>
+<main id="main"><p class="count">Loading…</p></main>
+<div class="run" id="run" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../shared/setlog.js"></script>
+<script src="../shared/shell.js"></script>
+<script>
+"use strict";
+/* The Engine - Chalk: 50 standalone conditioning workouts, any order, on a rower, bike, run or swim.
+   Data: data.json from automation/exercise-library/chalk_engine_ingest.py (never hand-edit it).
+   State, key chalk_engine_v1: { v, machine, sessions: [{ id, workout, variant, date, machine, start, stop, secs, partial, val, unit, rpe, notes, done }] }
+   The running timer lives apart, in chalk_engine_run: it belongs to one device and never syncs. Its position is the
+   wall clock against a start time, so a reload or a locked phone picks up where the workout really is. */
+const KEY = "chalk_engine_v1", RUN_KEY = "chalk_engine_run", SLUG = "chalk-engine";
+const TYPES = [["vo2", "VO₂ max"], ["sprint", "Short intervals"], ["threshold", "Threshold"], ["pyramid", "Pyramids"], ["mixed", "Mixed"], ["base", "Zone 2"], ["test", "Tests"]];
+const TYPE = Object.fromEntries(TYPES);
+const MACHINES = [["row", "Rower"], ["bike", "Bike"], ["run", "Run"], ["swim", "Swim"]];
+const MACHINE = Object.fromEntries(MACHINES);
+/* clock: typed as min:sec, lower is better */
+const UNITS = { m: { l: "meters", s: "m" }, km: { l: "km", s: "km" }, mi: { l: "miles", s: "mi" }, yd: { l: "yards", s: "yd" }, cal: { l: "calories", s: "cal" }, rpm: { l: "average RPM", s: "rpm" },
+  split: { l: "split per 500 m", s: "/500 m", clock: 1 }, pmi: { l: "pace per mile", s: "/mi", clock: 1 }, p100: { l: "pace per 100", s: "/100", clock: 1 }, time: { l: "finish time", s: "", clock: 1 } };
+const BY_MACHINE = { row: ["m", "cal", "split", "time"], bike: ["cal", "mi", "km", "rpm"], run: ["mi", "km", "m", "pmi"], swim: ["m", "yd", "p100"] };
+const HEIGHT = { wu: 30, cd: 24, e: 18, "1-2": 28, "2": 40, "3": 55, "3-4": 65, "4": 78, "4-5": 90, "5": 100 };
+const RETEST_DAYS = 42;
+
+let DATA = null, STATE = load(), RUN = null;
+const VIEW = { id: null, type: "all", max: 0, variant: {} };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const today = () => HS.today();
+const md = iso => { const [, m, d] = iso.split("-"); return `${+m}/${+d}`; };
+const daysSince = iso => Math.round((new Date(today() + "T12:00:00") - new Date(iso + "T12:00:00")) / 864e5);
+const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return HS.dstr(d); };
+
+function norm(p) { return { v: 1, machine: p && MACHINE[p.machine] ? p.machine : "row", sessions: p && Array.isArray(p.sessions) ? p.sessions : [] }; }
+function load() { try { return norm(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { return norm(null); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(STATE)); } catch (e) {} SetLog.sync.schedule(); summary(); }
+
+const byId = id => DATA.workouts.find(w => w.id === id) || null;
+const isWork = z => !["wu", "cd", "e"].includes(z);
+const isHard = w => w.type !== "base";
+const mins = v => Math.round(v.secs / 60);
+function minText(w) { const m = w.variants.map(mins), a = Math.min(...m), b = Math.max(...m); return a === b ? `${a} min` : `${a} to ${b} min`; }
+/* The 2,000 m version is the rower's; every other machine runs 7 minutes. */
+function variantOf(w) {
+  if (w.variants.length < 2) return 0;
+  if (w.variants.some(v => v.segs.some(s => s[0] == null))) return STATE.machine === "row" ? 0 : 1;
+  return VIEW.variant[w.id] || 0;
+}
+const counted = s => s.done || s.val != null || s.rpe != null;
+const sessionsOf = id => STATE.sessions.filter(s => s.workout === id && counted(s)).sort((a, b) => (b.date + (b.start || 0)).localeCompare(a.date + (a.start || 0)));
+const valText = s => s.val == null ? "" : UNITS[s.unit].clock ? `${fmt(s.val)}${UNITS[s.unit].s ? " " + UNITS[s.unit].s : ""}` : `${s.val.toLocaleString("en-US")} ${UNITS[s.unit].s}`;
+function live(w, create) {
+  let s = STATE.sessions.find(x => x.workout === w.id && x.date === today());
+  if (!s && create) { s = { id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, workout: w.id, variant: w.variants[variantOf(w)].label, date: today(), machine: STATE.machine, start: null, stop: null, secs: null, val: null, unit: BY_MACHINE[STATE.machine][0], rpe: null, notes: "", done: false }; STATE.sessions.push(s); }
+  return s || null;
+}
+/* Last time on the same machine, same version, same unit when there is one to match. */
+function lastSame(w, s) {
+  const m = s ? s.machine : STATE.machine, v = s ? s.variant : w.variants[variantOf(w)].label;
+  const l = sessionsOf(w.id).filter(x => (!s || x.id !== s.id) && x.machine === m && x.variant === v && x.val != null);
+  return (s && l.find(x => x.unit === s.unit)) || l[0] || null;
+}
+function profile(v, big) { const t = v.segs.reduce((a, s) => a + (s[0] || 450), 0); return `<div class="prof${big ? " big" : ""}" aria-hidden="true">${v.segs.map(([s, z]) => `<i class="z-${z}" style="flex:${((s || 450) / t * 1000).toFixed(1)} 1 0;height:${HEIGHT[z]}%"></i>`).join("")}</div>`; }
+function zoneText([s, z, label]) {
+  if (z === "wu") return "Warm-up"; if (z === "cd") return "Cool-down"; if (z === "e") return label || "Easy";
+  return `${label ? label + ", " : z.includes("5") ? "Hard, " : ""}Zone ${z.replace("-", " to ")}`;
+}
+/* Fold repeats for reading: "8 × (2:00 Hard / 1:00 Easy)". */
+function steps(segs) {
+  const same = (a, b) => a && b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  const out = []; let i = 0;
+  while (i < segs.length) {
+    let best = null;
+    for (let len = 2; len <= 4; len++) { let n = 1; while (Array.from({ length: len }, (_, k) => same(segs[i + k], segs[i + n * len + k])).every(Boolean)) n++;
+      let tail = 0; while (tail < len - 1 && same(segs[i + tail], segs[i + n * len + tail])) tail++;     // the last round drops its easy
+      const full = tail === len - 1; if (n + (full ? 1 : 0) >= 3 && (!best || n * len > best.n0 * best.len)) best = { len, n0: n, n: n + (full ? 1 : 0), used: n * len + (full ? tail : 0) }; }
+    if (best) { out.push([`${best.n} ×`, segs.slice(i, i + best.len).map(s => `${fmt(s[0])} ${zoneText(s)}`).join(" / ")]); i += best.used; }
+    else { out.push([segs[i][0] == null ? "2,000 m" : fmt(segs[i][0]), segs[i][0] == null ? "All out, the clock counts up" : zoneText(segs[i])]); i++; }
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- list */
+function retests() {
+  const latest = {};
+  STATE.sessions.filter(s => s.done || s.val != null).forEach(s => { const w = byId(s.workout); if (w && w.benchmark) { const k = s.workout + s.machine; if (!latest[k] || s.date > latest[k].date) latest[k] = s; } });
+  return Object.values(latest).filter(s => daysSince(s.date) >= RETEST_DAYS).sort((a, b) => b.date.localeCompare(a.date));
+}
+function render() {
+  if (VIEW.id && byId(VIEW.id)) renderWorkout(byId(VIEW.id)); else { VIEW.id = null; renderList(); }
+}
+function machineSeg() { return `<div class="seg" role="group" aria-label="Machine">${MACHINES.map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${k === STATE.machine}">${l}</button>`).join("")}</div>`; }
+function wireMachine() { document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+  STATE.machine = b.dataset.m;
+  const w = VIEW.id && byId(VIEW.id), s = w && live(w, false);
+  if (s && !s.done && s.val == null) { s.machine = STATE.machine; s.unit = BY_MACHINE[s.machine][0]; s.variant = w.variants[variantOf(w)].label; }
+  save(); render(); }); }
+function renderList() {
+  const done = STATE.sessions.filter(counted), tried = new Set(done.map(s => s.workout)), ws = weekStart();
+  const last = done.map(s => s.date).sort().pop(), hard = done.filter(s => s.date >= ws && isHard(byId(s.workout) || {})).length;
+  const list = DATA.workouts.filter(w => (VIEW.type === "all" || w.type === VIEW.type) && (!VIEW.max || Math.min(...w.variants.map(mins)) <= VIEW.max));
+  const due = retests()[0];
+  $("#main").innerHTML = `
+    <div class="hero">
+      <div class="stat"><div class="stat-num">${tried.size} / 50</div><div class="stat-label">Tried</div></div>
+      <div class="stat"><div class="stat-num">${done.length}</div><div class="stat-label">Sessions</div></div>
+      <div class="stat"><div class="stat-num">${hard}</div><div class="stat-label">Hard this week</div></div>
+      <div class="stat"><div class="stat-num">${last ? daysSince(last) : "–"}</div><div class="stat-label">Days since</div></div>
+    </div>
+    ${due ? `<div class="card retest"><p><b>Time to retest.</b> ${esc(byId(due.workout).name)} on the ${MACHINE[due.machine].toLowerCase()} was ${Math.floor(daysSince(due.date) / 7)} weeks ago${due.val != null ? `: ${esc(valText(due))}` : ""}.</p><button class="btn" id="retest" style="min-height:44px">Open the test</button></div>` : ""}
+    <div class="lab">Machine</div>${machineSeg()}
+    <div class="lab">Time you have</div>
+    <div class="seg" role="group" aria-label="Time you have">${[[25, "25 min"], [35, "35 min"], [45, "45 min"], [0, "Any"]].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === VIEW.max}">${l}</button>`).join("")}</div>
+    <div class="tabs">${[["all", "All"], ...TYPES].map(([k, l]) => `<button class="tab${VIEW.type === k ? " active" : ""}" data-f="${k}">${l}</button>`).join("")}</div>
+    <p class="count">${list.length} workout${list.length === 1 ? "" : "s"}${VIEW.max ? `, ${VIEW.max} minutes or less with warm-up and cool-down` : ""}</p>
+    <div id="cards">${list.map(cardHtml).join("")}</div>
+    <div class="card" style="margin-top:14px"><h3>How to use it</h3>
+      <p class="w-sub">Lift first, then condition, with four hours or more between them when you can. Two hard sessions a week is the coach's sweet spot next to four lifting days; one is plenty at six. Zone 2 doesn't count toward that. After a leg day, take the bike, rower or pool over the run.</p>
+      <p class="w-sub">Minutes here are the sum of the intervals, because that is what the timer runs. Some differ from the number printed in the PDF.</p>
+      <div class="links"><a class="btn" href="../reader.html?doc=chalk-engine">Open the plan PDF</a><button class="btn" id="exp">Export backup</button><button class="btn" id="imp">Import backup</button></div>
+      ${SetLog.sync.notesHtml()}</div>`;
+  if (due) $("#retest").onclick = () => { STATE.machine = due.machine; save(); open(due.workout); };
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { VIEW.max = +b.dataset.t; renderList(); });
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const x = $(".tabs").scrollLeft; VIEW.type = b.dataset.f; renderList(); $(".tabs").scrollLeft = x; });
+  document.querySelectorAll(".w-card").forEach(b => b.onclick = () => open(b.dataset.id));
+  $("#exp").onclick = doExport; $("#imp").onclick = doImport;
+  wireMachine(); SetLog.sync.wireNotes();
+}
+function cardHtml(w) {
+  const l = sessionsOf(w.id)[0];
+  return `<button type="button" class="w-card" data-id="${w.id}"><div class="w-top"><b>${w.n}. ${esc(w.name)}</b><span>${minText(w)}</span></div>
+    <div class="w-head">${esc(w.headline)}</div>${profile(w.variants[variantOf(w)])}
+    <div class="w-foot"><span>${TYPE[w.type]}</span>${l ? `<span class="did">${md(l.date)}, ${MACHINE[l.machine].toLowerCase()}${l.val != null ? `, ${esc(valText(l))}` : ""}</span>` : ""}</div></button>`;
+}
+
+/* ---------------------------------------------------------------- one workout */
+function renderWorkout(w) {
+  const vi = variantOf(w), v = w.variants[vi], s = live(w, false), auto = v.segs.some(x => x[0] == null) || (w.variants.length > 1 && w.benchmark);
+  const hist = sessionsOf(w.id).filter(x => !s || x.id !== s.id);
+  const running = RUN && RUN.id === w.id;
+  $("#main").innerHTML = `
+    <button type="button" class="back-link" id="back">‹ All workouts</button>
+    <h1 class="w-title">${esc(w.name)}</h1>
+    <p class="w-sub">${TYPE[w.type]}, ${mins(v)} min. ${esc(w.effort)}.<br>${esc(w.note)}</p>
+    <div class="two"><div>
+      <div class="lab">Machine</div>${machineSeg()}
+      ${w.variants.length > 1 && !auto ? `<div class="lab">Version</div><div class="seg">${w.variants.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${i === vi}">${esc(x.label)}</button>`).join("")}</div>` : ""}
+      <div class="card">${profile(v, true)}
+        <ul class="steps">${steps(v.segs).map(([a, b]) => `<li><b>${a}</b><span>${esc(b)}</span></li>`).join("")}</ul></div>
+      <button type="button" class="go" id="start">${running ? "Back to the timer" : "Start the timer"}</button>
+      <button type="button" class="plain" id="nolog">${s ? "" : "Log it without the timer"}</button>
+    </div><div>
+      ${s ? logHtml(w, s) : (() => { const l = lastSame(w, null); return l ? `<div class="card"><h3>Last time on the ${MACHINE[l.machine].toLowerCase()}</h3><p class="cmp">${md(l.date)}: <b>${esc(valText(l))}</b>${l.rpe ? `, RPE ${l.rpe}` : ""}. ${w.benchmark ? "That is the number to beat." : "Push a little more output before you add rounds."}</p></div>` : ""; })()}
+      ${hist.length ? `<div class="card"><h3>History</h3><ul class="hist">${hist.map(h => `<li><span>${md(h.date)}, ${MACHINE[h.machine].toLowerCase()}${h.variant ? `, ${esc(h.variant)}` : ""}${h.rpe ? `, RPE ${h.rpe}` : ""}${h.partial ? ", ended early" : ""}${h.notes ? `<br><small>${esc(h.notes)}</small>` : ""}</span><b>${esc(valText(h))}</b><button type="button" data-x="${h.id}" aria-label="Delete this session">×</button></li>`).join("")}</ul></div>` : ""}
+      <div class="links"><a class="btn" href="../reader.html?doc=chalk-engine&p=${w.page}">PDF p. ${w.page}</a></div>
+    </div></div>`;
+  $("#back").onclick = () => { VIEW.id = null; try { history.pushState(null, "", location.pathname); } catch (e) {} render(); scrollTo(0, 0); };
+  $("#start").onclick = () => running ? showRun() : startRun(w);
+  if (s) $("#nolog").remove(); else $("#nolog").onclick = () => { live(w, true); renderWorkout(w); const i = $("#val"); if (i) i.focus(); };
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { VIEW.variant[w.id] = +b.dataset.v; const x = live(w, false); if (x && !x.done) { x.variant = w.variants[+b.dataset.v].label; save(); } renderWorkout(w); });
+  document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { if (confirm("Delete this session?")) { STATE.sessions = STATE.sessions.filter(x => x.id !== b.dataset.x); save(); renderWorkout(w); } });
+  wireMachine(); if (s) wireLog(w, s);
+}
+function cmpHtml(w, s) {
+  const l = lastSame(w, s);
+  if (!l) return `First time logged on the ${MACHINE[s.machine].toLowerCase()}.`;
+  const base = `Last time (${md(l.date)}): <b>${esc(valText(l))}</b>${l.rpe ? `, RPE ${l.rpe}` : ""}.`;
+  if (s.val == null || l.unit !== s.unit) return base;
+  const u = UNITS[s.unit], d = Math.round((s.val - l.val) * 100) / 100, better = u.clock ? d < 0 : d > 0;
+  if (!d) return `${base} Even.`;
+  const amt = u.clock ? `${fmt(Math.abs(d))} ${d < 0 ? "faster" : "slower"}` : `${Math.abs(d).toLocaleString("en-US")} ${u.s} ${d > 0 ? "more" : "less"}`;
+  return `${base} <b class="${better ? "up" : ""}">${amt} today.</b>`;
+}
+function logHtml(w, s) {
+  const u = UNITS[s.unit];
+  return `<div class="card" id="log"><h3>Today on the ${MACHINE[s.machine].toLowerCase()}</h3>
+    ${s.secs ? `<p class="cmp">${s.partial ? "Ended early after" : "Timer finished,"} ${fmt(s.secs)}.</p>` : ""}
+    <div class="log-row"><label>Output<input id="val" inputmode="${u.clock ? "numeric" : "decimal"}" placeholder="${u.clock ? "1:58" : "0"}" value="${s.val == null ? "" : u.clock ? fmt(s.val) : s.val}"></label>
+      <label>Measured in<select id="unit">${BY_MACHINE[s.machine].map(k => `<option value="${k}"${k === s.unit ? " selected" : ""}>${UNITS[k].l}</option>`).join("")}</select></label></div>
+    <div class="log-row"><label>Effort, RPE 1 to 10<input id="rpe" type="number" inputmode="decimal" min="1" max="10" step="0.5" value="${s.rpe == null ? "" : s.rpe}"></label></div>
+    <p class="cmp" id="cmp">${cmpHtml(w, s)}</p>
+    <textarea class="notes" id="notes" placeholder="Notes: damper, level, how it felt">${esc(s.notes)}</textarea>
+    <button type="button" class="${s.done ? "plain" : "go"}" id="done">${s.done ? "Done today. Tap to reopen" : "Mark done"}</button>
+    <button type="button" class="plain" id="drop" style="color:var(--danger)">Delete today's session</button></div>`;
+}
+function parseClock(t) { const m = (/^\d{3,4}$/.test(t) ? t.slice(0, -2) + ":" + t.slice(-2) : t).match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : null; }
+function wireLog(w, s0) {
+  const cur = () => STATE.sessions.find(x => x.id === s0.id) || s0;
+  const cmp = () => { $("#cmp").innerHTML = cmpHtml(w, cur()); };
+  $("#val").onchange = e => { const s = cur(), t = e.target.value.trim().replace(/,/g, ""), n = UNITS[s.unit].clock ? parseClock(t) : parseFloat(t);
+    s.val = n == null || !isFinite(n) || n <= 0 ? null : n; e.target.value = s.val == null ? "" : UNITS[s.unit].clock ? fmt(s.val) : s.val; if (t && s.val == null) toast(UNITS[s.unit].clock ? "Type it as min:sec, like 1:58" : "Type a number"); save(); cmp(); };
+  $("#unit").onchange = e => { const s = cur(); if (!!UNITS[s.unit].clock !== !!UNITS[e.target.value].clock) s.val = null; s.unit = e.target.value; save(); renderWorkout(w); };
+  $("#rpe").onchange = e => { const n = parseFloat(e.target.value); cur().rpe = isFinite(n) ? Math.max(1, Math.min(10, n)) : null; save(); };
+  $("#notes").oninput = e => { cur().notes = e.target.value; save(); };
+  $("#done").onclick = () => { const s = cur(); s.done = !s.done; save(); renderWorkout(w); };
+  $("#drop").onclick = () => { if (confirm("Delete today's session?")) { STATE.sessions = STATE.sessions.filter(x => x.id !== s0.id); save(); renderWorkout(w); } };
+}
+function open(id) { VIEW.id = id; try { history.pushState(null, "", "#s=" + id); } catch (e) {} render(); scrollTo(0, 0); }
+const hashId = () => { const m = /^#s=(e\d+)$/.exec(location.hash); return m ? m[1] : null; };
+addEventListener("popstate", () => { VIEW.id = hashId(); render(); });
+addEventListener("hashchange", () => { if (hashId() !== VIEW.id) { VIEW.id = hashId(); render(); } });
+
+/* ---------------------------------------------------------------- guided timer
+   RUN = { id, vi, machine, lens: [secs|null], at: seconds into the plan, t0: ms the clock last started (null = paused),
+           began: ms, real: seconds actually trained, open: seconds the 2,000 m took }                                    */
+let iv = null, ctx = null, lastSeg = -1, lastTick = null, wake = null;
+function unlock() { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch (e) { ctx = null; } }
+function tone(freqs, len) {
+  if (!ctx) return;
+  try { freqs.forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * (len + 0.06); o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.35, t + 0.01); g.gain.linearRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len + 0.02); }); } catch (e) {}
+}
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+async function awake(on) {
+  try { if (on && navigator.wakeLock && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); if (!RUN || !RUN.t0) wake.release(); } else if (!on && wake) await wake.release(); } catch (e) { wake = null; }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && RUN && RUN.t0) { awake(true); unlock(); tick(true); } });
+const keepRun = () => { try { RUN ? localStorage.setItem(RUN_KEY, JSON.stringify(RUN)) : localStorage.removeItem(RUN_KEY); } catch (e) {} };
+const since = () => RUN.t0 ? (Date.now() - RUN.t0) / 1000 : 0;
+const segsOf = () => byId(RUN.id).variants[RUN.vi].segs;
+/* where the plan is now: { i, into, left } (left null inside an open distance), or null past the end */
+function where() {
+  let e = RUN.at + since();
+  for (let i = 0; i < RUN.lens.length; i++) { const n = RUN.lens[i]; if (n == null) return { i, into: e, left: null }; if (e < n) return { i, into: e, left: n - e }; e -= n; }
+  return null;
+}
+const startOf = i => RUN.lens.slice(0, i).reduce((a, n) => a + (n || 0), 0);
+function startRun(w) {
+  if (RUN && !confirm(`${byId(RUN.id).name} is still running. End it and start this one?`)) return;
+  unlock(); const vi = variantOf(w);
+  RUN = { id: w.id, vi, machine: STATE.machine, lens: w.variants[vi].segs.map(s => s[0]), at: 0, t0: Date.now(), began: Date.now(), real: 0, open: null };
+  lastSeg = -1; keepRun(); tone([660], 0.15); showRun();
+}
+function showRun() {
+  const w = byId(RUN.id), segs = segsOf(), el = $("#run"), t = segs.reduce((a, s) => a + (s[0] || 450), 0);
+  el.innerHTML = `<div class="run-top"><span>${esc(w.name)}, ${MACHINE[RUN.machine].toLowerCase()}</span><button type="button" id="r-end">End</button></div>
+    <div class="run-mid"><div class="run-phase" id="r-phase" aria-live="polite"></div><div class="run-time" id="r-time" role="timer" aria-live="off"></div><div class="run-sub" id="r-sub"></div><div class="run-next" id="r-next"></div></div>
+    <div class="run-prof" aria-hidden="true">${segs.map(s => `<i style="flex:${((s[0] || 450) / t * 1000).toFixed(1)} 1 0"></i>`).join("")}</div>
+    <div class="run-left"><span id="r-el"></span><span id="r-left"></span></div>
+    <div class="run-ctl"><button type="button" id="r-back">Back</button><button type="button" id="r-pause"></button><button type="button" id="r-skip">Skip</button></div>`;
+  el.hidden = false; document.body.style.overflow = "hidden";
+  $("#r-pause").onclick = () => { unlock(); const p = where(); if (p && p.left == null && RUN.t0) return finishOpen(p); hold(!!RUN.t0); };
+  $("#r-skip").onclick = () => { const p = where(); if (!p) return; if (p.left == null) return finishOpen(p); jump(startOf(p.i + 1)); };
+  $("#r-back").onclick = () => { const p = where(); if (p) jump(startOf(p.into > 3 || !p.i ? p.i : p.i - 1)); };
+  $("#r-end").onclick = () => { if (confirm("End the workout here? What you did so far is logged.")) finish(true); };
+  if (!iv) iv = setInterval(tick, 200);
+  awake(!!RUN.t0); lastSeg = -1; tick(true);
+}
+function settle() { const d = since(); RUN.at += d; RUN.real += d; if (RUN.t0) RUN.t0 = Date.now(); }
+function hold(pause) { settle(); RUN.t0 = pause ? null : Date.now(); keepRun(); awake(!pause); tick(true); }
+function jump(to) { settle(); RUN.at = to; keepRun(); lastSeg = -1; tick(); }
+function finishOpen(p) { settle(); RUN.open = Math.round(p.into); RUN.lens[p.i] = p.into; keepRun(); tick(); }
+function tick(quiet) {
+  if (!RUN) return;
+  const p = where(), segs = segsOf(), el = $("#run");
+  if (!p) return finish(false);
+  const seg = segs[p.i], hard = isWork(seg[1]) && !["1-2", "2"].includes(seg[1]);
+  const left = p.left == null ? null : Math.ceil(p.left - 0.001);
+  if (p.i !== lastSeg) {
+    if (quiet !== true && p.into < 2) { hard ? tone([988, 1319], 0.16) : tone([523], 0.4); buzz(hard ? [200, 80, 200] : [300]); }
+    lastSeg = p.i; lastTick = null;
+    const works = segs.map((s, i) => isWork(s[1]) ? i : -1).filter(i => i >= 0), k = works.indexOf(p.i) + 1, nx = segs[p.i + 1];
+    el.classList.toggle("hard", hard);
+    $("#r-phase").textContent = seg[1] === "wu" ? "Warm up" : seg[1] === "cd" ? "Cool down" : seg[1] === "e" ? "Easy" : seg[2] && seg[2].length < 16 ? seg[2] : hard ? "Go" : "Steady";
+    $("#r-sub").textContent = isWork(seg[1]) ? `Zone ${seg[1].replace("-", " to ")}${works.length > 1 ? `, effort ${k} of ${works.length}` : ""}` : seg[1] === "e" && seg[2] ? seg[2] : "";
+    if (seg[2] && seg[2].length >= 16) $("#r-sub").textContent = seg[2];
+    $("#r-next").textContent = nx ? `Next: ${nx[0] == null ? "2,000 m" : fmt(nx[0])} ${zoneText(nx).toLowerCase()}` : "Last one";
+    $("#r-skip").textContent = "Skip";
+    el.querySelectorAll(".run-prof i").forEach((b, i) => { b.className = i < p.i ? "past" : i === p.i ? "on" : ""; });
+  }
+  if (left != null && left <= 3 && left >= 1 && left !== lastTick && RUN.t0 && seg[0] >= 10) { lastTick = left; if (quiet !== true) tone([740], 0.09); }
+  $("#r-time").textContent = left == null ? fmt(Math.floor(p.into)) : fmt(left);
+  $("#r-pause").textContent = !RUN.t0 ? "Resume" : left == null ? "Finish" : "Pause";
+  const total = RUN.lens.reduce((a, n) => a + (n || 0), 0), at = RUN.at + since();
+  $("#r-el").textContent = `${fmt(at)} in`; $("#r-left").textContent = RUN.lens.includes(null) ? "" : `${fmt(total - at)} left`;
+}
+function finish(early) {
+  settle();
+  const r = RUN, w = byId(r.id);
+  RUN = null; keepRun(); clearInterval(iv); iv = null; awake(false);
+  $("#run").hidden = true; document.body.style.overflow = "";
+  if (early && r.real < 60) { toast("Ended in the first minute, nothing logged"); render(); return; }
+  if (!early) { tone([784, 988, 1319], 0.2); buzz([200, 100, 200, 100, 400]); }
+  // A workout that ran out while the phone was locked trained its plan's length, not the hours since.
+  const real = Math.round(early ? r.real : Math.min(r.real, r.lens.reduce((a, n) => a + n, 0)));
+  STATE.machine = r.machine;
+  const s = live(w, true);
+  Object.assign(s, { machine: r.machine, variant: w.variants[r.vi].label, start: r.began, stop: Date.now(), secs: real, partial: early || undefined, done: true });
+  if (!BY_MACHINE[s.machine].includes(s.unit)) { s.unit = BY_MACHINE[s.machine][0]; s.val = null; }
+  if (r.open) { s.val = r.open; s.unit = "time"; }
+  save(); open(w.id); const l = $("#log"); if (l) l.scrollIntoView({ block: "start" });
+}
+
+/* ---------------------------------------------------------------- sync, summary, catalog, backup */
+function entries() {
+  return STATE.sessions.filter(counted).map(s => { const w = byId(s.workout); return w && { date: s.date, where: TYPE[w.type], exercise: w.name, kind: "conditioning", rx: w.headline, variant: s.variant || null, machine: s.machine, output: s.val, outputUnit: s.unit, outputText: valText(s), rpe: s.rpe, secs: s.secs, partial: !!s.partial, benchmark: w.benchmark,
+    unit: "session", sets: [{ done: true }], notes: s.notes || "" }; }).filter(Boolean);
+}
+function nextUp() {
+  const due = retests()[0]; if (due) return byId(due.workout);
+  const last = {}; STATE.sessions.filter(counted).forEach(s => { if (!last[s.workout] || s.date > last[s.workout]) last[s.workout] = s.date; });
+  return DATA.workouts.find(w => !last[w.id]) || DATA.workouts.slice().sort((a, b) => last[a.id].localeCompare(last[b.id]))[0];
+}
+function summary() {
+  if (!DATA) return;
+  const dates = [...new Set(STATE.sessions.filter(counted).map(s => s.date))].sort(), n = nextUp();
+  HS.summary(SLUG, { kind: "open", week: null, weeks: null, next: { id: n.id, label: n.name, sub: `${TYPE[n.type]} · ${n.headline}`, date: null, minutes: mins(n.variants[variantOf(n)]), listed: null }, today: null,
+    thisWeek: { done: dates.filter(d => d >= weekStart()).length, planned: null }, days: null, sessions: dates, lastDate: dates[dates.length - 1] || null });
+}
+window.HS_CATALOG = () => DATA && { slug: SLUG, kind: "open", sessions: DATA.workouts.map(w => ({ id: w.id, week: null, day: null, label: w.name, minutes: mins(w.variants[0]), optional: false,
+  exercises: [{ name: w.name, scheme: w.headline, sets: 1, reps: null, restSec: null, minutes: mins(w.variants[0]), kind: "conditioning", tag: w.type }] })) };
+function doExport() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: SLUG, version: 1, exportedAt: new Date().toISOString(), state: STATE }, null, 2)], { type: "application/json" }));
+  a.download = `chalk-engine-backup-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded");
+}
+function doImport() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json";
+  i.onchange = async () => { try { const o = JSON.parse(await i.files[0].text()); if (o.app !== SLUG || !o.state || !Array.isArray(o.state.sessions)) return alert("That is not a backup of The Engine.");
+    if (!confirm("Replace current data with this backup?")) return; STATE = norm(o.state); save(); render(); toast("Import complete"); } catch (e) { alert("Could not read file: " + e.message); } };
+  i.click();
+}
+let tt = null;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2400); }
+
+(async function () {
+  try { const r = await fetch("data.json", { cache: "no-store" }); if (!r.ok) throw new Error(r.status); DATA = await r.json(); }
+  catch (e) { $("#main").innerHTML = `<div class="card">The workouts did not load. Open the app online once.</div>`; return; }
+  VIEW.id = hashId();
+  SetLog.sync.init({ slug: SLUG, storageKey: KEY, payload: () => ({ state: STATE, entries: entries() }), hasData: () => STATE.sessions.some(counted),
+    apply: m => { STATE = norm(m); const a = document.activeElement; if (!a || !/INPUT|TEXTAREA|SELECT/.test(a.tagName)) render(); summary(); } });
+  try { RUN = JSON.parse(localStorage.getItem(RUN_KEY) || "null"); if (RUN && !byId(RUN.id)) RUN = null; } catch (e) { RUN = null; }
+  if (RUN) VIEW.id = RUN.id;
+  render(); summary();
+  if (RUN) showRun();
+})();
+</script>
+</body>
+</html>

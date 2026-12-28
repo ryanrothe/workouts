@@ -33062,6 +33062,13 @@
        ]
       }
      ]
+    },
+    {
+     "date": "2026-12-27",
+     "dow": "Sun",
+     "week": 12,
+     "type": "rest",
+     "title": "Rest Day"
     }
    ],
    "schedule": {
@@ -33071,8 +33078,1068 @@
     "Fri": "Lower",
     "Sat": "Upper"
    },
-   "daysPresent": 93,
+   "daysPresent": 94,
    "weeks": 12
+  },
+  {
+   "id": "2026-12-28",
+   "label": "4-week block from Dec 28",
+   "startDate": "2026-12-28",
+   "days": [
+    {
+     "date": "2026-12-28",
+     "dow": "Mon",
+     "week": 1,
+     "type": "strength",
+     "title": "Pull",
+     "groups": [
+      {
+       "type": "warmup",
+       "name": "WARMUP",
+       "rounds": 2,
+       "note": "Complete 2 times through\nSuperset both movements together",
+       "exercises": [
+        {
+         "name": "Cable Crunches",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- 2 sets of 8-12 reps\n- Load it heavy\n- If dont have cable then sub for a incline reverse crunch on a bench",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "abs",
+         "alternates": [
+          "Weighted Hanging Knee Raise"
+         ],
+         "exerciseId": 557031,
+         "videoUrl": "https://stream.mux.com/p00WI8mX1xQNnZT9i02pb018KhrPhISkQnDVUfbkWWL7io.m3u8"
+        },
+        {
+         "name": "Hamstring Stretch to Deep Squat",
+         "sets": 2,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "- Flow from a deep hamstring stretch into a deep squat and repeat for 8 reps\n- Pair with the lateral walks\n- Repeat for 2 rounds",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8 reps",
+         "slot": "mobility",
+         "exerciseId": 1038246
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 240,
+       "exercises": [
+        {
+         "name": "Deficit Deadlift",
+         "sets": 4,
+         "reps": "4",
+         "perSide": false,
+         "instruction": "- Set up on a bumper plate to increase deficit off the ground\n- Progressively build up in weight over 3-5 \"feel out\" sets of 2-5 reps\n- Work up to a heavy top set of 4-6 reps at an rpe 8-9 (1-2 RIR)\n- Take 5-7% off your top set weight and aim to hit 3 more sets of 6-8 reps (1-2 RIR)\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 240,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 4-6, 6-8, 6-8, 6-8 reps",
+         "slot": "legs",
+         "exerciseId": 624216,
+         "videoUrl": "https://stream.mux.com/4g7hhQxlx7t97iCPbc02I1nLe00FpKNS3y1RLz8POB00fI.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Chest Supported Prone Dumbbell Row",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Set bench around a 30 degree incline\n- Be nice and controlled and STRETCH around the pad \n- 3 sets of 8-12 reps \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "back",
+         "exerciseId": 638046,
+         "videoUrl": "https://stream.mux.com/NYhasCOpLBepD02CRAKx4aYiB6Pf2E5Z2lJumiT71kXU.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Single Arm Pulldowns (Cable)",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Set up incline bench at a cable stack\n- Really focus on getting a big stretch at the top and SQUEEZING\n- 2 sets of 8-12 reps \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "back",
+         "alternates": [
+          "Pull-Up"
+         ],
+         "exerciseId": 1224713
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Straight Arm Lat Pull-Down",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Focus on keeping your arms straight and pulling the cable to your hip\n- 2 sets of 8-12\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "back",
+         "alternates": [
+          "Dumbbell Pullover"
+         ],
+         "exerciseId": 553902,
+         "videoUrl": "https://stream.mux.com/00sLF02RFMiFbD015fzM02eschlrb1T300y2q1cAqEO4Svt00.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Bicep Blaster Superset",
+       "rounds": 3,
+       "restSec": 120,
+       "note": "Superset both exercises together for a MEATY Bicep Pump",
+       "exercises": [
+        {
+         "name": "DB Incline Curl",
+         "sets": 3,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Set bench at a 60 degree incline\n- Aim for 10-15 reps going to failure\n- Immediately go straight into DB Spider curls\nIntensity: 9/10",
+         "intensity": "9/10",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10-15 reps",
+         "slot": "biceps",
+         "exerciseId": 1038293
+        },
+        {
+         "name": "Dumbbell Spider Curl",
+         "sets": 3,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Use a lighter weight then you did for incline curls\n- Set bench at a 30 degree incline \n- Aim for 10-15 reps going to failure\n- Rest 2 minutes after each superset\nIntensity: 9/10",
+         "intensity": "9/10",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10-15 reps",
+         "slot": "biceps",
+         "exerciseId": 638059,
+         "videoUrl": "https://stream.mux.com/seZH2rwKntelc0201dILAVqUW9gHt3tOua7MkmrATFAFM.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "dow": "Tue",
+     "week": 1,
+     "type": "strength",
+     "title": "Push",
+     "groups": [
+      {
+       "type": "warmup",
+       "name": "WARMUP",
+       "rounds": 2,
+       "note": "Complete 2 times through\nSuperset both exercises together",
+       "exercises": [
+        {
+         "name": "DB External Rotations",
+         "sets": 2,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "- Can set up on a bench or on the ground\n- Perform 2x12 each side",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 12 reps",
+         "slot": "shoulders",
+         "exerciseId": 1038271
+        },
+        {
+         "name": "Pull-Aparts",
+         "sets": 2,
+         "reps": "20",
+         "perSide": false,
+         "instruction": "- Warm up shoulders \n- 20 reps \n- Pair with external rotations",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 20 reps",
+         "slot": "shoulders",
+         "exerciseId": 523054,
+         "videoUrl": "https://stream.mux.com/XWhtqvw9RY8va3VhkJtDS2Fa01JwRzzyrm6nPYHmgVdo.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Barbell Incline Bench Press",
+         "sets": 4,
+         "reps": "4",
+         "perSide": false,
+         "instruction": "- Set up at a slight incline 20-30 degrees\n- Progressively build up in weight over 3-5 \"feel out\" sets of 2-5 reps\n- Work up to a heavy top set of 4-6 reps at an rpe 8-9 (1-2 RIR)\n- Take 5-7% off your top set weight and aim to hit 3 more sets of 6-8 reps (1-2 RIR)\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 4-6, 6-8, 6-8, 6-8 reps",
+         "slot": "chest",
+         "exerciseId": 523082,
+         "videoUrl": "https://stream.mux.com/TraB02jsRz008Jm2KXzCXuDPfTKOAfa02zdtv6X1POgs5I.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Dips",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Add weight if able\n- Focus on getting a deep range of motion \n- 3 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "chest",
+         "exerciseId": 553919,
+         "videoUrl": "https://stream.mux.com/QeHmck901CWYHkUVZMYjOK7hSt7foRGBTU5004UQPuJK8.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Seated Smith OHP",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Set up a seated shoulder press in a smith machine\n- If don't have a smith machine then swap for a seated DB press\n- 2 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Dumbbell Shoulder Press (Seated)"
+         ],
+         "exerciseId": 1282647
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Pec Dec",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Use any pec dec or fly machine you have access to\n- Focus on a big stretch and squeeze at the top\n- 2 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "chest",
+         "alternates": [
+          "Cable Fly"
+         ],
+         "exerciseId": 1078437
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Pump Superset",
+       "rounds": 3,
+       "restSec": 120,
+       "note": "- Complete 3x through\n- Superset pushdowns with Lateral Raises",
+       "exercises": [
+        {
+         "name": "Lying Tricep Pushdowns",
+         "sets": 3,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Set up a incline bench under a cable stack at a 45 deg\n- Use any Attachment you prefer\n- 3 sets of 10-15 reps SUPERSETTED with seated DB Laterals \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 0,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10-15 reps",
+         "slot": "triceps",
+         "alternates": [
+          "Dumbbell Skull Crushers"
+         ],
+         "exerciseId": 1195865
+        },
+        {
+         "name": "Seated Dumbbell Lateral Raises",
+         "sets": 3,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Superset with Pushdowns\n- Seated at the end of a bench \n- 3 sets of 10-15 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10-15 reps",
+         "slot": "shoulders",
+         "exerciseId": 553896,
+         "videoUrl": "https://stream.mux.com/ntRSCIV6AK2qpw6DNMFlv01sfPWD3PXxl68bgbQ7VJ8o.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-30",
+     "dow": "Wed",
+     "week": 1,
+     "type": "strength",
+     "title": "Legs",
+     "groups": [
+      {
+       "type": "warmup",
+       "name": "WARMUP",
+       "rounds": 2,
+       "note": "Repeat 2x through to get lower body warmed up for session",
+       "exercises": [
+        {
+         "name": "90-90 Hip Flips",
+         "sets": 2,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "- 8 flips each side\n- Keep hands on ground and really focus on opening up hips",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8 reps",
+         "slot": "mobility",
+         "exerciseId": 1095679
+        },
+        {
+         "name": "Banded Lateral Walks",
+         "sets": 2,
+         "reps": "20",
+         "perSide": false,
+         "instruction": "- 20 steps to each side\n- Pair with 90-90 hip flips",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 20 reps",
+         "slot": "legs",
+         "exerciseId": 1038249
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 30,
+       "exercises": [
+        {
+         "name": "Seated Box Jump",
+         "sets": 1,
+         "reps": "12-15",
+         "perSide": false,
+         "instruction": "- Start in a seated position \n- Set up boxes to land on to absorb the landing\n- Aim for 12-15 total reps\n- Max intent with each rep, rest about 20-30 seconds in between each rep to ensure max output",
+         "restSec": 30,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "1 sets | 12-15 reps",
+         "slot": "power",
+         "exerciseId": 1034483
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 240,
+       "exercises": [
+        {
+         "name": "Back Squat",
+         "sets": 4,
+         "reps": "4",
+         "perSide": false,
+         "instruction": "- Progressively build up in weight over 3-5 \"feel out\" sets of 2-5 reps\n- Work up to a heavy top set of 4-6 reps at an rpe 8-9 (1-2 RIR)\n- Take 5-7% off your top set weight and aim to hit 3 more sets of 6-8 reps (1-2 RIR)\nIntensity: 9/10",
+         "intensity": "9/10",
+         "restSec": 240,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "time": "840",
+         "summary": "4 sets | 4-6, 6-8, 6-8, 6-8 reps",
+         "slot": "legs",
+         "exerciseId": 523104,
+         "videoUrl": "https://stream.mux.com/Wd5ZY6eNKMpTlCvXNmvgLjLucD00fumPTlqja9AfkgmU.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Hip Thrust Machine",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any machine hip thrust you have access to\n- Focus on a deep range of motion and squeezing at the top\n- 3 sets of 8-12 reps\n\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Barbell Hip Thrust"
+         ],
+         "exerciseId": 553915,
+         "videoUrl": "https://stream.mux.com/hOjShYqUjDq702zZhAfM02tHu483zy75igXFgUDMWHq01A.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Leg Press",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any leg press you have access to\n- Focus on getting a deep range of motion\n- 2 sets of 8-12 reps\n- If you don't have a leg press swap for a DB Bulgarian Split Squat\n\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "DB Bulgarian Split Squat"
+         ],
+         "exerciseId": 1078432
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Seated Hamstring Curl",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any seated or lying ham curl you have access to\n- 2 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Nordic Ham Curl (Band Assisted)"
+         ],
+         "exerciseId": 554473,
+         "videoUrl": "https://stream.mux.com/I3x2A01NJL22Qw2UzomNzGUTgV02hufpQCDHbr01N02qynQ.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Leg Extension",
+         "sets": 2,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Finish off the leg day with 2 hard sets of 10-15 reps",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 10-15 reps",
+         "slot": "legs",
+         "alternates": [
+          "Walking DB Lunge"
+         ],
+         "exerciseId": 554482,
+         "videoUrl": "https://stream.mux.com/KWbrEOR3rGvAQqLr7baFuAU9vTc00svO302V7ld00W3YdE.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "dow": "Thu",
+     "week": 1,
+     "type": "rest",
+     "title": "Rest Day"
+    },
+    {
+     "date": "2027-01-01",
+     "dow": "Fri",
+     "week": 1,
+     "type": "strength",
+     "title": "Upper",
+     "groups": [
+      {
+       "type": "warmup",
+       "name": "WARMUP",
+       "rounds": 2,
+       "note": "Complete 2 times through. Superset both movements together",
+       "exercises": [
+        {
+         "name": "Cable Crunches",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- 2 sets of 8-12 reps\n- Load it heavy\n- If dont have cable then sub for a incline reverse crunch on a bench",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "abs",
+         "alternates": [
+          "Incline Reverse Crunch"
+         ],
+         "exerciseId": 557031,
+         "videoUrl": "https://stream.mux.com/p00WI8mX1xQNnZT9i02pb018KhrPhISkQnDVUfbkWWL7io.m3u8"
+        },
+        {
+         "name": "DB External Rotations",
+         "sets": 2,
+         "reps": "10",
+         "perSide": false,
+         "instruction": "- Set up elbow on top of knee\n- Control on the way down\n- 10 each side",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 10 reps",
+         "slot": "shoulders",
+         "exerciseId": 1038271
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Dumbbell Incline Bench Press",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Set bench at a 20-30 degree incline\n- 3 sets of 8-12 reps \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "chest",
+         "exerciseId": 523078,
+         "videoUrl": "https://stream.mux.com/AhrFStTXSBu6hkXzV6oukM5F5oM9joyvey96RXqfb018.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Pull-Up",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Add weight if able or use band assistance if needed\n- 3 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "back",
+         "exerciseId": 523089,
+         "videoUrl": "https://stream.mux.com/S01ilh7cAtId5WtpDVxk02eCwJ6SodTYe702yoHW8letlE.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Machine Bench Press (Neutral Grip)",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any flat press machine you have access to to\n- 2 hard sets of 8-12 reps\n- Swap with a BB Close grip Flat bench if don't have access to a machine\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "chest",
+         "alternates": [
+          "Close Grip Bench Press "
+         ],
+         "exerciseId": 553921,
+         "videoUrl": "https://stream.mux.com/H9yjwSkEvjvNeQiyXxeeeqoY4bx7Rc501q01fgYiVo00pA.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Chest Supported T-bar Row",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- 2 sets of 8-12 reps\n- Use any chest supported row machine you have access to \n- If don't have chest supported row swap for a BB Row\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "back",
+         "alternates": [
+          "Barbell Row (Pronated)"
+         ],
+         "exerciseId": 1038227
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Upper Pump Superset",
+       "rounds": 2,
+       "restSec": 120,
+       "note": "- Using 1 cable stack\n- Pair all 3 exercises together",
+       "exercises": [
+        {
+         "name": "Overhead Cable Tricep Extension",
+         "sets": 2,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Using a rope attachment\n- 2 sets of 10-15 reps\n- Superset with cable curls and reverse flys \nIntensity: 8/10",
+         "intensity": "8/10",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 10-15 reps",
+         "slot": "triceps",
+         "alternates": [
+          "Double Dumbbell Overhead Extension (Seated)"
+         ],
+         "exerciseId": 525612,
+         "videoUrl": "https://stream.mux.com/76i69j1rIfl6iOXgB8O5d5016kI9FTW02bNpu7Yr1D5kE.m3u8"
+        },
+        {
+         "name": "Rope Cable Bicep Curl",
+         "sets": 2,
+         "reps": "10-15",
+         "perSide": false,
+         "instruction": "- Using the same rope as the overhead extension \n- Neural (hammer grip) \n- 10-15 reps\n- Superset with reverse flys",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 10-15 reps",
+         "slot": "biceps",
+         "alternates": [
+          "Dumbbell Hammer Curls"
+         ],
+         "exerciseId": 525621,
+         "videoUrl": "https://stream.mux.com/kNeJO01w19Fmzo2FiuxZ7P9qmXuOL4s3T4BM2Rr00tsZc.m3u8"
+        },
+        {
+         "name": "Single Arm Cable Rear Delt Fly",
+         "sets": 2,
+         "reps": "10-15",
+         "perSide": true,
+         "instruction": "- Hold onto the cable or use a cuff\n- 10-15 reps per arm\n- After completing all three exercises rest for 2-3 minutes and complete 1 more superset\nPerform Each Side",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets (per side) | 10-15 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Seated DB Reverse Fly"
+         ],
+         "exerciseId": 878681,
+         "videoUrl": "https://stream.mux.com/h2jBKY1h2unozbrTHEbxU4SMNzUKFjFb00MEUIdl00Vyo.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "dow": "Sat",
+     "week": 1,
+     "type": "strength",
+     "title": "Legs",
+     "groups": [
+      {
+       "type": "warmup",
+       "name": "WARMUP",
+       "rounds": 2,
+       "note": "Repeat 2x through to get lower body warmed up for session",
+       "exercises": [
+        {
+         "name": "90-90 Hip Flips",
+         "sets": 2,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "- 8 flips each side\n- Keep hands on ground and really focus on opening up hips",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8 reps",
+         "slot": "mobility",
+         "exerciseId": 1095679
+        },
+        {
+         "name": "Banded Lateral Walks",
+         "sets": 2,
+         "reps": "20",
+         "perSide": false,
+         "instruction": "- 20 steps to each side\n- Pair with 90-90 hip flips",
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 20 reps",
+         "slot": "legs",
+         "exerciseId": 1038249
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Lying Hamstring Curl",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any lying hamstring curl you have access to\n- 3 sets of 8-12 reps to start off the leg day \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Nordic Hamstring Curl"
+         ],
+         "exerciseId": 557020,
+         "videoUrl": "https://stream.mux.com/9knxfQ6sROVA6l8CcNtgG0201tAuNZ502EJMz3pGTIo6oc.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 240,
+       "exercises": [
+        {
+         "name": "Hack Squats",
+         "sets": 3,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Take 2-3 feel out sets to work up to a weight that you can hit in the 8-12 rep range\n- Any hack squat machine you have access to \n- 3 hard sets of 8-12 reps\n- If don't have a hack squat then sub with a SSB Front Squat\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 240,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "SSB Front Squat"
+         ],
+         "exerciseId": 1078430
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Smith Machine Bulgarian Split Squats",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Set up a rear elevated split squat in a smith machine\n- Aim for 2 sets of 8-12 per leg\n- Rest in between each leg\n- Can sub with DB Bulgarian SS if you don't have a smith machine\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "legs",
+         "alternates": [
+          "DB Bulgarian Split Squat"
+         ],
+         "exerciseId": 1078388
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 180,
+       "exercises": [
+        {
+         "name": "Snatch Grip RDL",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Snatch grip to increase upper back engagement \n- 2 sets of 8-12 reps \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 180,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "power",
+         "exerciseId": 1224704
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Adductor Machine",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any adductor machine you have access to\n- 2 sets of 8-12 reps\nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 120,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "legs",
+         "exerciseId": 1119855
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Standing Calf Raises",
+         "sets": 2,
+         "reps": "8-12",
+         "perSide": false,
+         "instruction": "- Any calf raise you have access to \n- 2 sets of 8-12 reps \nIntensity: 8/10",
+         "intensity": "8/10",
+         "restSec": 120,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "2 sets | 8-12 reps",
+         "slot": "legs",
+         "exerciseId": 1081294
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "schedule": {
+    "Mon": "Pull",
+    "Tue": "Push",
+    "Wed": "Legs",
+    "Fri": "Upper",
+    "Sat": "Legs"
+   },
+   "daysPresent": 6,
+   "weeks": 1
   }
  ]
 }

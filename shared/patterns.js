@@ -62,6 +62,7 @@
     "pecdec": ["push"],   // Pec Dec (POWERJACKED)
     "adductormachine": ["legs"],   // Adductor Machine (POWERJACKED)
     "cableabduction": ["legs"],   // Cable Abduction (Women's Program; hip abduction; ratified by Ryan 2026-11-09)
+    "machineabduction": ["legs"],   // Machine Abduction (Women's Program 2026-12-28; hip abduction, same as Cable Abduction; not yet ratified by Ryan)
     "bandedlateralwalks": ["legs"],   // Banded Lateral Walks (Women's Program; glute medius; ratified by Ryan 2026-11-09)
     "weightedbackextentions": ["legs"],   // Weighted Back Extentions, sic (POWERJACKED; posterior chain)
     "machinereardelts": ["pull"],   // Machine Rear Delts (Full Body 3-day; rear delts are pull)

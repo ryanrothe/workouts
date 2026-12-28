@@ -602,7 +602,8 @@
          "distanceUnit": "miles",
          "summary": "3 sets (per side) | 15 reps",
          "slot": "legs",
-         "exerciseId": 1034482
+         "exerciseId": 1034482,
+         "videoUrl": "https://stream.mux.com/iy5XIiW3jy8OU016V2iba1pypiHro6EwqoJUIEDMPUOk.m3u8"
         }
        ]
       },
@@ -880,7 +881,7 @@
          "kind": "sets",
          "distanceUnit": "miles",
          "summary": "3 sets | 15 reps",
-         "slot": "chest",
+         "slot": "shoulders",
          "exerciseId": 1038289
         }
        ]
@@ -1520,7 +1521,8 @@
          "distanceUnit": "miles",
          "summary": "3 sets (per side) | 18 reps",
          "slot": "legs",
-         "exerciseId": 1034482
+         "exerciseId": 1034482,
+         "videoUrl": "https://stream.mux.com/iy5XIiW3jy8OU016V2iba1pypiHro6EwqoJUIEDMPUOk.m3u8"
         }
        ]
       },
@@ -1797,7 +1799,7 @@
          "kind": "sets",
          "distanceUnit": "miles",
          "summary": "3 sets | 16 reps",
-         "slot": "chest",
+         "slot": "shoulders",
          "exerciseId": 1038289
         }
        ]
@@ -2437,7 +2439,8 @@
          "distanceUnit": "miles",
          "summary": "3 sets (per side) | 20 reps",
          "slot": "legs",
-         "exerciseId": 1034482
+         "exerciseId": 1034482,
+         "videoUrl": "https://stream.mux.com/iy5XIiW3jy8OU016V2iba1pypiHro6EwqoJUIEDMPUOk.m3u8"
         }
        ]
       },
@@ -2714,7 +2717,7 @@
          "kind": "sets",
          "distanceUnit": "miles",
          "summary": "3 sets | 17 reps",
-         "slot": "chest",
+         "slot": "shoulders",
          "exerciseId": 1038289
         }
        ]
@@ -3354,7 +3357,8 @@
          "distanceUnit": "miles",
          "summary": "3 sets (per side) | 25 reps",
          "slot": "legs",
-         "exerciseId": 1034482
+         "exerciseId": 1034482,
+         "videoUrl": "https://stream.mux.com/iy5XIiW3jy8OU016V2iba1pypiHro6EwqoJUIEDMPUOk.m3u8"
         }
        ]
       },
@@ -3631,7 +3635,7 @@
          "kind": "sets",
          "distanceUnit": "miles",
          "summary": "3 sets | 15 reps",
-         "slot": "chest",
+         "slot": "shoulders",
          "exerciseId": 1038289
         }
        ]
@@ -7556,6 +7560,866 @@
    },
    "daysPresent": 28,
    "weeks": 4
+  },
+  {
+   "id": "2026-12-27",
+   "label": "Block 3 · Peak and Pump",
+   "startDate": "2026-12-27",
+   "days": [
+    {
+     "date": "2026-12-27",
+     "dow": "Sun",
+     "week": 1,
+     "type": "rest",
+     "title": "Rest Day",
+     "note": "🛌 REST DAY\n\nNo lifting today. Walk, get outside, or do easy mobility if you want. Come back ready for the next lift day.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Wed · Sat · Sun."
+    },
+    {
+     "date": "2026-12-28",
+     "dow": "Mon",
+     "week": 1,
+     "type": "strength",
+     "title": "Women's · Lower (Glute Peak)",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "1️⃣ GET MOVING (3 Minutes)\n\nChoose any of the following at an easy pace.\n\n• Incline Treadmill  \n• StairMaster  \n• Rower  \n• Bike  \n\n2️⃣ FULL-BODY WARM-UP (1 Round)\n\nGrab a pair of light dumbbells and move from one exercise to the next without resting.\n\n• 10 Goblet Squats  \n• 10 Dumbbell Romanian Deadlifts  \n• 5 Dumbbell Reverse Lunges (Each Leg)  \n• 10 Dumbbell Bent-Over Rows  \n• 10 Dumbbell Shoulder Presses  \n\nKeep the weight light. The goal is to get warm without getting tired.\n\n3️⃣ WARM-UP SETS\n\nBefore your first exercise of the day, complete 2 lighter sets using the weight you plan to lift as your guide.\n\n• Set 1 – 8 reps at 50% of your working weight  \n• Set 2 – 5 reps at 70% of your working weight  \n\nRest 60 seconds, then begin your workout!\n\n👉 Only log your working sets in the app. Warm-up sets don't count toward your prescribed sets."
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Barbell Hip Thrust",
+         "sets": 3,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "Bell across your hips, shoulder blades on the bench. Drive through your heels and squeeze at the top.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8 reps",
+         "slot": "legs",
+         "alternates": [
+          "Hip Thrust Machine"
+         ],
+         "exerciseId": 557039,
+         "videoUrl": "https://stream.mux.com/YT4krFtjjAOZslukMkCopi76kZpvnboF1iySssXCrX4.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "RDL",
+         "sets": 3,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "Soft knees, push your hips back, bar sliding down your thighs. Stop when you feel the hamstring stretch, not when the bar hits the floor.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 8 reps",
+         "slot": "legs",
+         "alternates": [
+          "Dumbbell RDL"
+         ],
+         "exerciseId": 523019,
+         "videoUrl": "https://stream.mux.com/7dyuALVwHDZa2iFjBBYz2pA02veaIG2SXFxc8NDqGric.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "DB Bulgarian Split Squat",
+         "sets": 3,
+         "reps": "10",
+         "perSide": true,
+         "instruction": "Back foot on the bench, most of your weight on the front leg. Lean your torso slightly forward and lower straight down. Drive up through the front heel.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 10 reps",
+         "slot": "legs",
+         "alternates": [
+          "Dumbbell Split Squats"
+         ],
+         "exerciseId": 523030,
+         "videoUrl": "https://stream.mux.com/XUgmtHAgeamTRleRQ01Txm3WbaVZqij9zB35AQdQcfoQ.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Glute Cable Kickback",
+         "sets": 3,
+         "reps": "12",
+         "perSide": true,
+         "instruction": "Strap at your ankle, hinge slightly forward. Drive the leg back and up, pause and squeeze for 2 seconds at the top. Don't swing or arch your lower back.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 12 reps",
+         "slot": "triceps",
+         "alternates": [
+          "Single Leg Glute Bridges"
+         ],
+         "exerciseId": 1212434,
+         "videoUrl": "https://stream.mux.com/am9HiAs1JCMZqG016e2KXhKj1rjzBaYu0201MyCzwY01ZLU.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Machine Abduction",
+         "sets": 3,
+         "reps": "30",
+         "perSide": false,
+         "instruction": "Three sets of 30 repetitions here is tough! Make sure you really get as close to failure as you can on those last few reps. \nIntensity: 9",
+         "intensity": "9",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 30 reps",
+         "slot": "legs",
+         "alternates": [
+          "Cable Abduction "
+         ],
+         "exerciseId": 591487,
+         "videoUrl": "https://stream.mux.com/HHNYUBb1a2IMr02ZPTl2VuGrHqmW3uZmcxLEvBff01fiY.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "45 Degree Back Extensions",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Place the pad at your hips and round your upper back slightly so your glutes do the work. Hinge down, then squeeze your glutes to come up. Stop when your body forms a straight line. You can use body weight, a barbell, or dumbbells for added weight.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Glute Back Extentions"
+         ],
+         "exerciseId": 1119842
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 45,
+       "exercises": [
+        {
+         "name": "Barbell Deficit Standing Calf Raises",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Stand on a plate or step so your heels can drop below your toes. Pause 2 seconds in the deep stretch at the bottom, then rise all the way up. No bouncing.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 45,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Single Leg Deficit DB Calf Raises"
+         ],
+         "exerciseId": 557029,
+         "videoUrl": "https://stream.mux.com/VfwLPt35SClgey2D9ZQuduDuyPhau01kAzp00yw502hZsE.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Cable Crunches",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Kneel under the rope, hips still. Curl your ribs down toward your thighs, then let the rope rise slowly.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "abs",
+         "alternates": [
+          "Decline Sit-Up"
+         ],
+         "exerciseId": 557031,
+         "videoUrl": "https://stream.mux.com/p00WI8mX1xQNnZT9i02pb018KhrPhISkQnDVUfbkWWL7io.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "dow": "Tue",
+     "week": 1,
+     "type": "strength",
+     "title": "Women's · Upper (Sculpt & Pump)",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "1️⃣ GET MOVING (3 Minutes)\n\nChoose any of the following at an easy pace.\n\n• Incline Treadmill  \n• StairMaster  \n• Rower  \n• Bike  \n\n2️⃣ FULL-BODY WARM-UP (1 Round)\n\nGrab a pair of light dumbbells and move from one exercise to the next without resting.\n\n• 10 Goblet Squats  \n• 10 Dumbbell Romanian Deadlifts  \n• 5 Dumbbell Reverse Lunges (Each Leg)  \n• 10 Dumbbell Bent-Over Rows  \n• 10 Dumbbell Shoulder Presses  \n\nKeep the weight light. The goal is to get warm without getting tired.\n\n3️⃣ WARM-UP SETS\n\nBefore your first exercise of the day, complete 2 lighter sets using the weight you plan to lift as your guide.\n\n• Set 1 – 8 reps at 50% of your working weight  \n• Set 2 – 5 reps at 70% of your working weight  \n\nRest 60 seconds, then begin your workout!\n\n👉 Only log your working sets in the app. Warm-up sets don't count toward your prescribed sets."
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Dumbbell Shoulder Press (Seated)",
+         "sets": 4,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "Back supported, bells starting at ear height. Press up and slightly in so they almost touch overhead. Don't lean back.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 8 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Barbell Shoulder Press (Seated)"
+         ],
+         "exerciseId": 523076,
+         "videoUrl": "https://stream.mux.com/VTvP3TtKnvJsHL8aZLUBAj7vup2GGZ35brzLg5fGFKw.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Dumbbell Incline Bench Press",
+         "sets": 4,
+         "reps": "10",
+         "perSide": false,
+         "instruction": "Bench at about 30 degrees. Lower to the upper chest until you feel a stretch, then press until the bells almost touch.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 10 reps",
+         "slot": "chest",
+         "alternates": [
+          "Barbell Incline Bench Press"
+         ],
+         "exerciseId": 523078,
+         "videoUrl": "https://stream.mux.com/AhrFStTXSBu6hkXzV6oukM5F5oM9joyvey96RXqfb018.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Seated Dumbbell Lateral Raises",
+         "sets": 4,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Sit tall on the bench with a slight bend in your elbows, raise the bells out to shoulder height without shrugging, and lower under control.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 15 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Cable Lateral Raise"
+         ],
+         "exerciseId": 553896,
+         "videoUrl": "https://stream.mux.com/ntRSCIV6AK2qpw6DNMFlv01sfPWD3PXxl68bgbQ7VJ8o.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Superset these 2 movements:",
+       "rounds": 3,
+       "restSec": 60,
+       "note": "Complete both movements back to back and rest 60 seconds between sets.",
+       "exercises": [
+        {
+         "name": "Chest Supported Dumbbell Reverse Flies",
+         "sets": 3,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Flip chest-down on the same incline bench, raise the bells out to the sides with a soft elbow bend, pinkies leading. No swing.\nIntensity: 8",
+         "intensity": "8",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 15 reps",
+         "slot": "shoulders",
+         "alternates": [
+          "Seated DB Reverse Fly"
+         ],
+         "exerciseId": 638058,
+         "videoUrl": "https://stream.mux.com/nzSV8hn3yCdLAWwRZRfL1kaMXq9XZ00Xl4014hVqsxk6U.m3u8"
+        },
+        {
+         "name": "Single Dumbbell Overhead Extension",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "One bell in both hands, elbows pointed at the ceiling and pinned there. Lower behind your head for a deep stretch, then extend.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "triceps",
+         "alternates": [
+          "Double Dumbbell Overhead Extension (Seated)"
+         ],
+         "exerciseId": 553904,
+         "videoUrl": "https://stream.mux.com/QHWYsuT6szCWZUuqhY8RH023PnRXZV84jldDVgY3hGAo.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "GHD Reverse Crunch",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Low back pressed into the floor. Curl your hips off the floor toward your ribs, then lower slowly without swinging your legs.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "abs",
+         "alternates": [
+          "Decline Reverse Sit-Up"
+         ],
+         "exerciseId": 1078393
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-30",
+     "dow": "Wed",
+     "week": 1,
+     "type": "rest",
+     "title": "Rest Day",
+     "note": "🛌 REST DAY\n\nNo lifting today. Walk, get outside, or do easy mobility if you want. Come back ready for the next lift day.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Wed · Sat · Sun."
+    },
+    {
+     "date": "2026-12-31",
+     "dow": "Thu",
+     "week": 1,
+     "type": "strength",
+     "title": "Women's · Lower (Quads & Glutes)",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "1️⃣ GET MOVING (3 Minutes)\n\nChoose any of the following at an easy pace.\n\n• Incline Treadmill  \n• StairMaster  \n• Rower  \n• Bike  \n\n2️⃣ FULL-BODY WARM-UP (1 Round)\n\nGrab a pair of light dumbbells and move from one exercise to the next without resting.\n\n• 10 Goblet Squats  \n• 10 Dumbbell Romanian Deadlifts  \n• 5 Dumbbell Reverse Lunges (Each Leg)  \n• 10 Dumbbell Bent-Over Rows  \n• 10 Dumbbell Shoulder Presses  \n\nKeep the weight light. The goal is to get warm without getting tired.\n\n3️⃣ WARM-UP SETS\n\nBefore your first exercise of the day, complete 2 lighter sets using the weight you plan to lift as your guide.\n\n• Set 1 – 8 reps at 50% of your working weight  \n• Set 2 – 5 reps at 70% of your working weight  \n\nRest 60 seconds, then begin your workout!\n\n👉 Only log your working sets in the app. Warm-up sets don't count toward your prescribed sets."
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Back Squat",
+         "sets": 3,
+         "reps": "6",
+         "perSide": false,
+         "instruction": "Bar on your upper back, brace hard. Sit between your knees to at least parallel, then drive the floor away through your midfoot.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 6 reps",
+         "slot": "legs",
+         "alternates": [
+          "Hack Squat"
+         ],
+         "exerciseId": 523104,
+         "videoUrl": "https://stream.mux.com/Wd5ZY6eNKMpTlCvXNmvgLjLucD00fumPTlqja9AfkgmU.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Leg Press",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Feet a little higher and wider on the platform. Take 3 seconds to lower, go as deep as you can without your lower back rounding, and press without locking your knees hard.\nTempo: 3-0-1-0\nIntensity: 8",
+         "intensity": "8",
+         "tempo": "3-0-1-0",
+         "restSec": 90,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "legs",
+         "alternates": [
+          "Backwards Hack Squat"
+         ],
+         "exerciseId": 1078432
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Single Leg Glute Bridges",
+         "sets": 3,
+         "reps": "max",
+         "perSide": false,
+         "instruction": "Complete three sets to failure on each leg, starting with your weaker leg. Add weight if possible and hold it on your hips.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | max reps",
+         "slot": "legs",
+         "alternates": [
+          "Frog Pump"
+         ],
+         "exerciseId": 1078427
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Barbell Step-Ups",
+         "sets": 3,
+         "reps": "10",
+         "perSide": true,
+         "instruction": "Whole foot on the bench or box. Drive through the front heel to stand tall, and lower slowly without pushing off the back foot.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 10 reps",
+         "slot": "legs",
+         "alternates": [
+          "Walking DB Lunge",
+          "Dumbbell Step-Ups"
+         ],
+         "exerciseId": 638251,
+         "videoUrl": "https://stream.mux.com/4x7aSiAGmVPPOZ00rA02QF4wJuoGdb5PlN8H1fu8qVZjE.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Superset these 2 movements:",
+       "rounds": 3,
+       "restSec": 60,
+       "note": "Complete both movements back to back, and then rest 60 seconds between sets.",
+       "exercises": [
+        {
+         "name": "Banded Lateral Walks",
+         "sets": 3,
+         "reps": "15",
+         "perSide": true,
+         "instruction": "Band above your knees, half-squat position, small steps. Keep tension on the band and don't stand up tall between steps.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 0,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets (per side) | 15 reps",
+         "slot": "legs",
+         "alternates": [
+          "Plate Abduction"
+         ],
+         "exerciseId": 1034482,
+         "videoUrl": "https://stream.mux.com/iy5XIiW3jy8OU016V2iba1pypiHro6EwqoJUIEDMPUOk.m3u8"
+        },
+        {
+         "name": "Single-leg Dumbbell RDL",
+         "sets": 3,
+         "reps": "10",
+         "perSide": true,
+         "instruction": "Soft knee on the standing leg, hips back, bell hovering down the shin. Hips stay square to the floor, back leg reaches straight behind you. Go slow.\nIntensity: 8\nPerform Each Side",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "time": "55",
+         "summary": "3 sets (per side) | 10 reps",
+         "slot": "legs",
+         "alternates": [
+          "Split Stance Dumbbell Romanian Deadlift"
+         ],
+         "exerciseId": 1107369,
+         "videoUrl": "https://stream.mux.com/HYTt00exs5iVsAc9csdF28Uwy1hmJHiouLoveiZKUfVg.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 45,
+       "exercises": [
+        {
+         "name": "Seated Calf Raise",
+         "sets": 3,
+         "reps": "15",
+         "perSide": false,
+         "instruction": "Pad on your knees. Deep stretch at the bottom, then rise all the way up and pause at the top.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 45,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 15 reps",
+         "slot": "legs",
+         "alternates": [
+          "Seated Dumbbell Calf Raises"
+         ],
+         "exerciseId": 554483,
+         "videoUrl": "https://stream.mux.com/ETsUTx44sz1NMRB5pDWZcT6nSBH3XW0000UK87QZWCJgo.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Weighted Hanging Knee Raise",
+         "sets": 3,
+         "reps": "10",
+         "perSide": false,
+         "instruction": "Hang tall, no swinging. Curl your knees up toward your chest and tilt your pelvis up, then lower under control.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10 reps",
+         "slot": "abs",
+         "alternates": [
+          "Hanging Leg Raises"
+         ],
+         "exerciseId": 523085,
+         "videoUrl": "https://stream.mux.com/vjY6KmHQon5bNtdUh3Vj2PDqYHmEYePwrmLljWDLSOg.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-01-01",
+     "dow": "Fri",
+     "week": 1,
+     "type": "strength",
+     "title": "Women's · Upper (Back, Shoulders & Arms)",
+     "groups": [
+      {
+       "type": "note",
+       "name": "Warm-Up",
+       "text": "1️⃣ GET MOVING (3 Minutes)\n\nChoose any of the following at an easy pace.\n\n• Incline Treadmill  \n• StairMaster  \n• Rower  \n• Bike  \n\n2️⃣ FULL-BODY WARM-UP (1 Round)\n\nGrab a pair of light dumbbells and move from one exercise to the next without resting.\n\n• 10 Goblet Squats  \n• 10 Dumbbell Romanian Deadlifts  \n• 5 Dumbbell Reverse Lunges (Each Leg)  \n• 10 Dumbbell Bent-Over Rows  \n• 10 Dumbbell Shoulder Presses  \n\nKeep the weight light. The goal is to get warm without getting tired.\n\n3️⃣ WARM-UP SETS\n\nBefore your first exercise of the day, complete 2 lighter sets using the weight you plan to lift as your guide.\n\n• Set 1 – 8 reps at 50% of your working weight  \n• Set 2 – 5 reps at 70% of your working weight  \n\nRest 60 seconds, then begin your workout!\n\n👉 Only log your working sets in the app. Warm-up sets don't count toward your prescribed sets."
+      },
+      {
+       "type": "straight",
+       "restSec": 120,
+       "exercises": [
+        {
+         "name": "Barbell Row (Pronated)",
+         "sets": 4,
+         "reps": "8",
+         "perSide": false,
+         "instruction": "Torso about 45 degrees, flat back. Pull the bar to your belly button, squeeze your shoulder blades together, and lower under control.\nIntensity: 7.5",
+         "intensity": "7.5",
+         "restSec": 120,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 8 reps",
+         "slot": "back",
+         "alternates": [
+          "Chest Supported Prone Dumbbell Row"
+         ],
+         "exerciseId": 523073,
+         "videoUrl": "https://stream.mux.com/CSfFW3bKNuWnQKEfmrgiTxg2TkZUAfZ59z22oM029LSc.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 90,
+       "exercises": [
+        {
+         "name": "Neutral-Grip Lat Pulldown",
+         "sets": 4,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Palms facing each other. Pull your elbows down into your sides and bring the handle to your upper chest. Slow release all the way up.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 90,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 12 reps",
+         "slot": "back",
+         "alternates": [
+          "Pull-Up"
+         ],
+         "exerciseId": 525613,
+         "videoUrl": "https://stream.mux.com/mBvKr5uiNBnn4UrHHv5zIBlRSzlnyGX00mKzQah00l00hE.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Barbell Upright Row",
+         "sets": 4,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Intensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "4 sets | 12 reps",
+         "slot": "shoulders",
+         "exerciseId": 523100,
+         "videoUrl": "https://stream.mux.com/iaFFOzLstcNkf7lenZxdpKd95V7gkSAlh008syvMWy02Q.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "superset",
+       "name": "Superset these 2 movements:",
+       "rounds": 1,
+       "restSec": 60,
+       "note": "Complete both movements back to back and rest 60 seconds between sets.",
+       "exercises": [
+        {
+         "name": "Dumbbell Hammer Curl",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Palms facing each other the whole way. Elbows pinned, no swinging, slow on the way down.\nIntensity: 8",
+         "intensity": "8",
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "biceps",
+         "alternates": [
+          "Rope Cable Bicep Curl"
+         ],
+         "exerciseId": 523068,
+         "videoUrl": "https://stream.mux.com/POdah01q3AHfdgJqPqmxBfqbiCl2UtrKSYTetvmP02bRc.m3u8"
+        },
+        {
+         "name": "Double Dumbbell Overhead Extension (Seated)",
+         "sets": 3,
+         "reps": "12",
+         "perSide": false,
+         "instruction": "Intensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps",
+          "weight"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 12 reps",
+         "slot": "triceps",
+         "alternates": [
+          "Single Dumbbell Overhead Extension"
+         ],
+         "exerciseId": 553877,
+         "videoUrl": "https://stream.mux.com/ktTCBn5U5GXMeCCcNt005PtF2Sjqlh8JJ7SUCDkoh4Fk.m3u8"
+        }
+       ]
+      },
+      {
+       "type": "straight",
+       "restSec": 60,
+       "exercises": [
+        {
+         "name": "Barbell Ab Rollout",
+         "sets": 3,
+         "reps": "10",
+         "perSide": false,
+         "instruction": "Kneel, brace your abs, and roll out only as far as you can without your lower back sagging. Pull back with your abs.\nIntensity: 8",
+         "intensity": "8",
+         "restSec": 60,
+         "fields": [
+          "reps"
+         ],
+         "kind": "sets",
+         "distanceUnit": "miles",
+         "summary": "3 sets | 10 reps",
+         "slot": "abs",
+         "alternates": [
+          "Decline Sit-Up"
+         ],
+         "exerciseId": 633947,
+         "videoUrl": "https://stream.mux.com/a5jixANsW8brXiL6L4Vtzr5C233f7B5nDR02ry7dIQFM.m3u8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "dow": "Sat",
+     "week": 1,
+     "type": "rest",
+     "title": "Rest Day",
+     "note": "🛌 REST DAY\n\nNo lifting today. Walk, get outside, or do easy mobility if you want. Come back ready for the next lift day.\n\n📅 Lift Mon · Tue · Thu · Fri. Rest Wed · Sat · Sun."
+    }
+   ],
+   "schedule": {
+    "Mon": "Women's · Lower (Glute Peak)",
+    "Tue": "Women's · Upper (Sculpt & Pump)",
+    "Thu": "Women's · Lower (Quads & Glutes)",
+    "Fri": "Women's · Upper (Back, Shoulders & Arms)"
+   },
+   "daysPresent": 7,
+   "weeks": 1
   }
  ]
 }

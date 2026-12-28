@@ -202,6 +202,7 @@
       <div class="dots">${cells}</div>
       <div class="legend"><span><i style="background:var(--olive);border-radius:5px"></i>Protein hit</span><span><i style="border:2px solid var(--F);box-sizing:border-box;border-radius:5px"></i>Logged, protein short</span><span><i style="border:1.5px dashed #9C9586;box-sizing:border-box;border-radius:5px"></i>Not logged</span></div>
       ${pN ? `<div style="font-size:13px">Protein averaged <b>${Math.round(pSum / pN)} g</b> <span class="hint">of ${Math.round(pT / pN)} on logged days, hit on ${hit}</span></div>` : ""}
+      <a href="nutrition/?week=1" class="olive" style="font-size:14px;font-weight:700;min-height:44px;display:flex;align-items:center">See the full week</a>
     </section>`;
   }
 

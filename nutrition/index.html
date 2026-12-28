@@ -172,6 +172,29 @@
   #cf-list { gap: 0; }
   .addfoot { position: sticky; bottom: calc(-26px - env(safe-area-inset-bottom)); margin: 0 -16px calc(-26px - env(safe-area-inset-bottom)); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .addfoot small { display: block; font-size: 12px; color: var(--muted); }
+  /* Week in review (2026-12-28) */
+  .big span small { font-size: 12.5px; }
+  .wbars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .wd { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .wd:disabled { cursor: default; }
+  .wd .col { position: relative; display: block; border-bottom: 1px solid var(--line); }
+  .wd .col i { position: absolute; left: 18%; right: 18%; bottom: 0; border-radius: 4px 4px 0 0; background: var(--olive); }
+  .wd .col i.ov { background: var(--F); }
+  .wd .col i.part { background: repeating-linear-gradient(135deg, var(--olive) 0px, var(--olive) 2px, #D5E0BF 2px, #D5E0BF 6px); }
+  .wd .col u { position: absolute; left: 4%; right: 4%; height: 2px; margin-bottom: -1px; background: var(--ink); box-shadow: 0 0 0 1px var(--card); }
+  .wd .col em { position: absolute; left: -4px; right: -4px; margin-bottom: 4px; text-align: center; font-style: normal; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wd > b { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
+  .wd > b.olive { color: var(--olive); }
+  .dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .dots > div { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .dots span { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .dot { width: 30px; height: 30px; border-radius: 15px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .wt { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .wt th { font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; padding: 4px 0; }
+  .wt td { text-align: right; border-top: 1px solid var(--line); height: 44px; }
+  .wt th:first-child, .wt td:first-child { text-align: left; }
+  .wt td button { min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 14px; font-weight: 700; color: var(--olive); cursor: pointer; }
+  .wt tr.on td { font-weight: 700; }
   .srow { display: flex; gap: 8px; }
   .srow .field { flex: 1; min-width: 0; }
   .srow .icon-btn { width: 46px; height: 46px; color: var(--olive); }
@@ -307,11 +330,18 @@
     if (S.ui.tab === "today") S.ui.tab = "day";          // tab names before the 2026-09-25 redesign
     if (S.ui.tab === "about") S.ui.tab = "targets";
   }
+  /* Today's target is kept with today's log, so changing Targets later doesn't rewrite past weeks. */
+  function keepTarget() {
+    const d = S.days[today()]; if (!d || !(d.log || []).length) return;
+    const t = F.targets(S, today()); if (t) d.tgt = { k: t.kcal, p: t.p, f: t.f, c: t.c };
+  }
   function save() {
+    keepTarget();
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     SetLog.sync.schedule();
     if (window.HS && HS.repaint) HS.repaint();
   }
+  const CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>`;
   const curDate = () => S.ui.date || today();
 
   /* ------------------------------------------------------------------ macros + targets (shared/fuel.js) */
@@ -865,7 +895,7 @@
   function guessCat() { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack"; }
 
   /* ------------------------------------------------------------------ header + tabs */
-  const TABS = [["day", "Day"], ["meals", "Meals"], ["plan", "Week plan"], ["targets", "Targets"]];
+  const TABS = [["day", "Day"], ["week", "Week"], ["meals", "Meals"], ["plan", "Plan"], ["targets", "Targets"]];
   function renderHead() {
     const tab = S.ui.tab, goal = { cut: "cut", maintain: "maintain", build: "build" }[S.profile.goal] || "";
     let eyebrow = `Fuel${S.profile.mode === "manual" ? " · set by hand" : goal ? " · " + goal : ""}`, title = "", right = "";
@@ -873,15 +903,20 @@
       const d = curDate();
       title = d === today() ? "Today" : fmtDate(d);
       right = `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><div class="date-nav"><button class="icon-btn" data-nav="-1" aria-label="Previous day">${I.l}</button><button class="icon-btn" data-nav="1" aria-label="Next day">${I.r}</button></div>${d !== today() ? `<button class="back-today btn-ghost" style="border:0;background:none;cursor:pointer" data-nav="0">Back to today</button>` : ""}</div>`;
+    } else if (tab === "week") {
+      const mon = S.ui.review || mondayOf(today()), last = mon >= mondayOf(today());
+      eyebrow = "Fuel · week in review"; title = last ? "This week" : shortDate(mon);
+      right = `<div class="date-nav"><button class="icon-btn" data-rv="-1" aria-label="Previous week">${I.l}</button><button class="icon-btn" data-rv="1" aria-label="Next week" ${last ? `disabled style="opacity:0.35"` : ""}>${I.r}</button></div>`;
     } else if (tab === "plan") {
       const mon = S.ui.week || mondayOf(today());
-      eyebrow = "Fuel · week of"; title = shortDate(mon);
+      eyebrow = "Fuel · plan for the week of"; title = shortDate(mon);
       right = `<div class="date-nav"><button class="icon-btn" data-wk="-1" aria-label="Previous week">${I.l}</button><button class="icon-btn" data-wk="1" aria-label="Next week">${I.r}</button></div>`;
     } else if (tab === "meals") title = "Meals";
     else title = "Targets";
     $("#head").innerHTML = `<div style="min-width:0"><div class="eyebrow olive">${eyebrow}</div><h1>${esc(title)}</h1></div>${right}`;
     $("#head").querySelectorAll("[data-nav]").forEach((b) => (b.onclick = () => { const n = +b.dataset.nav; const d = curDate(); S.ui.date = n === 0 ? null : addDays(d, n); if (S.ui.date === today()) S.ui.date = null; save(); renderDay(); }));
     $("#head").querySelectorAll("[data-wk]").forEach((b) => (b.onclick = () => { const mon = S.ui.week || mondayOf(today()); S.ui.week = addDays(mon, 7 * +b.dataset.wk); save(); renderPlan(); }));
+    $("#head").querySelectorAll("[data-rv]").forEach((b) => (b.onclick = () => { const n = addDays(S.ui.review || mondayOf(today()), 7 * +b.dataset.rv); S.ui.review = n >= mondayOf(today()) ? null : n; save(); renderWeek(); }));
     $("#tabs").innerHTML = TABS.map(([k, l]) => `<button class="${k === tab ? "on" : ""}" aria-current="${k === tab ? "page" : "false"}" data-tab="${k}">${l}</button>`).join("");
     $("#tabs").querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   }
@@ -1027,6 +1062,65 @@
   }
 
   /* ------------------------------------------------------------------ WEEK PLAN */
+  /* ------------------------------------------------------------------ WEEK (2026-12-28)
+     Monday to Sunday against target. Averages use full days only: finished, with at least 1,200 kcal logged. */
+  const sgn = (n, u) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${u || fmt(Math.abs(n))}`;
+  function weekRead(w, pw, tr) {
+    const p = S.profile, a = w.avg, name = (d) => DAYS[(F.parseD(d.date).getDay() + 6) % 7];
+    if (!w.full.length) return w.mon > mondayOf(today()) ? "This week hasn't started." : "No full days yet. A day counts once it's over and has at least 1,200 kcal logged.";
+    if (w.full.length < 3) return `Only ${w.full.length} full day${w.full.length === 1 ? "" : "s"} so far. Three or more make the averages worth reading.`;
+    if (!w.gapDays) return "Set a target or weigh in, and this compares your days with it.";
+    const off = w.gap / w.gapDays, share = off / a.t.k, hi = w.full.filter((d) => d.over).sort((x, y) => y.gap - x.gap);
+    const short = w.full.filter((d) => d.t && !d.pHit), out = [];
+    if (share > 0.05) out.push(`Averaging ${fmt(off)} kcal over target.${hi.length ? ` ${name(hi[0])} was the biggest day, ${fmt(hi[0].gap)} over.` : ""}`);
+    else if (share < -0.05) out.push(`Averaging ${fmt(-off)} kcal under target.${p.goal === "cut" ? " That's a deeper cut than you set." : ""}`);
+    else out.push("Calories are on target.");
+    if (short.length) out.push(`Protein was short on ${short.map(name).join(", ")}, by ${r0(short.reduce((s, d) => s + d.t.p - d.p, 0) / short.length)} g on average.`);
+    else out.push("Protein hit every full day.");
+    if (w.mon === mondayOf(today()) && tr && tr.span >= 20 && tr.n >= 14 && p.goal === "cut") {
+      const wk = tr.perWeek / tr.avg * 100;
+      if (wk < -1.2) out.push(`Weight is falling ${Math.abs(wk).toFixed(1)}% a week, faster than the 1% I'd cap a cut at.`);
+      else if (wk > -0.2 && Math.abs(share) <= 0.05) out.push("Weight is holding on these calories, so check Measured maintenance on Targets.");
+    }
+    return out.join(" ");
+  }
+  function renderWeek() {
+    renderHead();
+    const mon = S.ui.review || mondayOf(today()), w = F.week(S, mon), pw = F.week(S, addDays(mon, -7)), a = w.avg, now = mon === mondayOf(today());
+    const tr = F.trend(S, today()), top = Math.max(1, ...w.days.map((d) => Math.max(d.k, d.t ? d.t.k : 0))) * 1.04, H = 132;
+    const said = (d) => `${fmtDate(d.date)}: ${d.logged ? `${fmt(d.k)} kcal${d.t ? ` of ${fmt(d.t.k)}` : ""}, ${r0(d.p)} g protein` : "nothing logged"}`;
+    const lab = (d) => { const b = d.k / top * H, l = d.t ? d.t.k / top * H : 0; return l > b - 2 && l - b < 20 ? l : b; };   // keep the number clear of the target line
+    const bars = w.days.map((d, i) => `<button class="wd" data-goto="${d.date}" ${d.future ? "disabled" : ""} aria-label="${esc(said(d))}"><span class="col" style="height:${H + 18}px">${d.k ? `<em style="bottom:${lab(d).toFixed(0)}px">${fmt(d.k)}</em>${d.full && d.over ? `<i style="height:${(d.t.k / top * H).toFixed(0)}px;border-radius:0"></i><i class="ov" style="bottom:${(d.t.k / top * H).toFixed(0)}px;height:${((d.k - d.t.k) / top * H).toFixed(0)}px"></i>` : `<i class="${d.full ? "" : "part"}" style="height:${Math.max(3, d.k / top * H).toFixed(0)}px"></i>`}` : ""}${d.t && !d.future ? `<u style="bottom:${(d.t.k / top * H).toFixed(0)}px"></u>` : ""}</span><b class="${d.date === today() ? "olive" : ""}">${DAYS[i]}</b></button>`).join("");
+    const dots = w.days.map((d, i) => `<div><span>${DAYS[i]}</span><div class="dot" style="${!d.full || !d.t ? "border:1.5px dashed #BDB6A8" : d.pHit ? "background:var(--olive);color:#FFFFFF" : "border:2.5px solid var(--F)"}">${d.full && d.t ? (d.pHit ? CHECK : "") : ""}</div></div>`).join("");
+    const mac = (l, k, c) => `<div class="mcol"><div class="k"><i style="background:${c}"></i>${l}</div><div class="v"><b>${r0(a[k])}</b><small>${a.t ? ` / ${r0(a.t[k])} g` : " g"}</small></div></div>`;
+    const wDiff = w.w != null && pw.w != null ? w.w - pw.w : null, thin = w.wn < 3 || pw.wn < 3;
+    const hist = Array.from({ length: 6 }, (_, i) => F.week(S, addDays(mondayOf(today()), -7 * i))).filter((x) => x.full.length || x.w != null);
+    $("#pane").innerHTML = `
+      <section class="card sum" aria-label="Calories by day">
+        ${a ? `<div class="big"><b>${fmt(a.k)}</b><span>kcal a day${a.t ? ` against ${fmt(a.t.k)}` : ""}<br><small>${w.full.length} full day${w.full.length === 1 ? "" : "s"}${w.gapDays ? ` · ${Math.abs(w.gap) < 50 ? "even with target" : `${fmt(Math.abs(w.gap))} kcal ${w.gap > 0 ? "over" : "under"} in total`}` : ""}</small></span></div>` : `<div class="eyebrow">Calories by day</div>`}
+        <div class="wbars">${bars}</div>
+        <div class="legend"><span><i style="background:var(--olive)"></i>Full day</span>${w.full.some((d) => d.over) ? `<span><i style="background:var(--F)"></i>Over target by 5% or more</span>` : ""}${w.days.some((d) => d.k && !d.full) ? `<span><i class="hatch"></i>${now ? "Today or partly logged" : "Partly logged"}</span>` : ""}<span><i style="height:3px;width:14px;border-radius:0;background:var(--ink)"></i>Target</span></div>
+        <div class="note">${esc(weekRead(w, pw, tr))}</div>
+      </section>
+      <section class="card pad" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row-head" style="padding:0;min-height:0"><span class="eyebrow olive">Protein</span><span style="font-size:13px"><b>${w.full.length ? `${w.full.filter((d) => d.pHit).length} of ${w.full.length}` : "0"}</b> <span class="hint">full days${w.full.length ? " hit" : " yet"}</span></span></div>
+        <div class="dots">${dots}</div>
+        <div class="legend"><span><i style="background:var(--olive);border-radius:5px"></i>Within 10% of target</span><span><i style="border:2px solid var(--F);box-sizing:border-box;border-radius:5px"></i>Short</span><span><i style="border:1.5px dashed #9C9586;box-sizing:border-box;border-radius:5px"></i>No full day</span></div>
+        ${a ? `<div style="height:1px;background:var(--line)"></div><div class="hint">Daily average, full days</div><div class="mcols">${mac("Protein", "p", "var(--P)")}${mac("Fat", "f", "var(--F)")}${mac("Carbs", "c", "var(--C)")}</div>` : ""}
+      </section>
+      <section class="card pad" style="display:flex;flex-direction:column;gap:8px">
+        <div class="eyebrow">Weight</div>
+        ${w.w != null ? `<div class="big"><b style="font-size:34px">${w.w.toFixed(1)}</b><span>lb average, ${w.wn} weigh-in${w.wn === 1 ? "" : "s"}</span></div>` : `<div style="font-size:14px">No weigh-ins this week.</div>`}
+        ${wDiff != null ? `<div style="font-size:14px"><b>${Math.abs(wDiff) < 0.05 ? "No change" : `${wDiff < 0 ? "Down" : "Up"} ${Math.abs(wDiff).toFixed(1)} lb`}</b> from the week before${thin ? "" : ` (${Math.abs(wDiff / pw.w * 100).toFixed(1)}%)`}</div>` : ""}
+        ${w.w != null && thin ? `<div class="hint">Three or more weigh-ins in both weeks make the change worth trusting.</div>` : ""}
+        ${now && tr && tr.span >= 13 && tr.n >= 7 ? `<div class="hint">Last 4 weeks: ${sgn(tr.perWeek, Math.abs(tr.perWeek).toFixed(1))} lb a week.</div>` : ""}
+      </section>
+      ${hist.length ? `<section class="card pad"><div class="eyebrow" style="padding-bottom:6px">Last 6 weeks</div><table class="wt"><thead><tr><th>Week of</th><th>Days</th><th>Kcal</th><th>Protein</th><th>Weight</th></tr></thead><tbody>${hist.map((x) => `<tr class="${x.mon === mon ? "on" : ""}"><td><button data-wkgo="${x.mon}">${shortDate(x.mon)}</button></td><td>${x.full.length}</td><td>${x.avg ? fmt(x.avg.k) : "–"}</td><td>${x.avg ? r0(x.avg.p) + " g" : "–"}</td><td>${x.w != null ? x.w.toFixed(1) : "–"}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
+    const pane = $("#pane");
+    pane.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { S.ui.date = b.dataset.goto === today() ? null : b.dataset.goto; showTab("day"); }));
+    pane.querySelectorAll("[data-wkgo]").forEach((b) => (b.onclick = () => { S.ui.review = b.dataset.wkgo === mondayOf(today()) ? null : b.dataset.wkgo; save(); renderWeek(); window.scrollTo(0, 0); }));
+  }
+
   function renderPlan() {
     renderHead();
     const mon = S.ui.week || mondayOf(today());
@@ -1201,7 +1295,7 @@
   }
 
   /* ------------------------------------------------------------------ tabs + boot */
-  const RENDER = { day: renderDay, meals: renderMeals, plan: renderPlan, targets: renderTargets };
+  const RENDER = { day: renderDay, week: renderWeek, meals: renderMeals, plan: renderPlan, targets: renderTargets };
   function showTab(id) {
     if (!RENDER[id]) id = "day";
     S.ui.tab = id; save();
@@ -1222,6 +1316,7 @@
 
   // Deep links from Today: ?log=<mealId> opens that meal's amounts, ?add=1 opens the search, ?weigh=1 focuses the weigh-in.
   const qs = new URLSearchParams(location.search);
+  if (qs.has("week")) { S.ui.tab = "week"; S.ui.review = null; }
   if (qs.has("log") || qs.has("add") || qs.has("weigh")) { S.ui.tab = "day"; S.ui.date = null; }
   renderAll();
   if (qs.has("log") && S.meals[qs.get("log")]) { const m = S.meals[qs.get("log")]; openPlate(mealCtx(m, today(), SLOT_LABEL[m.cat] ? m.cat : "dinner")); }

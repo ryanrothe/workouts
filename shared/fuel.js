@@ -44,9 +44,10 @@
      Fat is set in grams, for one day or for every day; carbs are whatever calories are left. */
   const proteinG = (p, w) => (p.goalLb ? r0(p.goalLb) : r0(w * p.proteinPerLb));
   function targets(S, date) {
-    const t = baseTargets(S, date); if (!t) return null;
-    const p = S.profile, d = S.days && S.days[date];
-    const g = d && d.fatG != null ? d.fatG : p.mode !== "manual" && p.fatG != null ? p.fatG : null;
+    const d = S.days && S.days[date], kept = date < today() && d && d.tgt;
+    const t = kept ? { mode: "kept", kcal: d.tgt.k, p: d.tgt.p, f: d.tgt.f, c: d.tgt.c } : baseTargets(S, date); if (!t) return null;
+    const p = S.profile;
+    const g = d && d.fatG != null ? d.fatG : !kept && p.mode !== "manual" && p.fatG != null ? p.fatG : null;
     if (g != null) t.f = Math.max(0, Math.min(r0(g), Math.floor((t.kcal - t.p * 4) / 9)));
     t.c = Math.max(0, r0((t.kcal - t.p * 4 - t.f * 9) / 4));
     return t;
@@ -83,6 +84,18 @@
     return { mode: "auto", measured: !!(p.maint && p.maint.k), w, wn: wo.n, stale: wo.stale, bmr, tdee, deficit, kcal, p: P, f: F, c: Math.max(0, r0((kcal - P * 4 - F * 9) / 4)) };
   }
 
+  /* One Monday-to-Sunday week. A full day is over and has at least 1,200 kcal logged (the same cut as
+     measured()); averages, protein days and the calorie gap use full days only. */
+  function week(S, mon) {
+    const now = today(), days = Array.from({ length: 7 }, (_, i) => {
+      const date = addDays(mon, i), e = dayTotals(S, date), t = targets(S, date), logged = dayLog(S, date).length > 0;
+      const gap = t ? e.k - t.kcal : null;
+      return { date, k: e.k, p: e.p, f: e.f, c: e.c, t: t ? { k: t.kcal, p: t.p, f: t.f, c: t.c } : null, logged, future: date > now, full: date < now && e.k >= 1200, gap, over: !!t && gap > t.kcal * 0.05, pHit: !!t && e.p >= t.p * 0.9 };
+    });
+    const full = days.filter((d) => d.full), cmp = full.filter((d) => d.t), mean = (l, g) => l.reduce((a, d) => a + g(d), 0) / l.length, mac = (l, g) => ({ k: mean(l, (d) => g(d).k), p: mean(l, (d) => g(d).p), f: mean(l, (d) => g(d).f), c: mean(l, (d) => g(d).c) });
+    const ws = days.map((d) => (S.weights || {})[d.date]).filter((v) => v != null);
+    return { mon, days, full, avg: full.length ? Object.assign(mac(full, (d) => d), { t: cmp.length ? mac(cmp, (d) => d.t) : null }) : null, gap: cmp.reduce((a, d) => a + d.gap, 0), gapDays: cmp.length, w: ws.length ? ws.reduce((a, b) => a + b, 0) / ws.length : null, wn: ws.length };
+  }
   /* Weight trend: least-squares slope through the last 28 days of weigh-ins. */
   function trend(S, date) {
     const from = addDays(date, -27), W = S.weights || {};
@@ -150,5 +163,5 @@
     return { date, target: t, eaten, left, weighIn: S.weights ? S.weights[date] : null, avg: weightOn(S, date), open, next, logged: dayLog(S, date).length };
   }
 
-  window.Fuel = { KEY, read, today, dstr, parseD, addDays, mondayOf, r0, num, foodMacros, sumMacros, mealMacros, weightOn, targets, flex, trend, measured, slotOf, pct, dayLog, dayTotals, planFor, plannedOpen, status };
+  window.Fuel = { KEY, read, today, dstr, parseD, addDays, mondayOf, r0, num, foodMacros, sumMacros, mealMacros, weightOn, targets, flex, trend, measured, week, slotOf, pct, dayLog, dayTotals, planFor, plannedOpen, status };
 })();

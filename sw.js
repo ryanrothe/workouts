@@ -11,7 +11,7 @@
    Network-first for HTML, scripts, styles and program data (so a deploy never pairs a
    new page with an old shared/setlog.js); cache-first for images and the manifest. */
 
-const CACHE = 'exercise-library-v59';
+const CACHE = 'exercise-library-v60';
 const PRECACHE = [
   './',
   './index.html',
@@ -25,6 +25,7 @@ const PRECACHE = [
   './shared/setlog.js',
   './shared/cockpit.js',
   './shared/shell.js',
+  './shared/foods.js',
   './shared/fuel.js',
   './shared/library.js',
   './shared/programs.js',

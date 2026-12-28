@@ -189,20 +189,19 @@
     if (!HS.fuelOn) return "";
     const S = Fuel.read(); if (!S) return "";
     const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
-    let on = 0, pSum = 0, pN = 0, pT = 0;
+    let on = 0, hit = 0, pSum = 0, pN = 0, pT = 0;
     const cells = days.map((d) => {
-      const log = S.days && S.days[d] ? S.days[d].log : [];
-      const off = log.some((e) => e.kind === "quick");
-      if (log.length && !off) on++;
-      if (log.length) { const t = Fuel.dayTotals(S, d); pSum += t.p; pN++; const tg = Fuel.targets(S, d); if (tg) pT += tg.p; }
-      const dot = !log.length ? `<div class="dot" style="border:1.5px dashed #BDB6A8"></div>` : off ? `<div class="dot" style="border:2.5px solid var(--F)"></div>` : `<div class="dot" style="background:var(--olive)">${check}</div>`;
+      const log = S.days && S.days[d] ? S.days[d].log || [] : [];
+      let ok = false;
+      if (log.length) { on++; const t = Fuel.dayTotals(S, d); pSum += t.p; pN++; const tg = Fuel.targets(S, d); if (tg) { pT += tg.p; ok = t.p >= tg.p * 0.9; } if (ok) hit++; }
+      const dot = !log.length ? `<div class="dot" style="border:1.5px dashed #BDB6A8"></div>` : !ok ? `<div class="dot" style="border:2.5px solid var(--F)"></div>` : `<div class="dot" style="background:var(--olive)">${check}</div>`;
       return `<div><span>${"SMTWTFS"[parseD(d).getDay()]}</span>${dot}</div>`;
     }).join("");
     return `<section class="card pad" style="display:flex;flex-direction:column;gap:12px">
-      <div class="row-head" style="padding:0;min-height:0"><span class="eyebrow olive">Fuel · last 7 days</span><span style="font-size:13px"><b>${on} of 7</b> <span class="hint">days on plan</span></span></div>
+      <div class="row-head" style="padding:0;min-height:0"><span class="eyebrow olive">Fuel · last 7 days</span><span style="font-size:13px"><b>${on} of 7</b> <span class="hint">days logged</span></span></div>
       <div class="dots">${cells}</div>
-      <div class="legend"><span><i style="background:var(--olive);border-radius:5px"></i>On plan</span><span><i style="border:2px solid var(--F);box-sizing:border-box;border-radius:5px"></i>Off-plan food logged</span><span><i style="border:1.5px dashed #9C9586;box-sizing:border-box;border-radius:5px"></i>Not logged</span></div>
-      ${pN ? `<div style="font-size:13px">Protein averaged <b>${Math.round(pSum / pN)} g</b> <span class="hint">of ${Math.round(pT / pN)} on logged days</span></div>` : ""}
+      <div class="legend"><span><i style="background:var(--olive);border-radius:5px"></i>Protein hit</span><span><i style="border:2px solid var(--F);box-sizing:border-box;border-radius:5px"></i>Logged, protein short</span><span><i style="border:1.5px dashed #9C9586;box-sizing:border-box;border-radius:5px"></i>Not logged</span></div>
+      ${pN ? `<div style="font-size:13px">Protein averaged <b>${Math.round(pSum / pN)} g</b> <span class="hint">of ${Math.round(pT / pN)} on logged days, hit on ${hit}</span></div>` : ""}
     </section>`;
   }
 

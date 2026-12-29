@@ -259,9 +259,35 @@
     calves: ["Calf Raise (Single-Leg)", "Calf Raise (Both Legs)"],
     engine: ["Mountain Climber", "Burpee", "High Knees"]
   };
+  /* Ready-made full body workouts (Today). Moves, sets and reps are the Bodyweight program's; the
+     mixes are ours, because its own sessions are split days. Only "sweat" has jumping. */
+  const ROAD_PRESETS = [
+    { id: "basics", name: "Full Body Basics", note: "The classics. No jumping.", needs: "door, towel",
+      moves: ["Push-Up", "Bodyweight Squat", "Standing Doorway Row (Towel)", "Single-Leg Glute Bridge", "Hollow Body Hold", "Mountain Climber"] },
+    { id: "legs", name: "Single-Leg Strength", note: "One leg at a time, plus shoulders. No jumping.", needs: "chair",
+      moves: ["Bulgarian Split Squat", "Pike Push-Up", "Single-Leg Romanian Deadlift (BW)", "Reverse Snow Angel", "Calf Raise (Single-Leg)", "Side Plank (Each Side)"] },
+    { id: "upper", name: "Upper Body Focus", note: "Extra push and pull, legs once. No jumping.", needs: "chair, sturdy table",
+      moves: ["Decline Push-Up", "Inverted Row (Under Table)", "Reverse Lunge", "Diamond Push-Up", "Reverse Snow Angel", "Superman Hold", "Plank Shoulder Tap"] },
+    { id: "sweat", name: "Sweat", note: "Gets you breathing. Has burpees and high knees.", needs: "door frame",
+      moves: ["Burpee", "Side Lunge", "Wide-Hand Push-Up", "Mountain Climber", "Doorway Lat Pull", "Glute Bridge", "High Knees"] },
+    { id: "quick", name: "Quick 20", note: "Short on time. No jumping, floor space only.", needs: "",
+      moves: ["Push-Up", "Reverse Lunge", "Reverse Snow Angel", "Plank Hold (Forearms)"] }
+  ];
   const roadReady = () => !!(CATALOG && CATALOG.programs[ROAD_SLUG] && (window.PROGRAMS || []).some((p) => p.slug === ROAD_SLUG));
   const roadOn = () => roadReady() && lsGet("hs_road") === "1";
   const setRoad = (on) => { try { localStorage.setItem("hs_road", on ? "1" : "0"); } catch (e) {} };
+  function roadMove(name) {
+    const k = P.key(name), prog = (window.PROGRAMS || []).find((p) => p.slug === ROAD_SLUG);
+    for (const s of CATALOG.programs[ROAD_SLUG].sessions) {
+      const x = s.x.find((y) => P.key(y.n) === k);
+      if (x) return { slug: ROAD_SLUG, prog, session: s, row: x, key: k, minutes: Math.max(3, Math.round(x.min || (x.sets || 1) * 1.7)), fills: [] };
+    }
+    return null;
+  }
+  function roadPresets() {
+    if (!roadReady()) return [];
+    return ROAD_PRESETS.map((w) => { const blocks = w.moves.map(roadMove).filter(Boolean); return Object.assign({}, w, { blocks, minutes: blocks.reduce((a, b) => a + b.minutes, 0) }); });
+  }
   /* A bodyweight workout: gaps first, then the patterns already in range, one move each before any
      pattern gets a second. byPattern lists every move for a pattern, for the Gaps cards. */
   function road(opts) {
@@ -270,18 +296,10 @@
     const guard = tomorrowFamilyPatterns(date, lib);
     const byPattern = {};
     if (roadReady()) {
-      const prog = (window.PROGRAMS || []).find((p) => p.slug === ROAD_SLUG);
       Object.keys(ROAD).forEach((pk) => {
         if (guard.has(pk)) return;
         const t = tg[pk], g = gl.find((x) => x.key === pk) || { key: pk, label: t.label, unit: t.unit, have: Math.round(cov.byPattern[pk].total), lo: t.lo, hi: t.hi, short: 0 };
-        byPattern[pk] = ROAD[pk].map((name) => {
-          const k = P.key(name);
-          for (const s of CATALOG.programs[ROAD_SLUG].sessions) {
-            const x = s.x.find((y) => P.key(y.n) === k);
-            if (x) return { slug: ROAD_SLUG, prog, session: s, row: x, key: k, minutes: Math.max(3, Math.round(x.min || (x.sets || 1) * 1.7)), forGap: g, fills: [{ key: pk, label: g.label, unit: g.unit, g }] };
-          }
-          return null;
-        }).filter(Boolean);
+        byPattern[pk] = ROAD[pk].map(roadMove).filter(Boolean).map((b) => Object.assign(b, { forGap: g, fills: [{ key: pk, label: g.label, unit: g.unit, g }] }));
       });
     }
     const order = gl.map((g) => g.key).concat(Object.keys(ROAD)).filter((k, i, a) => byPattern[k] && a.indexOf(k) === i);
@@ -308,5 +326,5 @@
     return best;
   }
 
-  window.Gaps = { ROAD, ROAD_SLUG, road, roadReady, roadOn, setRoad, bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
+  window.Gaps = { roadPresets, ROAD, ROAD_SLUG, road, roadReady, roadOn, setRoad, bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
 })();

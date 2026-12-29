@@ -82,6 +82,12 @@
   .opt .me { font-size: 12px; color: var(--muted); }
   .opt .why { font-size: 12.5px; line-height: 1.4; margin-top: 4px; }
   .opt .go { width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; color: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+  .road { padding: 0 14px; }
+  .road summary, .road > a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; box-sizing: border-box; color: inherit; text-decoration: none; cursor: pointer; list-style: none; }
+  .road summary::-webkit-details-marker { display: none; }
+  .road > a { border-top: 1px solid var(--line); }
+  .road .t { flex: 1; min-width: 0; } .road .t b { display: block; font-size: 15px; font-weight: 600; } .road .t small { display: block; font-size: 12px; color: var(--muted); }
+  .road .cv { display: flex; transform: rotate(90deg); } .road[open] .cv { transform: rotate(-90deg); }
 </style>
 </head>
 <body data-shell="today">
@@ -225,7 +231,7 @@
       <div id="mine-slot" style="display:flex;flex-direction:column;gap:12px">${mine.length ? mine.map(mineCard).join("") : `<a class="rowlink" href="library.html"><span class="t"><b>No program of your own yet</b><small>Pick one in the Library.</small></span>${I.chev}</a>`}</div>
       <a class="rowlink" href="library.html#pool"><span class="t"><b>Pick any session from the pool</b><small>Every other program, one session at a time.</small></span>${I.chev}</a>
       ${hotel && Lib.role(L, "hotel") !== "finished" ? `<a class="rowlink" href="hotel/"><span style="color:${hotel.color};display:flex">${I.suitcase}</span><span class="t"><b>On the road?</b><small>Swap today for a Hotel workout. Your programs stay put.</small></span>${I.chev}</a>` : ""}
-      ${Lib.bySlug("bodyweight") ? `<a class="rowlink" href="stack.html?road=1"><span style="color:${Lib.bySlug("bodyweight").color};display:flex">${I.suitcase}</span><span class="t"><b>No equipment?</b><small>Build a bodyweight workout that fills your gaps.</small></span>${I.chev}</a>` : ""}`;
+      <div id="road-slot"></div>`;
   }
   /* ------------------------------------------------------------ B: decide on the day (Phase 2) */
   const pref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
@@ -277,9 +283,23 @@
     slot.querySelectorAll("[data-who]").forEach((b) => (b.onclick = () => { setPref("hs_who", b.dataset.who); renderMenu(); }));
   }
 
-  render(); renderMenu();
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { render(); renderMenu(); } });
-  window.addEventListener("pageshow", (e) => { if (e.persisted) { render(); renderMenu(); } });
+  /* ------------------------------------------------------------ no equipment: ready-made bodyweight workouts */
+  let roadOpen = false;
+  async function renderRoad() {
+    await Gaps.loadCatalog("");
+    const slot = document.getElementById("road-slot"), list = Gaps.roadPresets(), p = Lib.bySlug(Gaps.ROAD_SLUG);
+    if (!slot || !list.length) return;
+    let done = []; try { done = (JSON.parse(localStorage.getItem("stack_v1") || "{}").sessions || []).filter((s) => s.done && s.preset); } catch (e) {}
+    const lastDone = (id) => done.filter((s) => s.preset === id).map((s) => s.date).sort().pop();
+    slot.innerHTML = `<details class="card road" ${roadOpen ? "open" : ""}><summary><span style="color:${p.color};display:flex">${I.suitcase}</span><span class="t"><b>No equipment?</b><small>${list.length} full body bodyweight workouts</small></span><span class="cv">${I.chev}</span></summary>
+      ${list.map((w) => { const d = lastDone(w.id); return `<a href="stack.html?preset=${w.id}"><span class="t"><b>${esc(w.name)}</b><small>${w.blocks.length} moves · about ${w.minutes} min${d ? ` · last done ${prettyDate(d)}` : ""}</small><small>${esc(w.note)}</small></span>${I.chev}</a>`; }).join("")}
+      <a href="stack.html?road=1"><span class="t"><b>Build your own</b><small>Picks moves for this week's gaps.</small></span>${I.chev}</a></details>`;
+    slot.firstElementChild.ontoggle = (e) => { roadOpen = e.target.open; };
+  }
+
+  render(); renderMenu(); renderRoad();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { render(); renderMenu(); renderRoad(); } });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { render(); renderMenu(); renderRoad(); } });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });

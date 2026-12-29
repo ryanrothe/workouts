@@ -216,6 +216,8 @@
   .cbo summary { min-height: 40px; display: flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--olive); cursor: pointer; }
   .cbo .cr { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; } .cbo .lab { margin: 10px 0 5px; }
   #tabs button { padding-left: 9px; padding-right: 9px; }
+  .bo { font-size: 14px; line-height: 1.5; } .bo em { font-style: normal; font-size: 12px; color: var(--muted); } .bo .note { margin-top: 6px; }
+  .bw { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); } .bw span { display: flex; align-items: center; gap: 6px; } .bw .field { width: 104px; }
   .ctime { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
   .cam { position: relative; height: 260px; border-radius: 16px; overflow: hidden; background: #16171B; }
   .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1091,7 +1093,22 @@
   }
   const FR = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
   const frac = (n) => { const w = Math.floor(n), f = FR[Math.round((n - w) * 100) / 100] || ""; return (w || !f ? w : "") + f; };
-  let comboSlot = null, comboOpen = false;
+  /* Cook day: portions wanted -> cooked weight and raw weight to buy. The portion is a normal day's (target less
+     shakes, split evenly), not what is left today, so logging lunch never changes a batch. Typing the real cooked
+     weight splits it evenly, because the loss in the pan varies. */
+  const batchSet = () => S.ui.batch || (S.ui.batch = { n: {}, w: {} });
+  function batchRows() {
+    const t = targets(curDate()); if (!t) return [];
+    const sh = foodMacros("shake", comboSet().shakes), b = { t, k: (t.kcal - sh.k) / 2, p: (t.p - sh.p) / 2 }, seen = {};
+    return COMBOS.flatMap((g) => g[1]).filter((c) => !seen[c[1]] && (seen[c[1]] = 1)).map((c) => { const z = sizeCombo(c, b); return z && { id: z.items[0].food, g: z.items[0].g }; }).filter(Boolean);
+  }
+  function batchOut(r) {
+    const o = batchSet(), n = o.n[r.id] || 0, w = num(o.w[r.id]); if (!n) return "";
+    const cooked = n * r.g, raw = Math.ceil(cooked / (S.foods[r.id].rawFactor || 0.75) / 50) * 50, lb = Math.ceil(raw / 453.6 * 4 - 0.05) / 4;
+    return `<div>Buy about <b>${frac(lb)} lb raw</b> <em>${fmt(raw)} g</em>. Makes about ${fmt(cooked)} g cooked.</div>${w ? `<div class="note">Put <b>${r0(w / n)} g</b> in each of ${n} container${n === 1 ? "" : "s"}${Math.abs(w / n - r.g) > r.g * 0.1 ? `. Your plate calls for ${r.g} g, so that's ${w / n > r.g ? "a bigger" : "a smaller"} portion` : ""}.</div>` : ""}`;
+  }
+  const batchTotal = (rows) => { const n = rows.reduce((a, r) => a + (batchSet().n[r.id] || 0), 0); return n ? `<b>${n} portion${n === 1 ? "" : "s"}</b>, or ${frac(n / 2)} day${n > 2 ? "s" : ""} of lunch and dinner.${n > 8 ? ` Keep 8 in the fridge and freeze ${n - 8}.` : ""} ` : "Pick how many portions you want. "; };
+  let comboSlot = null, comboOpen = false, batchOpen = false;
   function renderCombos() {
     renderHead();
     const date = curDate(), o = comboSet(), eaten = (s) => entriesIn(date, s).reduce((a, e) => a + e.k, 0) >= 300;
@@ -1107,7 +1124,7 @@
         <div class="acts"><button class="btn btn-olive" data-clog="${key}">Log to ${slot}</button><button class="btn" data-cadj="${key}">Adjust</button></div></div>`;
     };
     const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-cset="${key}|${v}" class="${String(o[key]) === v ? "on" : ""}" aria-pressed="${String(o[key]) === v}">${l}</button>`).join("")}</div>`;
-    const tot = dayTotals(date), lk = b.t.kcal - tot.k - b.sh.k, lp = b.t.p - tot.p - b.sh.p, both = eaten("lunch") && eaten("dinner");
+    const batch = batchRows(), tot = dayTotals(date), lk = b.t.kcal - tot.k - b.sh.k, lp = b.t.p - tot.p - b.sh.p, both = eaten("lunch") && eaten("dinner");
     const snacks = SNACKS.filter((s) => s[1].every(([f]) => live(f))).map((s, i) => { const items = s[1].map(([food, g]) => ({ food, g, u: S.foods[food].du })); rows["s" + i] = { name: s[0], items, snack: true }; return [s[0], sumMacros(items), "s" + i]; }).sort((a, c) => c[1].p / c[1].k - a[1].p / a[1].k);
     pane.innerHTML = `<div class="seg olive" role="group" aria-label="Which meal">${[["lunch", "Lunch"], ["dinner", "Dinner"]].map(([k, l]) => `<button data-cslot="${k}" class="${k === slot ? "on" : ""}" aria-pressed="${k === slot}">${l}</button>`).join("")}</div>
       <section class="card sum"><div class="big"><b>${fmt(Math.max(0, b.k))}</b><span>kcal and ${Math.max(0, r0(b.p))} g protein for ${slot}</span></div>
@@ -1117,13 +1134,21 @@
           <div class="lab">Hamburger</div>${seg("beef", [["beef90", "90/10"], ["beef", "85/15"]])}
           <div class="lab">Bigger carb meal</div>${seg("big", [["even", "Even"], ["lunch", "Lunch"], ["dinner", "Dinner"]])}
           <div class="lab">Vegetable or salsa</div>${seg("veg", [["true", "Include"], ["false", "Leave out"]])}</details></section>
+      <section class="card pad"><details class="cbo" id="batch" ${batchOpen ? "open" : ""}><summary>Cook day calculator</summary>
+        <div class="hint" style="font-size:13px;padding-bottom:6px">${batchTotal(batch)}Cooked meat keeps 3 to 4 days in the fridge.</div>
+        ${batch.map((r) => { const f = S.foods[r.id], n = batchSet().n[r.id] || 0; return `<div class="cb"><div class="cr"><span>${esc(shortName(f))}<small style="display:block;font-weight:400">${r.g} g cooked each</small></span>${stepHtml("b|" + r.id, n, f.name + " portions", -0.5)}</div>${n ? `<div class="bo" data-bo="${r.id}">${batchOut(r)}</div><label class="bw">Cooked weight, once it's done<span><input class="field" type="number" inputmode="decimal" min="0" placeholder="optional" value="${batchSet().w[r.id] || ""}" data-bw="${r.id}" /> g</span></label>` : ""}</div>`; }).join("")}
+        ${batch.some((r) => batchSet().n[r.id]) ? `<button class="textbtn" data-bclear>Clear</button>` : ""}</details></section>
       ${full ? `<section class="card pad"><b>${slot === "lunch" ? "Lunch" : "Dinner"} is covered.</b><div class="hint" style="font-size:13px">There isn't room for another full plate today.</div></section>` : COMBOS.map(([g, l], gi) => `<section class="card slot"><div class="slh"><h2>${g}</h2></div>${l.map((c, i) => row(c, gi + "_" + i)).join("")}</section>`).join("")}
       <section class="card slot"><div class="slh"><h2>Snacks</h2></div><div class="hint" style="font-size:13px;padding-bottom:8px">${both ? (lk < 100 && lp < 10 ? "You're there. No snack needed today." : `${lk > 0 ? `${fmt(lk)} kcal` : "No calories"} and ${Math.max(0, r0(lp))} g protein left${b.sh.k ? " after the shakes you still have to drink" : ""}.`) : "Only if lunch and dinner leave you short."} Most protein per calorie first.</div>
         ${snacks.map(([n, m, k]) => `<div class="en"><div class="enh"><span class="t"><b>${esc(n)}</b><small>${esc(itemsStr(rows[k].items))}</small><small>${macLine(m)}</small></span><span class="k">${r0(m.k)}</span><button class="btn" data-clog="${k}" aria-label="Log ${esc(n)}">Log</button></div></div>`).join("")}<div class="hint" style="padding:8px 0">Picked from Chalk's 30 Snack Ideas. Macros use your food list.</div></section>
       <section class="card pad"><b>Timing</b><ul class="ctime"><li>Hitting the day's protein and calories matters most. The clock matters much less.</li><li>Put the shakes where you aren't eating a meal, then eat lunch and dinner as full plates.</li><li>Lifting that day? Make the meal closest to it your bigger carb meal.</li></ul></section>`;
     const on = (sel, fn) => pane.querySelectorAll(sel).forEach((x) => (x.onclick = () => fn(x)));
     const set = () => { comboOpen = true; save(); renderCombos(); };
-    $(".cbo", pane).ontoggle = (e) => { comboOpen = e.target.open; };
+    $(".cbo", pane).ontoggle = (e) => { comboOpen = e.target.open; }; $("#batch", pane).ontoggle = (e) => { batchOpen = e.target.open; };
+    const portions = (key, by) => { const id = key.slice(2), a = batchSet(); a.n[id] = Math.max(0, Math.min(20, (a.n[id] || 0) + by)); delete a.w[id]; batchOpen = true; save(); renderCombos(); };
+    on("[data-less]", (x) => portions(x.dataset.less, -1)); on("[data-more]", (x) => portions(x.dataset.more, 1));
+    on("[data-bclear]", () => { S.ui.batch = null; batchOpen = true; save(); renderCombos(); });
+    pane.querySelectorAll("[data-bw]").forEach((x) => (x.oninput = () => { const r = batch.find((q) => q.id === x.dataset.bw), v = num(x.value); if (v > 0) batchSet().w[r.id] = v; else delete batchSet().w[r.id]; save(); $(`[data-bo="${r.id}"]`, pane).innerHTML = batchOut(r); }));
     on("[data-cslot]", (x) => { comboSlot = x.dataset.cslot; renderCombos(); });
     on("[data-csh]", (x) => { o.shakes = Math.max(0, Math.min(5, o.shakes + +x.dataset.csh)); set(); });
     on("[data-cset]", (x) => { const [k, v] = x.dataset.cset.split("|"); o[k] = k === "veg" ? v === "true" : v; set(); });

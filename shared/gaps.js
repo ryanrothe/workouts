@@ -245,13 +245,13 @@
     return { coverage: cov, targets: tg, gaps: gl, guard: [...guard], chosen, pool: ranked.concat(pool.filter((x) => !used2.has(x.key))), used };
   }
   /* ------------------------------------------------------------ on the road: bodyweight only */
-  /* Moves from the Bodyweight program that need a floor, a wall, a chair, a door or a towel, best
-     first per pattern. Near-duplicates, bar hangs and scored circuits are left out. Mobility has no
+  /* Moves from the Bodyweight program that need a floor, a wall, a chair, a table or a door frame, best
+     first per pattern. No towel row on a door handle (Ryan, 2026-12-28). Near-duplicates, bar hangs and scored circuits are left out. Mobility has no
      moves there. Names must match shared/catalog.json; a name that doesn't is skipped. */
   const ROAD_SLUG = "bodyweight";
   const ROAD = {
     push: ["Push-Up", "Pike Push-Up", "Diamond Push-Up", "Decline Push-Up"],
-    pull: ["Standing Doorway Row (Towel)", "Reverse Snow Angel", "Doorway Lat Pull", "Inverted Row (Under Table)"],
+    pull: ["Inverted Row (Under Table)", "Reverse Snow Angel", "Doorway Lat Pull"],
     squat: ["Bodyweight Squat", "Wall Sit Hold"],
     hinge: ["Single-Leg Glute Bridge", "Single-Leg Romanian Deadlift (BW)", "Superman Hold", "Hip Thrust on Couch"],
     single: ["Bulgarian Split Squat", "Reverse Lunge", "Side Lunge"],
@@ -262,8 +262,8 @@
   /* Ready-made full body workouts (Today). Moves, sets and reps are the Bodyweight program's; the
      mixes are ours, because its own sessions are split days. Only "sweat" has jumping. */
   const ROAD_PRESETS = [
-    { id: "basics", name: "Full Body Basics", note: "The classics. No jumping.", needs: "door, towel",
-      moves: ["Push-Up", "Bodyweight Squat", "Standing Doorway Row (Towel)", "Single-Leg Glute Bridge", "Hollow Body Hold", "Mountain Climber"] },
+    { id: "basics", name: "Full Body Basics", note: "The classics. No jumping.", needs: "sturdy table",
+      moves: ["Push-Up", "Bodyweight Squat", "Inverted Row (Under Table)", "Single-Leg Glute Bridge", "Hollow Body Hold", "Mountain Climber"] },
     { id: "legs", name: "Single-Leg Strength", note: "One leg at a time, plus shoulders. No jumping.", needs: "chair",
       moves: ["Bulgarian Split Squat", "Pike Push-Up", "Single-Leg Romanian Deadlift (BW)", "Reverse Snow Angel", "Calf Raise (Single-Leg)", "Side Plank (Each Side)"] },
     { id: "upper", name: "Upper Body Focus", note: "Extra push and pull, legs once. No jumping.", needs: "chair, sturdy table",

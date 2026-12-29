@@ -4,7 +4,7 @@
    Raise V when foods are added or re-priced; the Fuel page then tops up each device once and leaves Ryan's edits alone. */
 (function () {
   "use strict";
-  window.FuelFoods = { V: 2, foods: {
+  window.FuelFoods = { V: 3, foods: {
     shake: {"name": "Premier Protein shake", "brand": "Cafe Latte, 11 fl oz", "unit": "each", "per": {"k": 160, "p": 30, "f": 3, "c": 4}, "portion": 1, "section": "Drinks", "grp": "protein", "pack": 18, "packName": "18-pack", "source": "label 2026-09-25", "short": "Premier shake"},
     rice: {"name": "Bibigo sticky white rice bowl", "brand": "1 bowl = 210 g", "unit": "g", "per": {"k": 138, "p": 2.9, "f": 0.24, "c": 31.9}, "portion": 210, "section": "Grains", "grp": "carb", "sv": [{"n": "bowl", "g": 210}], "packG": 210, "packName": "bowl", "source": "label 2026-09-25", "short": "Bibigo rice"},
     quinoa: {"name": "Seeds of Change quinoa & brown rice", "brand": "garlic pouch, 240 g", "unit": "g", "per": {"k": 183, "p": 3.3, "f": 3.3, "c": 35.4}, "portion": 150, "section": "Grains", "grp": "carb", "sv": [{"n": "pouch", "g": 240}], "packG": 240, "packName": "pouch", "source": "label 2026-09-25", "short": "Quinoa & brown rice"},
@@ -12,6 +12,9 @@
     thigh: {"name": "Chicken thigh, boneless skinless", "brand": "roasted", "unit": "g", "per": {"k": 179, "p": 24.8, "f": 8.15, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 172388", "rawFactor": 0.72},
     tritip: {"name": "Tri-tip, lean", "brand": "roasted", "unit": "g", "per": {"k": 182, "p": 26.8, "f": 8.34, "c": 0.0}, "portion": 225, "section": "Meat", "grp": "protein", "source": "USDA 169571", "rawFactor": 0.75},
     beef: {"name": "Ground beef 85/15", "brand": "pan-browned, drained", "unit": "g", "per": {"k": 256, "p": 27.7, "f": 15.3, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 174034", "rawFactor": 0.72},
+    beef90: {"name": "Ground beef 90/10", "brand": "pan-browned, drained", "unit": "g", "per": {"k": 230, "p": 28.4, "f": 12.0, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 171794", "rawFactor": 0.72},
+    strip: {"name": "New York strip", "brand": "grilled, lean and fat", "unit": "g", "per": {"k": 264, "p": 26.4, "f": 16.8, "c": 0.0}, "portion": 225, "section": "Meat", "grp": "protein", "source": "USDA 169539", "rawFactor": 0.75},
+    ribeye: {"name": "Ribeye steak", "brand": "grilled, lean and fat", "unit": "g", "per": {"k": 291, "p": 23.7, "f": 21.8, "c": 0.0}, "portion": 225, "section": "Meat", "grp": "protein", "source": "USDA 173392", "rawFactor": 0.75},
     sirloin: {"name": "Sirloin steak, lean", "brand": "broiled", "unit": "g", "per": {"k": 183, "p": 30.6, "f": 5.79, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 168634", "rawFactor": 0.75},
     filet: {"name": "Beef tenderloin, lean", "brand": "broiled", "unit": "g", "per": {"k": 200, "p": 29.0, "f": 8.39, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 171811", "rawFactor": 0.75},
     turkey93: {"name": "Ground turkey 93/7", "brand": "pan-broiled crumbles", "unit": "g", "per": {"k": 213, "p": 27.1, "f": 11.6, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 172851", "rawFactor": 0.75},

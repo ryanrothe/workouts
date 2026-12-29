@@ -208,6 +208,15 @@
   .actions3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .actions3 .btn { padding: 0 6px; }
   .btn[hidden] { display: none; }
+  .cb { border-top: 1px solid var(--line); padding: 12px 0 14px; display: flex; flex-direction: column; gap: 5px; }
+  .cbh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .cbh b { font-size: 16px; font-weight: 700; } .cbh .k { font-family: var(--disp); font-stretch: 80%; font-weight: 800; font-size: 20px; }
+  .cb ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.55; } .cb li em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .cb small { font-size: 12px; color: var(--muted); } .cb .acts { display: flex; gap: 8px; margin-top: 5px; } .cb .acts .btn-olive { flex: 1; }
+  .cbo summary { min-height: 40px; display: flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--olive); cursor: pointer; }
+  .cbo .cr { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; } .cbo .lab { margin: 10px 0 5px; }
+  #tabs button { padding-left: 9px; padding-right: 9px; }
+  .ctime { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
   .cam { position: relative; height: 260px; border-radius: 16px; overflow: hidden; background: #16171B; }
   .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cam i { position: absolute; left: 10%; right: 10%; top: 22%; bottom: 22%; border: 2.5px solid #FFFFFF; border-radius: 12px; pointer-events: none; }
@@ -319,7 +328,7 @@
   }
   /* One entry per food (2026-12-28). Repeats are archived, not deleted, so logged days keep their numbers,
      and any meal using one moves to the food that stays. */
-  const MERGED = { beef90: "beef", beef93: "beef", yogurtw: "yogurt", milkw: "milk2", whiterice: "rice" };
+  const MERGED = { beef93: "beef", yogurtw: "yogurt", milkw: "milk2", whiterice: "rice" };
   function mergeRepeats() {
     const used = {}, to = {};
     Object.values(S.days).forEach((d) => (d.log || []).forEach((e) => (e.items || []).forEach((i) => { used[i.food] = (used[i.food] || 0) + 1; })));
@@ -346,6 +355,7 @@
       });
       ["l5", "d6"].forEach((id) => { if (!S.meals[id]) S.meals[id] = f.meals[id]; });
       mergeRepeats();
+      if (S.foodsV === 2 && S.foods.beef90) delete S.foods.beef90.archived;   // 90/10 came back with Combos; 2026-12-28
       S.foodsV = FOODS_V;
     }
     // 2026-12-28: breakfast is one shake with a count, not a saved meal of three. Old entries keep their own numbers.
@@ -944,7 +954,7 @@
   function guessCat() { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack"; }
 
   /* ------------------------------------------------------------------ header + tabs */
-  const TABS = [["day", "Day"], ["week", "Week"], ["meals", "Meals"], ["plan", "Plan"], ["targets", "Targets"]];
+  const TABS = [["day", "Day"], ["combos", "Combos"], ["week", "Week"], ["meals", "Meals"], ["plan", "Plan"], ["targets", "Targets"]];
   function renderHead() {
     const tab = S.ui.tab, goal = { cut: "cut", maintain: "maintain", build: "build" }[S.profile.goal] || "";
     let eyebrow = `Fuel${S.profile.mode === "manual" ? " · set by hand" : goal ? " · " + goal : ""}`, title = "", right = "";
@@ -961,6 +971,7 @@
       eyebrow = "Fuel · plan for the week of"; title = shortDate(mon);
       right = `<div class="date-nav"><button class="icon-btn" data-wk="-1" aria-label="Previous week">${I.l}</button><button class="icon-btn" data-wk="1" aria-label="Next week">${I.r}</button></div>`;
     } else if (tab === "meals") title = "Meals";
+    else if (tab === "combos") { title = "Lunch and dinner"; eyebrow = `Fuel · ${curDate() === today() ? "sized for today" : "sized for " + fmtDate(curDate())}`; }
     else title = "Targets";
     $("#head").innerHTML = `<div style="min-width:0"><div class="eyebrow olive">${eyebrow}</div><h1>${esc(title)}</h1></div>${right}`;
     $("#head").querySelectorAll("[data-nav]").forEach((b) => (b.onclick = () => { const n = +b.dataset.nav; const d = curDate(); S.ui.date = n === 0 ? null : addDays(d, n); if (S.ui.date === today()) S.ui.date = null; save(); renderDay(); }));
@@ -1037,6 +1048,87 @@
     on("[data-trade]", () => openTrade(date));
     on("[data-quick]", () => openQuick(date));
     on("[data-scanday]", () => openAdd(date, null, { scan: true }));
+  }
+
+  /* ------------------------------------------------------------------ COMBOS (2026-12-28)
+     One protein, one carb, one optional vegetable, sized from the day's target. Shakes come off first,
+     then lunch and dinner split what is left; once one is logged the other gets the rest.
+     Rice goes in half bowls and the quinoa pouch in quarters, so nothing needs careful weighing but the meat. */
+  const COMBOS = [
+    ["Hamburger", [["Taco beef and sticky rice", "BEEF", "rice", "salsa", "Taco seasoning"], ["Taco beef and quinoa", "BEEF", "quinoa", "salsa", "Taco seasoning"], ["Garlic beef and sticky rice", "BEEF", "rice", "beans", "Salt, pepper, garlic"], ["Garlic beef and quinoa", "BEEF", "quinoa", "broccoli", "Salt, pepper, garlic"]]],
+    ["Steak", [["Tri-tip and sticky rice", "tritip", "rice", "broccoli", "Salt, pepper, garlic"], ["Tri-tip and quinoa", "tritip", "quinoa", "asparagus", "Salt, pepper, garlic"], ["New York strip and sticky rice", "strip", "rice", "asparagus", "Salt and pepper"], ["New York strip and quinoa", "strip", "quinoa", "beans", "Salt and pepper"], ["Ribeye and sticky rice", "ribeye", "rice", "broccoli", "Salt and pepper"]]],
+    ["Chicken", [["Chicken thighs and sticky rice", "thigh", "rice", "broccoli", "Salt, pepper, garlic"], ["Chicken thighs and quinoa", "thigh", "quinoa", "beans", "Taco seasoning works too"], ["Chicken breast and sticky rice", "breast", "rice", "beans", "Salt, pepper, garlic"], ["Chicken breast and quinoa", "breast", "quinoa", "broccoli", "Salt, pepper, garlic"]]],
+  ];
+  const SNACKS = [["Tuna, one can", [["tuna", 165]]], ["Greek yogurt and blueberries", [["yogurt", 227], ["blueberries", 74]]], ["Turkey slices and an apple", [["turkeybr", 85], ["apple", 182]]], ["Cottage cheese and tomato", [["cottage", 113], ["tomato", 123]]], ["Two boiled eggs", [["egg", 100]]], ["Beef jerky, 1 oz", [["jerky", 28.35]]]];
+  const STEP = { rice: 105, quinoa: 60 }, CMAX = { rice: 420, quinoa: 360 };
+  const comboSet = () => S.ui.combo || (S.ui.combo = { shakes: 3, beef: "beef90", big: "even", veg: true });
+  const live = (id) => S.foods[id] && !S.foods[id].archived;
+  /* Calories and protein this meal should carry. */
+  function mealBudget(date, slot) {
+    const t = targets(date); if (!t) return null;
+    const o = comboSet(), other = slot === "lunch" ? "dinner" : "lunch", tot = dayTotals(date);
+    const eat = (s) => entriesIn(date, s).reduce((a, e) => ({ k: a.k + e.k, p: a.p + e.p }), { k: 0, p: 0 }), me = eat(slot), ot = eat(other);
+    const had = F.dayLog(S, date).reduce((a, e) => a + (e.items || []).reduce((b, i) => b + (i.food === "shake" ? num(i.g) : 0), 0), 0);
+    const sh = foodMacros("shake", Math.max(0, o.shakes - had)), done = ot.k >= 300;
+    const k = t.kcal - tot.k - sh.k, p = t.p - tot.p - sh.p;
+    if (done) return { t, k, p, me, done, sh };
+    const share = o.big === "even" ? 0.5 : o.big === slot ? 0.58 : 0.42;
+    return { t, k: (k + me.k + ot.k) * share - me.k, p: (p + me.p + ot.p) / 2 - me.p, me, done, sh, more: o.big === slot };
+  }
+  function sizeCombo(c, b) {
+    const o = comboSet(), pid = c[1] === "BEEF" ? (live(o.beef) ? o.beef : "beef") : c[1], cid = c[2], vid = c[3];
+    if (!live(pid) || !live(cid)) return null;
+    const vg = o.veg && live(vid) ? { food: vid, g: S.foods[vid].portion, u: S.foods[vid].du } : null;
+    const v = vg ? foodMacros(vid, vg.g) : { k: 0, p: 0 }, M = foodMacros(pid, 1), C = foodMacros(cid, 1), K = b.k - v.k, P = b.p - v.p;
+    // Two unknowns, two targets: protein grams and calories.
+    let cg = (K * M.p - P * M.k) / (C.k * M.p - C.p * M.k);
+    cg = Math.max(0, Math.min(CMAX[cid] * (b.more ? 1.25 : 1), Math.round(cg / STEP[cid]) * STEP[cid]));
+    let mg = (P - cg * C.p) / M.p;
+    if (cg === 0) mg = Math.min(mg, K / M.k);
+    mg = Math.max(100, Math.min(350, Math.round(mg / 10) * 10));
+    const items = [{ food: pid, g: mg }].concat(cg ? [{ food: cid, g: cg, u: "s0" }] : [], vg ? [vg] : []);
+    return { name: cg ? c[0] : c[0].split(" and ")[0], items, m: sumMacros(items), raw: S.foods[pid].rawFactor ? Math.round(mg / S.foods[pid].rawFactor / 10) * 10 : 0 };
+  }
+  const FR = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+  const frac = (n) => { const w = Math.floor(n), f = FR[Math.round((n - w) * 100) / 100] || ""; return (w || !f ? w : "") + f; };
+  let comboSlot = null, comboOpen = false;
+  function renderCombos() {
+    renderHead();
+    const date = curDate(), o = comboSet(), eaten = (s) => entriesIn(date, s).reduce((a, e) => a + e.k, 0) >= 300;
+    const slot = comboSlot || (eaten("lunch") && !eaten("dinner") ? "dinner" : "lunch"), b = mealBudget(date, slot), pane = $("#pane");
+    if (!b) { pane.innerHTML = `<section class="card sum"><div class="eyebrow">No target yet</div><div style="font-size:15px">Set your target on the Targets tab and these size themselves to it.</div></section>`; return; }
+    const part = (it) => { const f = S.foods[it.food], bowl = it.food === "rice" ? "bowl" : it.food === "quinoa" ? "pouch" : null; return bowl ? `<b>${frac(it.g / f.sv[0].g)} ${bowl}${it.g > f.sv[0].g ? (bowl === "pouch" ? "es" : "s") : ""}</b> ${bowl === "bowl" ? "sticky rice" : "quinoa & brown rice"} <em>${r0(it.g)} g</em>` : `<b>${r0(it.g)} g</b> ${esc(shortName(f).toLowerCase().replace("new york", "New York"))}${f.grp === "protein" ? ` <em>${(it.g / 28.35).toFixed(1)} oz</em>` : ""}`; };
+    const rows = {}, full = b.k < 250;
+    const row = (c, key) => {
+      const z = sizeCombo(c, b); if (!z) return ""; rows[key] = { name: z.name, items: z.items };
+      const gap = r0(b.k - z.m.k), short = r0(b.p - z.m.p), fat = z.m.f > b.t.f * 0.6;
+      return `<div class="cb"><div class="cbh"><b>${esc(z.name)}</b><span class="k">${fmt(z.m.k)}</span></div><ul>${z.items.map((i) => `<li>${part(i)}</li>`).join("")}</ul>
+        <small>${macLine(z.m)}</small><small>${esc(c[4])}${z.raw ? ` · start with about ${z.raw} g raw` : ""}</small>${fat ? `<div class="note">Higher fat, so carbs come down to match. Pick chicken or tri-tip for your other meal.</div>` : ""}${gap > 100 || short > 10 ? `<small>Leaves ${gap > 0 ? `${gap} kcal` : ""}${gap > 0 && short > 10 ? " and " : ""}${short > 10 ? `${short} g protein` : ""} for a snack</small>` : ""}
+        <div class="acts"><button class="btn btn-olive" data-clog="${key}">Log to ${slot}</button><button class="btn" data-cadj="${key}">Adjust</button></div></div>`;
+    };
+    const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-cset="${key}|${v}" class="${String(o[key]) === v ? "on" : ""}" aria-pressed="${String(o[key]) === v}">${l}</button>`).join("")}</div>`;
+    const tot = dayTotals(date), lk = b.t.kcal - tot.k - b.sh.k, lp = b.t.p - tot.p - b.sh.p, both = eaten("lunch") && eaten("dinner");
+    const snacks = SNACKS.filter((s) => s[1].every(([f]) => live(f))).map((s, i) => { const items = s[1].map(([food, g]) => ({ food, g, u: S.foods[food].du })); rows["s" + i] = { name: s[0], items, snack: true }; return [s[0], sumMacros(items), "s" + i]; }).sort((a, c) => c[1].p / c[1].k - a[1].p / a[1].k);
+    pane.innerHTML = `<div class="seg olive" role="group" aria-label="Which meal">${[["lunch", "Lunch"], ["dinner", "Dinner"]].map(([k, l]) => `<button data-cslot="${k}" class="${k === slot ? "on" : ""}" aria-pressed="${k === slot}">${l}</button>`).join("")}</div>
+      <section class="card sum"><div class="big"><b>${fmt(Math.max(0, b.k))}</b><span>kcal and ${Math.max(0, r0(b.p))} g protein for ${slot}</span></div>
+        <div class="hint">${b.done ? "What's left today" : "Your share of the day"} after ${o.shakes} shake${o.shakes === 1 ? "" : "s"}. Every portion below is sized to it. Meat is weighed cooked.</div>
+        <details class="cbo" ${comboOpen ? "open" : ""}><summary>Change shakes, beef or carbs</summary>
+          <div class="cr"><span>Shakes a day</span><span class="stp" role="group" aria-label="Shakes a day"><button data-csh="-1" ${o.shakes < 1 ? "disabled" : ""} aria-label="One less">−</button><b aria-live="polite">${o.shakes}</b><button data-csh="1" ${o.shakes > 4 ? "disabled" : ""} aria-label="One more">+</button></span></div>
+          <div class="lab">Hamburger</div>${seg("beef", [["beef90", "90/10"], ["beef", "85/15"]])}
+          <div class="lab">Bigger carb meal</div>${seg("big", [["even", "Even"], ["lunch", "Lunch"], ["dinner", "Dinner"]])}
+          <div class="lab">Vegetable or salsa</div>${seg("veg", [["true", "Include"], ["false", "Leave out"]])}</details></section>
+      ${full ? `<section class="card pad"><b>${slot === "lunch" ? "Lunch" : "Dinner"} is covered.</b><div class="hint" style="font-size:13px">There isn't room for another full plate today.</div></section>` : COMBOS.map(([g, l], gi) => `<section class="card slot"><div class="slh"><h2>${g}</h2></div>${l.map((c, i) => row(c, gi + "_" + i)).join("")}</section>`).join("")}
+      <section class="card slot"><div class="slh"><h2>Snacks</h2></div><div class="hint" style="font-size:13px;padding-bottom:8px">${both ? (lk < 100 && lp < 10 ? "You're there. No snack needed today." : `${lk > 0 ? `${fmt(lk)} kcal` : "No calories"} and ${Math.max(0, r0(lp))} g protein left${b.sh.k ? " after the shakes you still have to drink" : ""}.`) : "Only if lunch and dinner leave you short."} Most protein per calorie first.</div>
+        ${snacks.map(([n, m, k]) => `<div class="en"><div class="enh"><span class="t"><b>${esc(n)}</b><small>${esc(itemsStr(rows[k].items))}</small><small>${macLine(m)}</small></span><span class="k">${r0(m.k)}</span><button class="btn" data-clog="${k}" aria-label="Log ${esc(n)}">Log</button></div></div>`).join("")}<div class="hint" style="padding:8px 0">Picked from Chalk's 30 Snack Ideas. Macros use your food list.</div></section>
+      <section class="card pad"><b>Timing</b><ul class="ctime"><li>Hitting the day's protein and calories matters most. The clock matters much less.</li><li>Put the shakes where you aren't eating a meal, then eat lunch and dinner as full plates.</li><li>Lifting that day? Make the meal closest to it your bigger carb meal.</li></ul></section>`;
+    const on = (sel, fn) => pane.querySelectorAll(sel).forEach((x) => (x.onclick = () => fn(x)));
+    const set = () => { comboOpen = true; save(); renderCombos(); };
+    $(".cbo", pane).ontoggle = (e) => { comboOpen = e.target.open; };
+    on("[data-cslot]", (x) => { comboSlot = x.dataset.cslot; renderCombos(); });
+    on("[data-csh]", (x) => { o.shakes = Math.max(0, Math.min(5, o.shakes + +x.dataset.csh)); set(); });
+    on("[data-cset]", (x) => { const [k, v] = x.dataset.cset.split("|"); o[k] = k === "veg" ? v === "true" : v; set(); });
+    on("[data-clog]", (x) => { const r = rows[x.dataset.clog], s = r.snack ? "snack" : slot, e = r.items.length === 1 ? logFood(date, s, r.items) : logMeal(date, s, { id: null, name: r.name }, r.items); if (!r.snack) comboSlot = null; renderCombos(); toast(`${e.name} logged to ${s === "snack" ? "snacks" : s}`, () => { removeEntries(date, [e.id]); if (S.ui.tab === "combos") renderCombos(); else renderDay(); }); });
+    on("[data-cadj]", (x) => { const r = rows[x.dataset.cadj]; openPlate({ date, slot, kind: "meal", mealId: null, name: r.name, items: r.items.map((i) => Object.assign({}, i)) }, () => { closeSheet(); renderCombos(); }); });
   }
 
   /* ------------------------------------------------------------------ MEALS */
@@ -1354,7 +1446,7 @@
   }
 
   /* ------------------------------------------------------------------ tabs + boot */
-  const RENDER = { day: renderDay, week: renderWeek, meals: renderMeals, plan: renderPlan, targets: renderTargets };
+  const RENDER = { day: renderDay, combos: renderCombos, week: renderWeek, meals: renderMeals, plan: renderPlan, targets: renderTargets };
   function showTab(id) {
     if (!RENDER[id]) id = "day";
     S.ui.tab = id; save();

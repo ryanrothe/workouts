@@ -41,6 +41,10 @@
   .fill .opt .t small { font-size: 12px; font-weight: 600; }
   .fill .acts { display: flex; gap: 8px; }
   .fill .acts .btn { flex: 1; }
+  .mv { display: flex; align-items: center; gap: 12px; min-height: 52px; color: inherit; text-decoration: none; }
+  .mv + .mv { border-top: 1px solid var(--line); }
+  .mv .t { flex: 1; min-width: 0; } .mv .t b { display: block; font-size: 14px; font-weight: 600; } .mv .t small { font-size: 12px; color: var(--muted); }
+  .mv .ad { font-size: 14px; font-weight: 700; color: var(--olive); }
   .pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
   .pick + .pick { border-top: 1px solid var(--line); }
   .pick .bx { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #BDB6A8; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
@@ -123,12 +127,25 @@
     return cards || `<div class="card empty">No gaps this week. Everything is in range.</div>`;
   }
 
+  function roadCards(res, rd) {
+    const cards = res.gaps.filter((g) => (rd.byPattern[g.key] || []).length).slice(0, 5).map((g) => {
+      const why = `${g.have} of ${g.lo}${g.unit === "min" ? " min" : "+ sets"}${g.focus ? " · focus" : ""}`;
+      return `<section class="card fill"><div class="top"><b>${esc(g.label)}</b><span>${why}</span></div>
+        <div>${rd.byPattern[g.key].slice(0, 3).map((b) => `<a class="mv" href="stack.html?add=${encodeURIComponent(b.slug + "|" + b.session.id + "|" + b.key)}"><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")} · about ${b.minutes} min</small></span><span class="ad">Add</span></a>`).join("")}</div></section>`;
+    }).join("");
+    const s = res.gaps.map((g) => Gaps.bestSession(res.options.filter((o) => o.slug === Gaps.ROAD_SLUG), g.key)).find(Boolean);
+    return `<a class="btn btn-block btn-primary" href="stack.html">Build a bodyweight workout</a>
+      ${cards || `<div class="card empty">No gaps to fill with bodyweight moves this week. You can still build a workout.</div>`}
+      ${s ? `<section class="card fill"><div class="top"><b>Or a whole session</b></div><div class="opt">${mono(s.prog, true)}<div class="t"><b>${esc(s.session.l)}</b><small style="color:${s.prog.color}">${esc(s.prog.short)}${s.minutes ? ` · about ${s.minutes} min` : ""}</small></div></div><div class="acts"><a class="btn" href="${s.slug}/#s=${encodeURIComponent(s.session.id)}">Start session</a></div></section>` : ""}
+      ${res.gaps.some((g) => g.key === "mobility") ? `<div class="hint" style="padding:0 4px">Mobility is short too, but the Bodyweight program has no mobility moves.</div>` : ""}`;
+  }
+
   async function render() {
     await Gaps.loadCatalog("");
     L = Lib.load();
     const res = Gaps.menu({ date: today, lib: L, minutes: 60 });
     const blk = Gaps.blocks({ date: today, lib: L, minutes: 60, ignoreGuard: false });
-    const mon = res.coverage.mon;
+    const mon = res.coverage.mon, road = Gaps.roadOn();
     $("#app").innerHTML = `
       <a class="back" href="index.html">${I.l}Today</a>
       <header class="page-head"><div><div class="eyebrow">Week of ${prettyDay(mon)} · all programs</div><h1>Gaps</h1></div></header>
@@ -136,7 +153,9 @@
       ${coverageCard(res)}
       ${res.guard.length ? `<div class="hint" style="padding:0 4px">Held back today: ${res.guard.join(", ")}. There's a family session tomorrow that loads them.</div>` : ""}
       <div class="row-head"><div class="eyebrow">Fill the gaps</div><span class="hint">biggest first</span></div>
-      ${fillCards(res, blk)}`;
+      ${Gaps.roadReady() ? `<div class="seg" role="group" aria-label="Equipment">${[["0", "Any equipment"], ["1", "Bodyweight only"]].map(([v, l]) => `<button class="${(v === "1") === road ? "on" : ""}" data-road="${v}" aria-pressed="${(v === "1") === road}">${l}</button>`).join("")}</div>` : ""}
+      ${road ? roadCards(res, Gaps.road({ date: today, lib: L, minutes: 30 })) : fillCards(res, blk)}`;
+    $("#app").querySelectorAll("[data-road]").forEach((b) => (b.onclick = () => { Gaps.setRoad(b.dataset.road === "1"); render(); }));
     $("[data-edit]").onclick = openFocus;
   }
 

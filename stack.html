@@ -113,9 +113,10 @@
     return { slug, prog, session: s, row, key, minutes: Math.max(3, Math.round(row.min || (row.sets || 1) * (((row.rest || 60) + 40) / 60))), fills: [] };
   }
   function renderComposer() {
-    const budget = +pref("hs_stack_time", "20");
-    const res = Gaps.blocks({ date: today, lib: L, minutes: budget });
-    const list = res.pool.slice(0, 8);   // pool is ranked by gap filled per minute
+    const road = Gaps.roadOn(), timeKey = road ? "hs_road_time" : "hs_stack_time";
+    const budget = +pref(timeKey, road ? "30" : "20");
+    const res = road ? Gaps.road({ date: today, lib: L, minutes: budget }) : Gaps.blocks({ date: today, lib: L, minutes: budget });
+    const list = res.pool.slice(0, road ? 16 : 8);   // pool is ranked by gap filled per minute
     if (forced && !list.some((b) => b.key === forced.key)) list.unshift(forced);
     if (!picked) { picked = new Set(res.chosen.map((b) => b.key)); if (forced) picked.add(forced.key); }
     const chosen = list.filter((b) => picked.has(b.key)), used = chosen.reduce((a, b) => a + b.minutes, 0);
@@ -126,16 +127,19 @@
     const dow = new Date().toLocaleDateString("en-US", { weekday: "long" });
     $("#app").innerHTML = `
       <a class="back" href="index.html">${I.l}Today</a>
-      <header class="page-head"><div><div class="eyebrow" style="color:${fam[0] ? fam[0].p.color : "var(--muted)"}">${dow}${fam[0] ? ` · after ${esc(fam[0].label.toLowerCase())} with ${fam[0].p.slug === "father-son" ? "Porter" : "her"}` : ""}</div><h1>Stack on top</h1></div></header>
+      <header class="page-head"><div><div class="eyebrow" style="color:${fam[0] ? fam[0].p.color : "var(--muted)"}">${dow}${fam[0] ? ` · after ${esc(fam[0].label.toLowerCase())} with ${fam[0].p.slug === "father-son" ? "Porter" : "her"}` : ""}</div><h1>${road ? "Bodyweight workout" : "Stack on top"}</h1></div></header>
       ${fam.map((f) => `<section class="card fam"><div class="mono" style="background:${f.p.color}">${esc(f.p.mono)}</div><div class="t"><b>${esc(f.label)} with ${f.p.slug === "father-son" ? "Porter" : "her"}</b><small>about ${f.minutes} min · done</small></div><span style="width:30px;height:30px;border-radius:15px;background:${f.p.color};color:#fff;display:flex;align-items:center;justify-content:center">${I.check}</span></section>`).join("")}
-      <div class="ctl"><span class="eyebrow" style="padding-left:4px">Time left</span><div class="seg">${["10", "20", "30"].map((v) => `<button class="${+v === budget ? "on" : ""}" data-t="${v}" aria-pressed="${+v === budget}">${v}</button>`).join("")}</div></div>
-      <div class="row-head"><div class="eyebrow">Blocks that fill your gaps</div><span class="hint">picked by Gaps</span></div>
+      ${Gaps.roadReady() ? `<div class="seg" role="group" aria-label="Equipment">${[["0", "Any equipment"], ["1", "Bodyweight only"]].map(([v, l]) => `<button class="${(v === "1") === road ? "on" : ""}" data-road="${v}" aria-pressed="${(v === "1") === road}">${l}</button>`).join("")}</div>` : ""}
+      <div class="ctl"><span class="eyebrow" style="padding-left:4px">Time left</span><div class="seg">${(road ? ["20", "30", "45"] : ["10", "20", "30"]).map((v) => `<button class="${+v === budget ? "on" : ""}" data-t="${v}" aria-pressed="${+v === budget}">${v}</button>`).join("")}</div></div>
+      <div class="row-head"><div class="eyebrow">${road ? "Bodyweight moves" : "Blocks that fill your gaps"}</div><span class="hint">${road ? "biggest gaps first" : "picked by Gaps"}</span></div>
+      ${road ? `<div class="hint" style="padding:0 4px">You need a floor, a wall, a chair, a door and a towel. For towel rows, use a shut door that opens away from you, so your pull holds it closed. The reps are a starting point: if they're easy, keep going until you have about 2 left.</div>` : ""}
       ${list.length ? `<section class="card" style="padding:4px 14px">${list.map((b) => { const on = picked.has(b.key); const f = b.forGap ? (b.fills.find((y) => y.key === b.forGap.key) || b.fills[0]) : b.fills[0]; return `<button class="blk ${on ? "on" : ""}" data-k="${b.key}" aria-pressed="${on}"><span class="bx">${on ? I.check : ""}</span><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")}${b.row.s ? " · " : ""}${esc(b.prog.short)}</small>${f ? `<em style="color:${b.prog.color}">${esc(f.label)} · ${f.g.have} of ${f.g.lo}${f.unit === "min" ? " min" : "+"}</em>` : ""}</span><span class="m">${b.minutes} min</span></button>`; }).join("")}</section>`
         : `<div class="card empty">No gaps to fill this week, or nothing fits in ${budget} minutes.</div>`}
       ${res.guard.length ? `<div class="hint" style="padding:0 4px">Held back: ${esc(res.guard.join(", "))}. A family session tomorrow loads them.</div>` : ""}
       <section class="card pad" style="display:flex;flex-direction:column;gap:8px"><div class="row-head" style="padding:0;min-height:0"><span class="eyebrow">Today's stack</span><b>${famMin + used} min</b></div><div class="sbar">${bar}</div><div class="hint">${fam.length ? `${fam.map((f) => f.label).join(" + ")} plus ${used} minutes of yours.` : `${used} minutes of yours.`} Sets count toward Gaps.</div></section>
       <button class="btn btn-block btn-primary" data-start ${chosen.length ? "" : "disabled"}>${I.play} Start the stack · ${used} min</button>`;
-    $("#app").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { setPref("hs_stack_time", b.dataset.t); picked = null; renderComposer(); }));
+    $("#app").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { setPref(timeKey, b.dataset.t); picked = null; renderComposer(); }));
+    $("#app").querySelectorAll("[data-road]").forEach((b) => (b.onclick = () => { Gaps.setRoad(b.dataset.road === "1"); picked = null; forced = null; renderComposer(); }));
     $("#app").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); renderComposer(); }));
     const st = $("[data-start]");
     if (st) st.onclick = () => {
@@ -146,12 +150,23 @@
   }
 
   /* ------------------------------------------------------------ run */
+  /* The Bodyweight program's own how-to for a move, from its first appearance (later weeks carry
+     progression notes instead). */
+  let CUES = {};
+  async function loadCues() {
+    if (!Gaps.roadReady() || Object.keys(CUES).length) return;
+    try {
+      const d = await (await fetch(Gaps.ROAD_SLUG + "/data.json")).json();
+      d.sessions.forEach((s) => (s.groups || []).forEach((g) => (g.exercises || []).forEach((x) => { const k = Patterns.key(x.name); if (!CUES[k] && x.instruction) CUES[k] = x.instruction; })));
+    } catch (e) {}
+  }
   function renderRun(sess) {
     $("#app").innerHTML = `
       <a class="back" href="index.html">${I.l}Today</a>
       <header class="page-head"><div><div class="eyebrow">Stack · ${sess.blocks.length} block${sess.blocks.length === 1 ? "" : "s"} · started ${new Date(sess.started).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</div><h1>Your stack</h1></div></header>
       ${sess.blocks.map((b, bi) => { const p = Lib.bySlug(b.slug) || { color: "#16171B", mono: "·", short: "" }; const last = lastFor(b.name); return `<section class="card run">
         <div class="hd"><div class="mono sm" style="background:${p.color}">${esc(p.mono)}</div><div class="t"><b>${esc(b.name)}</b><small style="color:${p.color}">${esc(b.scheme)} · ${esc(p.short)}</small></div></div>
+        ${b.slug === Gaps.ROAD_SLUG && CUES[Patterns.key(b.name)] ? `<div class="last" style="color:inherit">${esc(CUES[Patterns.key(b.name)])}</div>` : ""}
         ${last ? `<div class="last">Last time ${esc(last.text)} (${Fuel.parseD(last.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })})</div>` : ""}
         <div class="grid-h"><span>Set</span><span>Reps</span><span>lb</span><span></span></div>
         ${b.sets.map((x, si) => `<div class="srow"><span class="n">${si + 1}</span><input type="number" inputmode="numeric" aria-label="Set ${si + 1} reps" value="${x.r != null ? x.r : ""}" data-b="${bi}" data-s="${si}" data-f="r" /><input type="number" inputmode="decimal" aria-label="Set ${si + 1} weight" value="${x.w != null ? x.w : last && last.w && si === 0 ? "" : x.w != null ? x.w : ""}" placeholder="${last && last.w ? last.w : ""}" data-b="${bi}" data-s="${si}" data-f="w" /><button class="ok ${x.done ? "on" : ""}" data-b="${bi}" data-s="${si}" data-done aria-label="Set ${si + 1} done" aria-pressed="${!!x.done}">${I.check}</button></div>`).join("")}
@@ -175,7 +190,7 @@
   async function render() {
     await Gaps.loadCatalog("");
     const sess = open();
-    if (sess) return renderRun(sess);
+    if (sess) { if (sess.blocks.some((b) => b.slug === Gaps.ROAD_SLUG)) await loadCues(); return renderRun(sess); }
     renderComposer();
   }
 
@@ -184,6 +199,7 @@
   const add = new URLSearchParams(location.search).get("add");
   (async () => {
     await Gaps.loadCatalog("");
+    if (new URLSearchParams(location.search).get("road") === "1") { Gaps.setRoad(true); history.replaceState(null, "", location.pathname); }
     if (add) { const [slug, sid, key] = add.split("|"); forced = blockFromCatalog(slug, sid, key); history.replaceState(null, "", location.pathname); }
     render();
   })();

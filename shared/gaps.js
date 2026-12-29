@@ -244,6 +244,56 @@
     ranked.forEach((b, i) => { if (i < gl.length && used + b.minutes <= budget) { chosen.push(b); used += b.minutes; } });
     return { coverage: cov, targets: tg, gaps: gl, guard: [...guard], chosen, pool: ranked.concat(pool.filter((x) => !used2.has(x.key))), used };
   }
+  /* ------------------------------------------------------------ on the road: bodyweight only */
+  /* Moves from the Bodyweight program that need a floor, a wall, a chair, a door or a towel, best
+     first per pattern. Near-duplicates, bar hangs and scored circuits are left out. Mobility has no
+     moves there. Names must match shared/catalog.json; a name that doesn't is skipped. */
+  const ROAD_SLUG = "bodyweight";
+  const ROAD = {
+    push: ["Push-Up", "Pike Push-Up", "Diamond Push-Up", "Decline Push-Up"],
+    pull: ["Standing Doorway Row (Towel)", "Reverse Snow Angel", "Doorway Lat Pull", "Inverted Row (Under Table)"],
+    squat: ["Bodyweight Squat", "Wall Sit Hold"],
+    hinge: ["Single-Leg Glute Bridge", "Single-Leg Romanian Deadlift (BW)", "Superman Hold", "Hip Thrust on Couch"],
+    single: ["Bulgarian Split Squat", "Reverse Lunge", "Side Lunge"],
+    core: ["Hollow Body Hold", "Side Plank (Each Side)", "Dead Bug", "Plank Hold (Forearms)"],
+    calves: ["Calf Raise (Single-Leg)", "Calf Raise (Both Legs)"],
+    engine: ["Mountain Climber", "Burpee", "High Knees"]
+  };
+  const roadReady = () => !!(CATALOG && CATALOG.programs[ROAD_SLUG] && (window.PROGRAMS || []).some((p) => p.slug === ROAD_SLUG));
+  const roadOn = () => roadReady() && lsGet("hs_road") === "1";
+  const setRoad = (on) => { try { localStorage.setItem("hs_road", on ? "1" : "0"); } catch (e) {} };
+  /* A bodyweight workout: gaps first, then the patterns already in range, one move each before any
+     pattern gets a second. byPattern lists every move for a pattern, for the Gaps cards. */
+  function road(opts) {
+    const lib = opts.lib, date = opts.date, budget = opts.minutes || 30;
+    const tg = targets(lib), cov = coverage(date, lib), gl = gaps(cov, tg);
+    const guard = tomorrowFamilyPatterns(date, lib);
+    const byPattern = {};
+    if (roadReady()) {
+      const prog = (window.PROGRAMS || []).find((p) => p.slug === ROAD_SLUG);
+      Object.keys(ROAD).forEach((pk) => {
+        if (guard.has(pk)) return;
+        const t = tg[pk], g = gl.find((x) => x.key === pk) || { key: pk, label: t.label, unit: t.unit, have: Math.round(cov.byPattern[pk].total), lo: t.lo, hi: t.hi, short: 0 };
+        byPattern[pk] = ROAD[pk].map((name) => {
+          const k = P.key(name);
+          for (const s of CATALOG.programs[ROAD_SLUG].sessions) {
+            const x = s.x.find((y) => P.key(y.n) === k);
+            if (x) return { slug: ROAD_SLUG, prog, session: s, row: x, key: k, minutes: Math.max(3, Math.round(x.min || (x.sets || 1) * 1.7)), forGap: g, fills: [{ key: pk, label: g.label, unit: g.unit, g }] };
+          }
+          return null;
+        }).filter(Boolean);
+      });
+    }
+    const order = gl.map((g) => g.key).concat(Object.keys(ROAD)).filter((k, i, a) => byPattern[k] && a.indexOf(k) === i);
+    const pool = [], chosen = []; let used = 0;
+    for (let r = 0; r < 4; r++) order.forEach((k) => {
+      const b = byPattern[k][r]; if (!b) return;
+      pool.push(b);
+      if (used + b.minutes <= budget) { chosen.push(b); used += b.minutes; }
+    });
+    return { coverage: cov, targets: tg, gaps: gl, guard: [...guard], chosen, pool, used, byPattern };
+  }
+
   /* Best single fix for one gap: the block (or session) that fills that gap most per minute,
      preferring plain exercises (fewer patterns) and Ryan's own program. */
   const gapPts = (x, key) => { const f = (x.fills || []).find((y) => y.key === key); return f ? f.pts : 0; };
@@ -258,5 +308,5 @@
     return best;
   }
 
-  window.Gaps = { bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
+  window.Gaps = { ROAD, ROAD_SLUG, road, roadReady, roadOn, setRoad, bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
 })();

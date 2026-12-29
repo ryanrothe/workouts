@@ -224,7 +224,8 @@
       <div class="row-head"><div class="eyebrow" id="mine-head">Mine · ${mine.length} of ${caps.mine}</div><a class="link" href="gaps.html">Gaps ${I.chev}</a></div>
       <div id="mine-slot" style="display:flex;flex-direction:column;gap:12px">${mine.length ? mine.map(mineCard).join("") : `<a class="rowlink" href="library.html"><span class="t"><b>No program of your own yet</b><small>Pick one in the Library.</small></span>${I.chev}</a>`}</div>
       <a class="rowlink" href="library.html#pool"><span class="t"><b>Pick any session from the pool</b><small>Every other program, one session at a time.</small></span>${I.chev}</a>
-      ${hotel && Lib.role(L, "hotel") !== "finished" ? `<a class="rowlink" href="hotel/"><span style="color:${hotel.color};display:flex">${I.suitcase}</span><span class="t"><b>On the road?</b><small>Swap today for a Hotel workout. Your programs stay put.</small></span>${I.chev}</a>` : ""}`;
+      ${hotel && Lib.role(L, "hotel") !== "finished" ? `<a class="rowlink" href="hotel/"><span style="color:${hotel.color};display:flex">${I.suitcase}</span><span class="t"><b>On the road?</b><small>Swap today for a Hotel workout. Your programs stay put.</small></span>${I.chev}</a>` : ""}
+      ${Lib.bySlug("bodyweight") ? `<a class="rowlink" href="stack.html?road=1"><span style="color:${Lib.bySlug("bodyweight").color};display:flex">${I.suitcase}</span><span class="t"><b>No equipment?</b><small>Build a bodyweight workout that fills your gaps.</small></span>${I.chev}</a>` : ""}`;
   }
   /* ------------------------------------------------------------ B: decide on the day (Phase 2) */
   const pref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };

@@ -71,6 +71,7 @@
     "frogpump": ["hinge"],   // Frog Pump (Women's Program 2026-12-04; glute bridge variant, matches the bridge rule; ratified by Ryan 2026-11-30)
     "araises": ["pull"],   // A Raises (FBA; rear-delt / scap raise, pull)
     // Bodyweight and Dumbbells 4 Day (Chalk PDFs, 2026-12-25). Karl's tags, not yet ratified by Ryan.
+    "pronetowelpass": ["pull"],   // Prone Towel Pass (added floor move, shared/gaps.js ROAD_EXTRA; rear delts)
     "reversesnowangel": ["pull"],   // Reverse Snow Angel
     "crabreach": ["core"],   // Crab Reach
     "highknees": ["engine"],   // High Knees

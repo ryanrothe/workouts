@@ -131,7 +131,7 @@
     const cards = res.gaps.filter((g) => (rd.byPattern[g.key] || []).length).slice(0, 5).map((g) => {
       const why = `${g.have} of ${g.lo}${g.unit === "min" ? " min" : "+ sets"}${g.focus ? " · focus" : ""}`;
       return `<section class="card fill"><div class="top"><b>${esc(g.label)}</b><span>${why}</span></div>
-        <div>${rd.byPattern[g.key].slice(0, 3).map((b) => `<a class="mv" href="stack.html?add=${encodeURIComponent(b.slug + "|" + b.session.id + "|" + b.key)}"><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")} · about ${b.minutes} min</small></span><span class="ad">Add</span></a>`).join("")}</div></section>`;
+        <div>${rd.byPattern[g.key].slice(0, 3).map((b) => `<a class="mv" href="stack.html?add=${encodeURIComponent(b.slug + "|" + b.session.id + "|" + b.key)}"><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")} · about ${b.minutes} min${Gaps.roadExtra(b.row.n) ? " · added move" : ""}</small></span><span class="ad">Add</span></a>`).join("")}</div></section>`;
     }).join("");
     const s = res.gaps.map((g) => Gaps.bestSession(res.options.filter((o) => o.slug === Gaps.ROAD_SLUG), g.key)).find(Boolean);
     return `<a class="btn btn-block btn-primary" href="stack.html">Build a bodyweight workout</a>

@@ -18,6 +18,8 @@
   .fam .t { flex: 1; } .fam .t b { display: block; font-size: 15px; } .fam .t small { font-size: 12px; color: var(--muted); }
   .ctl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; align-items: center; }
   .blk { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+  .swap { margin: 0 0 10px 38px; min-height: 40px; }
+  .swap + .blk { border-top: 1px solid var(--line); }
   .blk + .blk { border-top: 1px solid var(--line); }
   .blk .bx { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid #BDB6A8; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
   .blk.on .bx { background: var(--ink); border-color: var(--ink); }
@@ -97,7 +99,7 @@
   /* ------------------------------------------------------------ composer */
   const pref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const setPref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  let picked = null, forced = null, preset = null, off = new Set();
+  let picked = null, forced = null, preset = null, off = new Set(), showAll = false, noTable = false;
   function familyDone() {
     const out = [];
     (window.PROGRAMS || []).filter((p) => p.family && !p.placeholder && Lib.role(L, p.slug) === "family").forEach((p) => {
@@ -107,6 +109,7 @@
     return out;
   }
   function blockFromCatalog(slug, sessionId, key) {
+    if (slug === Gaps.ROAD_SLUG && Gaps.roadReady() && Gaps.roadExtra(key)) return Gaps.roadMove(key);
     const s = Gaps.findSession(slug, sessionId); if (!s) return null;
     const row = s.x.find((x) => Patterns.key(x.n) === key); if (!row) return null;
     const prog = Lib.bySlug(slug);
@@ -116,7 +119,9 @@
     const road = Gaps.roadOn(), timeKey = road ? "hs_road_time" : "hs_stack_time";
     const budget = +pref(timeKey, road ? "30" : "20");
     const res = road ? Gaps.road({ date: today, lib: L, minutes: budget }) : Gaps.blocks({ date: today, lib: L, minutes: budget });
-    const list = res.pool.slice(0, road ? 16 : 8);   // pool is ranked by gap filled per minute
+    const fits = new Set(res.chosen.map((b) => b.key));
+    const list = road ? res.pool.filter((b, i) => showAll || i < 16 || fits.has(b.key) || (picked && picked.has(b.key))) : res.pool.slice(0, 8);
+    const hidden = road ? res.pool.length - list.length : 0;   // pool is ranked by gap filled per minute
     if (forced && !list.some((b) => b.key === forced.key)) list.unshift(forced);
     if (!picked) { picked = new Set(res.chosen.map((b) => b.key)); if (forced) picked.add(forced.key); }
     const chosen = list.filter((b) => picked.has(b.key)), used = chosen.reduce((a, b) => a + b.minutes, 0);
@@ -132,13 +137,15 @@
       ${Gaps.roadReady() ? `<div class="seg" role="group" aria-label="Equipment">${[["0", "Any equipment"], ["1", "Bodyweight only"]].map(([v, l]) => `<button class="${(v === "1") === road ? "on" : ""}" data-road="${v}" aria-pressed="${(v === "1") === road}">${l}</button>`).join("")}</div>` : ""}
       <div class="ctl"><span class="eyebrow" style="padding-left:4px">Time left</span><div class="seg">${(road ? ["20", "30", "45"] : ["10", "20", "30"]).map((v) => `<button class="${+v === budget ? "on" : ""}" data-t="${v}" aria-pressed="${+v === budget}">${v}</button>`).join("")}</div></div>
       <div class="row-head"><div class="eyebrow">${road ? "Bodyweight moves" : "Blocks that fill your gaps"}</div><span class="hint">${road ? "biggest gaps first" : "picked by Gaps"}</span></div>
-      ${road ? `<div class="hint" style="padding:0 4px">You need a floor, a wall, a chair and a sturdy table. Test the table with some of your weight first; if it tips or shifts, swap table rows for reverse snow angels. The reps are a starting point: if they're easy, keep going until you have about 2 left.</div>` : ""}
-      ${list.length ? `<section class="card" style="padding:4px 14px">${list.map((b) => { const on = picked.has(b.key); const f = b.forGap ? (b.fills.find((y) => y.key === b.forGap.key) || b.fills[0]) : b.fills[0]; return `<button class="blk ${on ? "on" : ""}" data-k="${b.key}" aria-pressed="${on}"><span class="bx">${on ? I.check : ""}</span><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")}${b.row.s ? " · " : ""}${esc(b.prog.short)}</small>${f ? `<em style="color:${b.prog.color}">${esc(f.label)} · ${f.g.have} of ${f.g.lo}${f.unit === "min" ? " min" : "+"}</em>` : ""}</span><span class="m">${b.minutes} min</span></button>`; }).join("")}</section>`
+      ${road ? `<div class="hint" style="padding:0 4px">You need a floor, a wall, a chair and a sturdy table or a towel. Test the table with some of your weight first; if it tips or shifts, swap table rows for seated towel rows. Towel slides need a smooth floor. The reps are a starting point: if they're easy, keep going until you have about 2 left.</div>` : ""}
+      ${list.length ? `<section class="card" style="padding:4px 14px">${list.map((b) => { const on = picked.has(b.key); const f = b.forGap ? (b.fills.find((y) => y.key === b.forGap.key) || b.fills[0]) : b.fills[0]; return `<button class="blk ${on ? "on" : ""}" data-k="${b.key}" aria-pressed="${on}"><span class="bx">${on ? I.check : ""}</span><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")}${b.row.s ? " · " : ""}${road && Gaps.roadExtra(b.row.n) ? "Added move" : esc(b.prog.short)}</small>${f ? `<em style="color:${b.prog.color}">${esc(f.label)} · ${f.g.have} of ${f.g.lo}${f.unit === "min" ? " min" : "+"}</em>` : ""}</span><span class="m">${b.minutes} min</span></button>`; }).join("")}</section>`
         : `<div class="card empty">No gaps to fill this week, or nothing fits in ${budget} minutes.</div>`}
+      ${road && (hidden || showAll) ? `<button class="btn btn-block" data-all>${showAll ? "Show fewer moves" : `Show ${hidden} more moves`}</button>` : ""}
       ${res.guard.length ? `<div class="hint" style="padding:0 4px">Held back: ${esc(res.guard.join(", "))}. A family session tomorrow loads them.</div>` : ""}
       <section class="card pad" style="display:flex;flex-direction:column;gap:8px"><div class="row-head" style="padding:0;min-height:0"><span class="eyebrow">Today's stack</span><b>${famMin + used} min</b></div><div class="sbar">${bar}</div><div class="hint">${fam.length ? `${fam.map((f) => f.label).join(" + ")} plus ${used} minutes of yours.` : `${used} minutes of yours.`} Sets count toward Gaps.</div></section>
       <button class="btn btn-block btn-primary" data-start ${chosen.length ? "" : "disabled"}>${I.play} Start the stack · ${used} min</button>`;
     $("#app").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { setPref(timeKey, b.dataset.t); picked = null; renderComposer(); }));
+    const all = $("[data-all]"); if (all) all.onclick = () => { showAll = !showAll; renderComposer(); };
     $("#app").querySelectorAll("[data-road]").forEach((b) => (b.onclick = () => { Gaps.setRoad(b.dataset.road === "1"); picked = null; forced = null; renderComposer(); }));
     $("#app").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); renderComposer(); }));
     const st = $("[data-start]");
@@ -151,26 +158,32 @@
   }
   /* A ready-made bodyweight workout, opened from Today (?preset=id). Every move starts ticked. */
   function renderPreset() {
-    const w = preset, on = w.blocks.filter((b) => !off.has(b.key)), mins = on.reduce((a, b) => a + b.minutes, 0);
+    const isTable = (b) => /Under Table/.test(b.row.n), hasTable = preset.blocks.some(isTable), towel = hasTable && noTable;
+    const w = towel ? Object.assign({}, preset, { blocks: preset.blocks.map((b) => (isTable(b) ? Gaps.roadMove("Seated Towel Row") : b)), needs: preset.needs.replace("sturdy table", "towel") }) : preset;
+    const isRow = (b) => isTable(b) || (towel && !!Gaps.roadExtra(b.row.n));
+    const on = w.blocks.filter((b) => !off.has(b.key)), mins = on.reduce((a, b) => a + b.minutes, 0);
     $("#app").innerHTML = `
       <a class="back" href="index.html">${I.l}Today</a>
       <header class="page-head"><div><div class="eyebrow">Bodyweight · full body</div><h1>${esc(w.name)}</h1></div></header>
-      <div class="hint" style="padding:0 4px">${esc(w.note)}${w.needs ? ` You need: ${esc(w.needs)}.` : ""}${w.moves.some((m) => /Under Table/.test(m)) ? " Test the table with some of your weight first; if it tips or shifts, skip the table rows." : ""} The reps are a starting point: if they're easy, keep going until you have about 2 left.</div>
-      <section class="card" style="padding:4px 14px">${w.blocks.map((b) => { const y = !off.has(b.key), last = lastFor(b.row.n); return `<button class="blk ${y ? "on" : ""}" data-k="${b.key}" aria-pressed="${y}"><span class="bx">${y ? I.check : ""}</span><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")}${last ? ` · last time ${esc(last.text)}` : ""}</small></span><span class="m">${b.minutes} min</span></button>`; }).join("")}</section>
+      <div class="hint" style="padding:0 4px">${esc(w.note)}${w.needs ? ` You need: ${esc(w.needs)}.` : ""}${hasTable && !towel ? " Test the table with some of your weight first; if it tips or shifts, tap No solid table." : ""} The reps are a starting point: if they're easy, keep going until you have about 2 left.</div>
+      <section class="card" style="padding:4px 14px">${w.blocks.map((b) => { const y = !off.has(b.key), last = lastFor(b.row.n); return `<button class="blk ${y ? "on" : ""}" data-k="${b.key}" aria-pressed="${y}"><span class="bx">${y ? I.check : ""}</span><span class="t"><b>${esc(b.row.n)}</b><small>${esc(b.row.s || "")}${last ? ` · last time ${esc(last.text)}` : ""}</small></span><span class="m">${b.minutes} min</span></button>${isRow(b) ? `<button class="btn swap" data-swap>${towel ? "Use the table row" : "No solid table?"}</button>` : ""}`; }).join("")}</section>
       <button class="btn btn-block btn-primary" data-start ${on.length ? "" : "disabled"}>${I.play} Start · about ${mins} min</button>`;
     $("#app").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { const k = b.dataset.k; off.has(k) ? off.delete(k) : off.add(k); renderPreset(); }));
+    const sw = $("[data-swap]"); if (sw) sw.onclick = () => { noTable = !noTable; renderPreset(); };
     $("[data-start]").onclick = () => startStack(on, { name: w.name, preset: w.id });
   }
 
   /* ------------------------------------------------------------ run */
   /* The Bodyweight program's own how-to for a move, from its first appearance (later weeks carry
      progression notes instead). */
-  let CUES = {};
+  let CUES = {}, cuesLoaded = false;
+  const cueFor = (name) => (Gaps.roadExtra(name) || {}).cue || CUES[Patterns.key(name)] || "";
   async function loadCues() {
-    if (!Gaps.roadReady() || Object.keys(CUES).length) return;
+    if (!Gaps.roadReady() || cuesLoaded) return;
     try {
       const d = await (await fetch(Gaps.ROAD_SLUG + "/data.json")).json();
       d.sessions.forEach((s) => (s.groups || []).forEach((g) => (g.exercises || []).forEach((x) => { const k = Patterns.key(x.name); if (!CUES[k] && x.instruction) CUES[k] = x.instruction; })));
+      cuesLoaded = true;
     } catch (e) {}
   }
   function renderRun(sess) {
@@ -179,8 +192,8 @@
       <header class="page-head"><div><div class="eyebrow">Stack · ${sess.blocks.length} block${sess.blocks.length === 1 ? "" : "s"} · started ${new Date(sess.started).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</div><h1>${esc(sess.name || "Your stack")}</h1></div></header>
       ${preset && preset.id !== sess.preset ? `<div class="hint" style="padding:0 4px">You already have this one open. Finish or discard it to start ${esc(preset.name)}.</div>` : ""}
       ${sess.blocks.map((b, bi) => { const p = Lib.bySlug(b.slug) || { color: "#16171B", mono: "·", short: "" }; const last = lastFor(b.name); return `<section class="card run">
-        <div class="hd"><div class="mono sm" style="background:${p.color}">${esc(p.mono)}</div><div class="t"><b>${esc(b.name)}</b><small style="color:${p.color}">${esc(b.scheme)} · ${esc(p.short)}</small></div></div>
-        ${b.slug === Gaps.ROAD_SLUG && CUES[Patterns.key(b.name)] ? `<div class="last" style="color:inherit">${esc(CUES[Patterns.key(b.name)])}</div>` : ""}
+        <div class="hd"><div class="mono sm" style="background:${p.color}">${esc(p.mono)}</div><div class="t"><b>${esc(b.name)}</b><small style="color:${p.color}">${esc(b.scheme)} · ${b.slug === Gaps.ROAD_SLUG && Gaps.roadExtra(b.name) ? "Added move" : esc(p.short)}</small></div></div>
+        ${b.slug === Gaps.ROAD_SLUG && cueFor(b.name) ? `<div class="last" style="color:inherit">${esc(cueFor(b.name))}</div>` : ""}
         ${last ? `<div class="last">Last time ${esc(last.text)} (${Fuel.parseD(last.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })})</div>` : ""}
         <div class="grid-h"><span>Set</span><span>Reps</span><span>lb</span><span></span></div>
         ${b.sets.map((x, si) => `<div class="srow"><span class="n">${si + 1}</span><input type="number" inputmode="numeric" aria-label="Set ${si + 1} reps" value="${x.r != null ? x.r : ""}" data-b="${bi}" data-s="${si}" data-f="r" /><input type="number" inputmode="decimal" aria-label="Set ${si + 1} weight" value="${x.w != null ? x.w : last && last.w && si === 0 ? "" : x.w != null ? x.w : ""}" placeholder="${last && last.w ? last.w : ""}" data-b="${bi}" data-s="${si}" data-f="w" /><button class="ok ${x.done ? "on" : ""}" data-b="${bi}" data-s="${si}" data-done aria-label="Set ${si + 1} done" aria-pressed="${!!x.done}">${I.check}</button></div>`).join("")}

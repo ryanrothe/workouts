@@ -247,11 +247,11 @@
   /* ------------------------------------------------------------ on the road: bodyweight only */
   /* Moves from the Bodyweight program that need a floor, a wall, a chair, a table or a door frame, best
      first per pattern. No towel row on a door handle (Ryan, 2026-12-28). Near-duplicates, bar hangs and scored circuits are left out. Mobility has no
-     moves there. Names must match shared/catalog.json; a name that doesn't is skipped. */
+     moves there. Names must match shared/catalog.json; a name that doesn't is skipped, except the towel moves in ROAD_EXTRA. */
   const ROAD_SLUG = "bodyweight";
   const ROAD = {
     push: ["Push-Up", "Pike Push-Up", "Diamond Push-Up", "Decline Push-Up"],
-    pull: ["Inverted Row (Under Table)", "Reverse Snow Angel", "Doorway Lat Pull"],
+    pull: ["Inverted Row (Under Table)", "Seated Towel Row", "Reverse Snow Angel", "Towel Slide Pulldown", "Prone Towel Pulldown", "Prone Towel Pass", "Doorway Lat Pull"],
     squat: ["Bodyweight Squat", "Wall Sit Hold"],
     hinge: ["Single-Leg Glute Bridge", "Single-Leg Romanian Deadlift (BW)", "Superman Hold", "Hip Thrust on Couch"],
     single: ["Bulgarian Split Squat", "Reverse Lunge", "Side Lunge"],
@@ -259,6 +259,16 @@
     calves: ["Calf Raise (Single-Leg)", "Calf Raise (Both Legs)"],
     engine: ["Mountain Climber", "Burpee", "High Knees"]
   };
+  /* Towel moves for pulling without a table (Ryan, 2026-12-28). Not in the Chalk program: written by
+     Karl, shown as "Added move". */
+  const ROAD_EXTRA = [
+    { n: "Seated Towel Row", s: "3 × 12 (per side)", sets: 3, min: 6, cue: "Sit with one leg out, towel around the sole of that foot. Row the towel to your ribs while the leg pushes back. 3 seconds each way. Finish one side, then switch." },
+    { n: "Towel Slide Pulldown", s: "3 × 8", sets: 3, min: 5, cue: "Smooth floor only. Lie face down, both hands on a towel overhead. Press down and drag your body forward until your hands reach your shoulders, then push back." },
+    { n: "Prone Towel Pulldown", s: "3 × 12", sets: 3, min: 5, cue: "Lie face down, chest slightly up, towel pulled tight between your hands. Bring it from overhead to your upper chest and back out. 3 seconds each way. Never let the towel go slack." },
+    { n: "Prone Towel Pass", s: "3 × 10", sets: 3, min: 5, cue: "Lie face down, arms off the floor. Pass the towel from hand to hand behind your lower back, sweep both arms overhead and pass it again. That's one rep. Switch direction each set." }
+  ].map((x) => Object.assign({ k: "strength", p: ["pull"], rest: 60 }, x));
+  const EXTRA_SESSION = { id: "added", l: "Added moves", x: ROAD_EXTRA };
+  const roadExtra = (name) => ROAD_EXTRA.find((x) => P.key(x.n) === P.key(name)) || null;
   /* Ready-made full body workouts (Today). Moves, sets and reps are the Bodyweight program's; the
      mixes are ours, because its own sessions are split days. Only "sweat" has jumping. */
   const ROAD_PRESETS = [
@@ -278,7 +288,7 @@
   const setRoad = (on) => { try { localStorage.setItem("hs_road", on ? "1" : "0"); } catch (e) {} };
   function roadMove(name) {
     const k = P.key(name), prog = (window.PROGRAMS || []).find((p) => p.slug === ROAD_SLUG);
-    for (const s of CATALOG.programs[ROAD_SLUG].sessions) {
+    for (const s of CATALOG.programs[ROAD_SLUG].sessions.concat([EXTRA_SESSION])) {
       const x = s.x.find((y) => P.key(y.n) === k);
       if (x) return { slug: ROAD_SLUG, prog, session: s, row: x, key: k, minutes: Math.max(3, Math.round(x.min || (x.sets || 1) * 1.7)), fills: [] };
     }
@@ -304,7 +314,7 @@
     }
     const order = gl.map((g) => g.key).concat(Object.keys(ROAD)).filter((k, i, a) => byPattern[k] && a.indexOf(k) === i);
     const pool = [], chosen = []; let used = 0;
-    for (let r = 0; r < 4; r++) order.forEach((k) => {
+    for (let r = 0; r < Math.max(...Object.values(ROAD).map((a) => a.length)); r++) order.forEach((k) => {
       const b = byPattern[k][r]; if (!b) return;
       pool.push(b);
       if (used + b.minutes <= budget) { chosen.push(b); used += b.minutes; }
@@ -326,5 +336,5 @@
     return best;
   }
 
-  window.Gaps = { roadPresets, ROAD, ROAD_SLUG, road, roadReady, roadOn, setRoad, bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
+  window.Gaps = { roadMove, roadExtra, roadPresets, ROAD, ROAD_SLUG, road, roadReady, roadOn, setRoad, bestBlock, bestSession, loadCatalog, targets, coverage, gaps, menu, blocks, patternsOf, hardSets, mondayOf, addDays, findSession, sessionLoad, get catalog() { return CATALOG; } };
 })();

@@ -289,7 +289,7 @@
     { id: "d4", cat: "dinner", name: "Beef and quinoa bowl", items: [["beef", 200], ["quinoa", 150], ["broccoli", 150]] },
     { id: "d5", cat: "dinner", name: "Tri-tip and quinoa plate", items: [["tritip", 225], ["quinoa", 150], ["beans", 150]] },
     { id: "l5", cat: "lunch", name: "Chicken breast and fruit", items: [["breast", 200], ["apple", 182], ["blueberries", 148]] },
-    { id: "d6", cat: "dinner", name: "Beef and rice with salsa", items: [["beef93", 200], ["whiterice", 200], ["salsa", 72], ["redpepper", 40], ["onion", 30]] },
+    { id: "d6", cat: "dinner", name: "Beef and rice with salsa", items: [["beef", 200], ["rice", 210], ["salsa", 72], ["redpepper", 40], ["onion", 30]] },
     { id: "v1", cat: "side", name: "Spinach, feta and balsamic salad", items: [["spinach", 60], ["feta", 28], ["balsamic", 15]] },
     { id: "s2", cat: "snack", name: "Greek yogurt", items: [["yogurt", 200]] },
   ];
@@ -317,6 +317,20 @@
     try { const raw = localStorage.getItem(KEY); if (raw) { S = JSON.parse(raw); migrate(); return; } } catch (e) {}
     S = freshState();
   }
+  /* One entry per food (2026-12-28). Repeats are archived, not deleted, so logged days keep their numbers,
+     and any meal using one moves to the food that stays. */
+  const MERGED = { beef90: "beef", beef93: "beef", yogurtw: "yogurt", milkw: "milk2", whiterice: "rice" };
+  function mergeRepeats() {
+    const used = {}, to = {};
+    Object.values(S.days).forEach((d) => (d.log || []).forEach((e) => (e.items || []).forEach((i) => { used[i.food] = (used[i.food] || 0) + 1; })));
+    Object.entries(MERGED).forEach(([a, b]) => { if (S.foods[a] && S.foods[b] && !S.foods[b].archived) to[a] = b; });
+    const same = {};
+    Object.values(S.foods).filter((f) => !f.archived && !to[f.id]).forEach((f) => { const k = f.unit + "|" + (f.name + " " + (f.brand || "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); (same[k] = same[k] || []).push(f); });
+    // Same name and brand twice: keep the scanned one, then the one logged most.
+    Object.values(same).filter((l) => l.length > 1).forEach((l) => { l.sort((a, b) => (b.code ? 1 : 0) - (a.code ? 1 : 0) || (used[b.id] || 0) - (used[a.id] || 0)); l.slice(1).forEach((f) => { to[f.id] = l[0].id; }); });
+    Object.entries(to).forEach(([a, b]) => { S.foods[a].archived = true; Object.keys(to).forEach((k) => { if (to[k] === a) to[k] = b; }); });
+    Object.values(S.meals).forEach((m) => m.items.forEach((i) => { if (!to[i.food]) return; if (i.food === "whiterice" && num(i.g) === 200) i.g = 210; i.food = to[i.food]; if (i.u && i.u !== "oz") delete i.u; }));
+  }
   function migrate() {
     const f = freshState();
     S.profile = Object.assign(f.profile, S.profile || {});
@@ -331,6 +345,7 @@
         ["grp", "sv", "du", "short"].forEach((k) => { if (o[k] === undefined && n[k] !== undefined) o[k] = n[k]; });
       });
       ["l5", "d6"].forEach((id) => { if (!S.meals[id]) S.meals[id] = f.meals[id]; });
+      mergeRepeats();
       S.foodsV = FOODS_V;
     }
     // 2026-12-28: breakfast is one shake with a count, not a saved meal of three. Old entries keep their own numbers.
@@ -510,7 +525,7 @@
   }
   const SECT = [[/^(beef|pork|chicken|turkey|lamb|veal|fish|crustaceans|mollusks|ham|sausage|bacon|game|duck)/i, "Meat", "protein"], [/^(cheese|milk|yogurt|cream|butter|egg)/i, "Dairy", "dairy"], [/^(rice|bread|pasta|noodles|oats|cereals|bagels|tortillas|crackers|quinoa|rolls)/i, "Grains", "carb"], [/^(potatoes|sweet potato)/i, "Produce", "carb"], [/^(oil|salad dressing|nuts|seeds|peanut)/i, "Pantry", "fat"], [/^(beverages|alcoholic|coffee|tea)/i, "Drinks", ""]];
   function usdaFood(r) {
-    const have = S.foods["u" + r[0]] || Object.values(S.foods).find((f) => f.source === `USDA ${r[0]}`); if (have) return have;
+    const have = S.foods["u" + r[0]] || Object.values(S.foods).find((f) => !f.archived && f.source === `USDA ${r[0]}`); if (have) return have;
     const sec = SECT.find((x) => x[0].test(r[1])), sv = r[6].map(([n, g]) => ({ n, g }));
     const f = { id: "u" + r[0], name: r[1], short: r[1].split(",").slice(0, 2).join(",").slice(0, 32), brand: "", unit: "g", per: { k: r[2], p: r[3], f: r[4], c: r[5] }, portion: 100, section: sec ? sec[1] : "Produce", source: `USDA ${r[0]}` };
     if (sec && sec[2]) f.grp = sec[2]; if (sv.length) f.sv = sv;
@@ -541,7 +556,7 @@
   /* A looked-up food joins S.foods while its amount is being set, and leaves again if it isn't logged. */
   function tryFood(f, open) {
     const isNew = !S.foods[f.id]; if (isNew) S.foods[f.id] = f;
-    open(S.foods[f.id], (kept) => { if (isNew && !kept && !Object.values(S.meals).some((m) => m.items.some((i) => i.food === f.id))) { delete S.foods[f.id]; save(); } });
+    open(S.foods[f.id], (kept) => { if (kept && S.foods[f.id].archived) { delete S.foods[f.id].archived; save(); } if (isNew && !kept && !Object.values(S.meals).some((m) => m.items.some((i) => i.food === f.id))) { delete S.foods[f.id]; save(); } });
   }
 
   /* The label form: confirms a found product, or takes a label by hand when nothing was found. */
@@ -695,13 +710,16 @@
       }
       const hold = (order[slot] = order[slot] || { open: F.plannedOpen(S, date).filter((o) => (o.slot === "side" ? "dinner" : o.slot) === slot).map((o) => S.meals[o.id]), used: lastUsed(slot).rank });
       const open = hold.open, used = hold.used, soloIn = new Set(open.filter(solo).map((m) => m.items[0].food));
-      const recent = Object.keys(used).sort((a, b) => used[b].n - used[a].n || (used[a].last < used[b].last ? 1 : -1))
-        .map((k) => { const id = k.slice(2); if (k[0] === "m") return show !== "foods" && S.meals[id] && !S.meals[id].archived && !solo(S.meals[id]) && !open.includes(S.meals[id]) ? mealRow(S.meals[id]) : null; if (show !== "meals" && S.foods[id] && !soloIn.has(id)) { soloIn.add(id); return foodRow(S.foods[id]); } return null; }).filter(Boolean).slice(0, 8);
-      const slotMeals = meals.filter((m) => !(solo(m) && soloIn.has(m.items[0].food))).filter((m) => m.cat === slot || (m.cat === "side" && (slot === "lunch" || slot === "dinner")));
-      const rest = show === "meals" ? meals.filter((m) => !slotMeals.includes(m)) : [];
+      const keys = Object.keys(used).sort((a, b) => used[b].n - used[a].n || (used[a].last < used[b].last ? 1 : -1)).map((k) => { const m = k[0] === "m" && S.meals[k.slice(2)]; return solo(m) ? "f:" + m.items[0].food : k; })
+        .filter((k, i, l) => { const id = k.slice(2); if (l.indexOf(k) !== i) return false; return k[0] === "m" ? show !== "foods" && S.meals[id] && !S.meals[id].archived && !open.includes(S.meals[id]) : show !== "meals" && S.foods[id] && !S.foods[id].archived && !soloIn.has(id); }).slice(0, 8);
+      const recent = keys.map((k) => (k[0] === "m" ? mealRow(S.meals[k.slice(2)]) : foodRow(S.foods[k.slice(2)])));
+      // Each meal and food appears once: whatever is already above is left out below.
+      const above = (m) => open.includes(m) || keys.includes("m:" + m.id) || (solo(m) && (soloIn.has(m.items[0].food) || keys.includes("f:" + m.items[0].food)));
+      const slotMeals = meals.filter((m) => !above(m)).filter((m) => m.cat === slot || (m.cat === "side" && (slot === "lunch" || slot === "dinner")));
+      const rest = show === "meals" ? meals.filter((m) => !slotMeals.includes(m) && !above(m)) : [];
       const GR = [["protein", "Protein"], ["carb", "Carbs"], ["veg", "Vegetables"], ["fruit", "Fruit"], ["dairy", "Dairy"], ["fat", "Fats"], ["sauce", "Sauces"], ["", "Other"]];
       return (show === "foods" ? "" : group("Planned", open.map((m) => mealRow(m, "Planned")))) + group("Recent and frequent", recent)
-        + (show === "foods" ? GR.map(([g, l]) => group(l, foods.filter((f) => (f.grp || "") === g).sort((a, b) => a.name.localeCompare(b.name)).map(foodRow))).join("") : group(`${SLOT_LABEL[slot]}${slot === "snack" ? "" : " meals"}`, slotMeals.map((m) => mealRow(m))) + group("Other meals", rest.map((m) => mealRow(m))))
+        + (show === "foods" ? GR.map(([g, l]) => group(l, foods.filter((f) => (f.grp || "") === g && !keys.includes("f:" + f.id)).sort((a, b) => a.name.localeCompare(b.name)).map(foodRow))).join("") : group(`${SLOT_LABEL[slot]}${slot === "snack" ? "" : " meals"}`, slotMeals.map((m) => mealRow(m))) + group("Other meals", rest.map((m) => mealRow(m))))
         + `<button class="btn" data-quick>Quick add calories and macros</button>`;
     }
     const foot = () => { const t = entriesIn(date, slot).reduce((a, e) => a + e.k, 0), tg = targets(date), left = tg ? tg.kcal - dayTotals(date).k : null; return `<span><b>${SLOT_LABEL[slot]} ${fmt(t)} kcal</b>${left != null ? `<small>${fmt(Math.abs(left))} ${left >= 0 ? "left" : "over"} today</small>` : ""}</span><button class="btn btn-olive" data-close>Done</button>`; };
@@ -1025,7 +1043,7 @@
   function renderMeals() {
     renderHead();
     const meals = Object.values(S.meals).filter((m) => !m.archived).sort((a, b) => a.order - b.order);
-    const foods = Object.values(S.foods).sort((a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section) || a.name.localeCompare(b.name));
+    const foods = Object.values(S.foods).filter((f) => !f.archived).sort((a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section) || a.name.localeCompare(b.name));
     $("#pane").innerHTML = `
       <div class="actions2"><button class="btn btn-olive" data-new-meal>+ New meal</button><button class="btn" data-new-food>+ New food</button></div>
       ${CATS.map(([k, l]) => { const ms = meals.filter((m) => m.cat === k); if (!ms.length) return ""; return `<section><div class="eyebrow" style="padding:0 4px 8px">${l}</div>${ms.map((m) => { const mm = mealMacros(m); return `<div class="card mcard" data-mc="${m.id}"><button class="mhead" aria-expanded="false"><span class="t"><b>${esc(m.name)}</b><small>${esc(itemsStr(m.items))}</small></span><span class="k"><b>${r0(mm.k)}</b><small>${macStr(mm)}</small></span></button><div class="mbody">${m.items.map((it) => { const f = S.foods[it.food], x = foodMacros(it.food, it.g); return `<div class="comp"><span>${esc(f ? f.name : it.food)} · ${esc(amt(it))}</span><span>${r0(x.k)} · ${macStr(x)}</span></div>`; }).join("")}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-edit-meal="${m.id}">Edit</button><button class="btn" data-dup-meal="${m.id}">Duplicate</button><button class="btn btn-danger" data-arch-meal="${m.id}">Archive</button></div></div></div>`; }).join("")}</section>`; }).join("")}
@@ -1081,7 +1099,12 @@
       <div class="grid4"><div><label class="lab" for="f-k">kcal</label><input class="field" id="f-k" type="number" inputmode="decimal" value="${food ? food.per.k : ""}" /></div><div><label class="lab" for="f-p">P g</label><input class="field" id="f-p" type="number" inputmode="decimal" value="${food ? food.per.p : ""}" /></div><div><label class="lab" for="f-f">F g</label><input class="field" id="f-f" type="number" inputmode="decimal" value="${food ? food.per.f : ""}" /></div><div><label class="lab" for="f-c">C g</label><input class="field" id="f-c" type="number" inputmode="decimal" value="${food ? food.per.c : ""}" /></div></div>
       <div class="grid2"><div><label class="lab" for="f-raw">Cooked ÷ raw yield</label><input class="field" id="f-raw" type="number" inputmode="decimal" step="0.01" value="${food && food.rawFactor != null ? food.rawFactor : ""}" placeholder="0.72 for meat" /></div><div><label class="lab" for="f-packg">Pack size (g) · name</label><div style="display:flex;gap:4px"><input class="field" id="f-packg" type="number" inputmode="decimal" value="${food && food.packG ? food.packG : ""}" placeholder="g" /><input class="field" id="f-packn" value="${esc(food && food.packName ? food.packName : "")}" placeholder="bowl" /></div></div></div>
       <div><label class="lab" for="f-src">Source</label><input class="field" id="f-src" value="${esc(food ? food.source : "label")}" /></div>
-      <button class="btn btn-olive btn-block" data-save>Save food</button>`);
+      <button class="btn btn-olive btn-block" data-save>Save food</button>${food ? `<button class="btn btn-danger btn-block" data-rmfood>Remove from my foods</button>` : ""}`);
+    if (food) $("[data-rmfood]", sheetEl).onclick = () => {
+      const inMeals = Object.values(S.meals).filter((m) => !m.archived && m.items.some((i) => i.food === food.id)).map((m) => m.name);
+      if (inMeals.length) { alert(`${food.name} is in ${inMeals.join(", ")}. Swap it there first.`); return; }
+      food.archived = true; save(); closeSheet(); renderMeals(); toast(`${food.name} removed`, () => { delete food.archived; save(); renderMeals(); });
+    };
     $("[data-save]", sheetEl).onclick = () => {
       const name = $("#f-name").value.trim(); if (!name) { alert("Name the food."); return; }
       const svg = num($("#f-svg").value), perServing = $("#f-unit").value === "serving";

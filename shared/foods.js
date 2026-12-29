@@ -4,7 +4,7 @@
    Raise V when foods are added or re-priced; the Fuel page then tops up each device once and leaves Ryan's edits alone. */
 (function () {
   "use strict";
-  window.FuelFoods = { V: 1, foods: {
+  window.FuelFoods = { V: 2, foods: {
     shake: {"name": "Premier Protein shake", "brand": "Cafe Latte, 11 fl oz", "unit": "each", "per": {"k": 160, "p": 30, "f": 3, "c": 4}, "portion": 1, "section": "Drinks", "grp": "protein", "pack": 18, "packName": "18-pack", "source": "label 2026-09-25", "short": "Premier shake"},
     rice: {"name": "Bibigo sticky white rice bowl", "brand": "1 bowl = 210 g", "unit": "g", "per": {"k": 138, "p": 2.9, "f": 0.24, "c": 31.9}, "portion": 210, "section": "Grains", "grp": "carb", "sv": [{"n": "bowl", "g": 210}], "packG": 210, "packName": "bowl", "source": "label 2026-09-25", "short": "Bibigo rice"},
     quinoa: {"name": "Seeds of Change quinoa & brown rice", "brand": "garlic pouch, 240 g", "unit": "g", "per": {"k": 183, "p": 3.3, "f": 3.3, "c": 35.4}, "portion": 150, "section": "Grains", "grp": "carb", "sv": [{"n": "pouch", "g": 240}], "packG": 240, "packName": "pouch", "source": "label 2026-09-25", "short": "Quinoa & brown rice"},
@@ -12,8 +12,6 @@
     thigh: {"name": "Chicken thigh, boneless skinless", "brand": "roasted", "unit": "g", "per": {"k": 179, "p": 24.8, "f": 8.15, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 172388", "rawFactor": 0.72},
     tritip: {"name": "Tri-tip, lean", "brand": "roasted", "unit": "g", "per": {"k": 182, "p": 26.8, "f": 8.34, "c": 0.0}, "portion": 225, "section": "Meat", "grp": "protein", "source": "USDA 169571", "rawFactor": 0.75},
     beef: {"name": "Ground beef 85/15", "brand": "pan-browned, drained", "unit": "g", "per": {"k": 256, "p": 27.7, "f": 15.3, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 174034", "rawFactor": 0.72},
-    beef90: {"name": "Ground beef 90/10", "brand": "pan-browned, drained", "unit": "g", "per": {"k": 230, "p": 28.4, "f": 12.0, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 171794", "rawFactor": 0.72},
-    beef93: {"name": "Ground beef 93/7", "brand": "pan-browned, drained", "unit": "g", "per": {"k": 209, "p": 28.9, "f": 9.51, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 174755", "rawFactor": 0.72},
     sirloin: {"name": "Sirloin steak, lean", "brand": "broiled", "unit": "g", "per": {"k": 183, "p": 30.6, "f": 5.79, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 168634", "rawFactor": 0.75},
     filet: {"name": "Beef tenderloin, lean", "brand": "broiled", "unit": "g", "per": {"k": 200, "p": 29.0, "f": 8.39, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 171811", "rawFactor": 0.75},
     turkey93: {"name": "Ground turkey 93/7", "brand": "pan-broiled crumbles", "unit": "g", "per": {"k": 213, "p": 27.1, "f": 11.6, "c": 0.0}, "portion": 200, "section": "Meat", "grp": "protein", "source": "USDA 172851", "rawFactor": 0.75},
@@ -29,9 +27,7 @@
     bacon: {"name": "Bacon", "brand": "pan-fried", "unit": "g", "per": {"k": 468, "p": 33.9, "f": 35.1, "c": 1.7}, "portion": 34.5, "section": "Meat", "grp": "protein", "source": "USDA 168322", "sv": [{"n": "slice", "g": 11.5}], "du": "s0"},
     cottage: {"name": "Cottage cheese, 2%", "brand": "", "unit": "g", "per": {"k": 81.0, "p": 10.4, "f": 2.27, "c": 4.76}, "portion": 226, "section": "Dairy", "grp": "protein", "source": "USDA 172182", "sv": [{"n": "cup", "g": 226}]},
     yogurt: {"name": "Greek yogurt, nonfat plain", "brand": "", "unit": "g", "per": {"k": 59.0, "p": 10.2, "f": 0.39, "c": 3.6}, "portion": 200, "section": "Dairy", "grp": "protein", "source": "USDA 170894", "sv": [{"n": "container", "g": 170}]},
-    yogurtw: {"name": "Greek yogurt, whole plain", "brand": "", "unit": "g", "per": {"k": 97.0, "p": 9.0, "f": 5.0, "c": 3.98}, "portion": 200, "section": "Dairy", "grp": "protein", "source": "USDA 171304"},
     jerky: {"name": "Beef jerky", "brand": "", "unit": "g", "per": {"k": 410, "p": 33.2, "f": 25.6, "c": 11.0}, "portion": 28.35, "section": "Pantry", "grp": "protein", "source": "USDA 167536", "sv": [{"n": "ounce", "g": 28.35}], "du": "s0"},
-    whiterice: {"name": "White rice, long grain", "brand": "cooked", "unit": "g", "per": {"k": 130, "p": 2.69, "f": 0.28, "c": 28.2}, "portion": 200, "section": "Grains", "grp": "carb", "source": "USDA 168878", "sv": [{"n": "cup", "g": 158}]},
     brownrice: {"name": "Brown rice, long grain", "brand": "cooked", "unit": "g", "per": {"k": 123, "p": 2.74, "f": 0.97, "c": 25.6}, "portion": 200, "section": "Grains", "grp": "carb", "source": "USDA 169704", "sv": [{"n": "cup", "g": 202}]},
     quinoap: {"name": "Quinoa, plain", "brand": "cooked", "unit": "g", "per": {"k": 120, "p": 4.4, "f": 1.92, "c": 21.3}, "portion": 185, "section": "Grains", "grp": "carb", "source": "USDA 168917", "sv": [{"n": "cup", "g": 185}]},
     potato: {"name": "Potato, with skin", "brand": "baked", "unit": "g", "per": {"k": 93.0, "p": 2.5, "f": 0.13, "c": 21.2}, "portion": 173, "section": "Produce", "grp": "carb", "source": "USDA 170093", "sv": [{"n": "medium", "g": 173}, {"n": "large", "g": 299}]},
@@ -72,7 +68,6 @@
     mozz: {"name": "Mozzarella, part skim", "brand": "", "unit": "g", "per": {"k": 254, "p": 24.3, "f": 15.9, "c": 2.77}, "portion": 28.35, "section": "Dairy", "grp": "dairy", "source": "USDA 170847", "sv": [{"n": "ounce", "g": 28.35}]},
     feta: {"name": "Feta, crumbled", "brand": "", "unit": "g", "per": {"k": 265, "p": 14.2, "f": 21.5, "c": 3.88}, "portion": 28, "section": "Dairy", "grp": "dairy", "source": "USDA 173420"},
     milk2: {"name": "Milk, 2%", "brand": "", "unit": "g", "per": {"k": 50.0, "p": 3.3, "f": 1.98, "c": 4.8}, "portion": 244, "section": "Dairy", "grp": "dairy", "source": "USDA 171267", "sv": [{"n": "cup", "g": 244}], "du": "s0"},
-    milkw: {"name": "Milk, whole", "brand": "", "unit": "g", "per": {"k": 61.0, "p": 3.15, "f": 3.25, "c": 4.8}, "portion": 244, "section": "Dairy", "grp": "dairy", "source": "USDA 171265", "sv": [{"n": "cup", "g": 244}], "du": "s0"},
     salsa: {"name": "Salsa", "brand": "", "unit": "g", "per": {"k": 29.0, "p": 1.52, "f": 0.17, "c": 6.64}, "portion": 36, "section": "Pantry", "grp": "sauce", "source": "USDA 174524", "sv": [{"n": "2 tablespoons", "g": 36}], "du": "s0"},
     honey: {"name": "Honey", "brand": "", "unit": "g", "per": {"k": 304, "p": 0.3, "f": 0.0, "c": 82.4}, "portion": 21, "section": "Pantry", "grp": "sauce", "source": "USDA 169640", "sv": [{"n": "tablespoon", "g": 21}], "du": "s0"},
     balsamic: {"name": "Balsamic vinegar", "brand": "", "unit": "g", "per": {"k": 88.0, "p": 0.49, "f": 0.0, "c": 17.0}, "portion": 15, "section": "Pantry", "grp": "sauce", "source": "USDA 172241"},
